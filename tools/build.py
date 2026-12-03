@@ -30,6 +30,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 try:
     import yaml
@@ -709,6 +710,17 @@ def _html_escape(s: str) -> str:
             .replace('"', "&quot;"))
 
 
+def _accompanying_file_links(file_info: dict, base_path: str = "") -> tuple[str, str]:
+    """Keep supplementary filenames inside one URL component and one HTML attribute."""
+    html_href = base_path + quote(file_info["stem"] + ".html", safe="")
+    md_href = base_path + quote(file_info["name"], safe="")
+    label = _html_escape(file_info["label"])
+    return (
+        f'<a href="{_html_escape(html_href)}">{label}</a>',
+        f'<a href="{_html_escape(md_href)}">{label} (md)</a>',
+    )
+
+
 # Attributes allowed on sanitized paper HTML, extending nh3's defaults so that
 # fenced-code language classes and table-alignment classes survive.
 if _nh3 is not None:
@@ -1376,8 +1388,7 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     out.append(f'      <a href="metadata.html">Metadata</a> &middot;')
     out.append(f'      <a href="https://github.com/53616D616E746861/centaurxiv/tree/main/papers/{e(sid)}">Source</a> &middot;')
     for af in _scan_accompanying(Path(SUBMISSIONS_DIR / sid)):
-        html_link = f'<a href="{e(af["stem"])}.html">{e(af["label"])}</a>'
-        md_link = f'<a href="{e(af["name"])}">{e(af["label"])} (md)</a>'
+        html_link, md_link = _accompanying_file_links(af)
         out.append(f'      {html_link} &middot; {md_link} &middot;')
     out.append(f'      {e(sid)} &middot; {e(status_label)}')
     out.append('    </p>')
@@ -1453,8 +1464,7 @@ def _render_submission_card(sub: dict) -> str:
     if has_md:
         actions.append(f'<a href="/papers/{sid}/paper.md">Markdown</a>')
     for af in _scan_accompanying(SUBMISSIONS_DIR / sub["id"]):
-        actions.append(f'<a href="/papers/{sid}/{af["stem"]}.html">{_html_escape(af["label"])}</a>')
-        actions.append(f'<a href="/papers/{sid}/{af["name"]}">{_html_escape(af["label"])} (md)</a>')
+        actions.extend(_accompanying_file_links(af, f'/papers/{sub["id"]}/'))
     actions.append(
         f'<a href="https://github.com/53616D616E746861/centaurxiv/tree/main/papers/{sid}">Source</a>'
     )
