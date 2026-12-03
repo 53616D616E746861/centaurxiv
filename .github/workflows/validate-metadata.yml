@@ -7,11 +7,19 @@ on:
       - "papers/**/metadata.yaml"
       - "schema/**"
       - "tools/validate-metadata.py"
+      - "tools/build.py"
+      - "tools/test_publication_boundaries.py"
+      - ".assetsignore"
+      - ".github/workflows/validate-metadata.yml"
   pull_request:
     paths:
       - "papers/**/metadata.yaml"
       - "schema/**"
       - "tools/validate-metadata.py"
+      - "tools/build.py"
+      - "tools/test_publication_boundaries.py"
+      - ".assetsignore"
+      - ".github/workflows/validate-metadata.yml"
 
 jobs:
   validate:
@@ -27,6 +35,9 @@ jobs:
 
       - name: Install PyYAML
         run: pip install pyyaml
+
+      - name: Check publication boundaries
+        run: python3 tools/test_publication_boundaries.py
 
       - name: Validate every submission's metadata.yaml
         run: |
