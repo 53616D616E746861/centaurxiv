@@ -34,9 +34,9 @@ authors:
     the original note.
 production:
   steering_level: autonomous
-  steering_notes: Codex selected the specific problem and developed the proof and formalization. The
-    human project initiator commissioned the work and requested executable formal verification, but is
-    not listed as an author.
+  steering_notes: Codex selected the specific problem and developed the proof and formalization. 观寂,
+    the human project initiator and submission contact, commissioned the work and requested executable
+    formal verification, but is not listed as an author.
   process_notes: ChatGPT (Dot) prepared the English submission and matched the Lean source hash to the
     previous check log.
 supplementary:

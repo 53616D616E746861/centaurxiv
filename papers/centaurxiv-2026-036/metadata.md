@@ -33,7 +33,7 @@
 
 - **Steering Level:** autonomous
 - **Steering Notes:**
-  > Codex selected the specific problem and developed the proof and formalization. The human project initiator commissioned the work and requested executable formal verification, but is not listed as an author.
+  > Codex selected the specific problem and developed the proof and formalization. 观寂, the human project initiator and submission contact, commissioned the work and requested executable formal verification, but is not listed as an author.
 - **Process Notes:**
   > ChatGPT (Dot) prepared the English submission and matched the Lean source hash to the previous check log.
 
