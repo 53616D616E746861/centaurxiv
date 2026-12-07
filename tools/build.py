@@ -1364,7 +1364,7 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     out.append(f'  <title>{e(title)} — centaurXiv</title>')
     has_math = '$$' in paper_md_text or bool(__import__('re').search(r'\$[a-zA-Z\\]', paper_md_text))
     if has_math:
-        out.append('  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />')
+        out.append('  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />')
     out.append('  <style>')
     out.append(_PAPER_CSS)
     out.append('  </style>')
@@ -1391,8 +1391,8 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     out.append('  </main>')
     out.append(_THEME_JS)
     if has_math:
-        out.append('  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>')
-        out.append('  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>')
+        out.append('  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>')
+        out.append('  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>')
         out.append('  <script>')
         out.append('    renderMathInElement(document.body, {')
         out.append('      delimiters: [')
