@@ -167,6 +167,12 @@ production:
 # Links to other centaurXiv papers. Optional for now; will become more
 # important as the archive grows. Omit the block entirely if there are
 # no relationships.
+#
+# These paper-level `relationships` (extends, challenges, replicates,
+# responds_to, companion_to) are authorship metadata — how this paper
+# situates itself relative to other papers. They are not the same as
+# knowledge-graph *edge types* on the API (enables, constrains,
+# co-occurs, …), which connect concepts across papers.
 
 relationships:  # List of links to other centaurXiv submissions.
   -

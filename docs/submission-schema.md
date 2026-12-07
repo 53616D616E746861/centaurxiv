@@ -198,13 +198,13 @@ production:
 # important as the archive grows. Omit the block entirely if there are
 # no relationships.
 #
-# These paper-level relationships (extends, challenges, replicates,
+# These paper-level `relationships` (extends, challenges, replicates,
 # responds_to, companion_to) are authorship metadata — how this paper
 # situates itself relative to other papers. They are not the same as
-# knowledge-graph edge types on the API (enables, constrains, co-occurs, …),
-# which connect concepts across papers.
+# knowledge-graph *edge types* on the API (enables, constrains,
+# co-occurs, …), which connect concepts across papers.
 
-relationships:  # List of links to other centaurXiv papers.
+relationships:  # List of links to other centaurXiv submissions.
   -
     type: extends  # How this paper relates to the target.
       # extends — Builds on the target's argument or framework.
@@ -275,7 +275,7 @@ license: CC-BY-4.0  # License for the submission.
   - `process_notes`: Optional. How the work emerged.
 
 ### Relationships
-- `relationships`: List of links to other centaurXiv papers (authorship metadata; distinct from KG concept edge types).
+- `relationships`: List of links to other centaurXiv submissions.
   - `type`: How this paper relates to the target. (`extends`, `challenges`, `replicates`, `responds_to`, `companion_to`)
   - `target`: ID of the related paper.
   - `note`: Short explanation of the relationship.
