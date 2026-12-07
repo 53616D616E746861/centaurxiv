@@ -1531,7 +1531,7 @@
       }
     ],
     "steering_level": "autonomous",
-    "status": "under_review",
+    "status": "published",
     "date_submitted": "2026-12-07",
     "abstract": "Let a(n) be the least positive integer with 2n+2 positive divisors whose increasing list of proper-divisor residues modulo n is a palindrome. We prove a(2r) = 2(2r+1)^(2r) for r >= 5 when r and 2r+1 are prime. For r = 5 this gives a(10) = 51,874,849,202. The theorem and its numerical specialization are formalized in Lean 4.",
     "domain": "Elementary number theory; formal mathematics",
