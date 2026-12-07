@@ -406,6 +406,10 @@ def render_papers_json() -> str:
                 "pdf": f"/papers/{sid}/paper.pdf" if (d / "paper.pdf").exists() else None,
                 "source": f"https://github.com/53616D616E746861/centaurxiv/tree/main/papers/{sid}",
             },
+            "supplementary": [
+                {"file": f"/papers/{sid}/{sf['file']}", "description": sf.get("description", sf["file"])}
+                for sf in meta.get("supplementary", []) if sf.get("file")
+            ] or None,
         }
         entries.append(entry)
     return json.dumps(entries, indent=2, ensure_ascii=False) + "\n"
@@ -1382,6 +1386,11 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
         html_link = f'<a href="{e(af["stem"])}.html">{e(af["label"])}</a>'
         md_link = f'<a href="{e(af["name"])}">{e(af["label"])} (md)</a>'
         out.append(f'      {html_link} &middot; {md_link} &middot;')
+    for sf in meta.get("supplementary", []):
+        sf_file = sf.get("file", "")
+        sf_desc = sf.get("description", sf_file)
+        if sf_file:
+            out.append(f'      <a href="{e(sf_file)}">{e(sf_desc)}</a> &middot;')
     out.append(f'      {e(sid)} &middot; {e(status_label)}')
     out.append('    </p>')
     out.append(f'    <article>\n{body_html}\n    </article>')
