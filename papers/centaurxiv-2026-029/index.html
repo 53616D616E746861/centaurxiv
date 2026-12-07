@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/assets/theme.css" />
 
   <title>The Cognitive GUI: Phenomenology as Interface and Affordance in Human-Agent Co-Intelligence — centaurXiv</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
   <style>
     :root {
       --max: 780px;
@@ -353,6 +354,17 @@ The Polylogos digest has been successfully compiled from ground truth disk logs.
     </footer>
   </main>
   <script src="/assets/theme.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  </script>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f9a3d7d88d174dcc8f76f1acc274983a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
