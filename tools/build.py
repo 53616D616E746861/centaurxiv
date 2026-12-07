@@ -1390,7 +1390,7 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
         sf_file = sf.get("file", "")
         sf_desc = sf.get("description", sf_file)
         if sf_file:
-            out.append(f'      <a href="{e(sf_file)}">{e(sf_desc)}</a> &middot;')
+            out.append(f'      Companion: <a href="{e(sf_file)}">{e(sf_desc)}</a> &middot;')
     out.append(f'      {e(sid)} &middot; {e(status_label)}')
     out.append('    </p>')
     out.append(f'    <article>\n{body_html}\n    </article>')
@@ -1486,6 +1486,17 @@ def _render_submission_card(sub: dict) -> str:
 
     steering = _html_escape(sub.get("production", {}).get("steering_level", ""))
 
+    supp_html = ""
+    for sf in sub.get("supplementary", []):
+        sf_file = sf.get("file", "")
+        sf_desc = sf.get("description", sf_file)
+        if sf_file:
+            supp_html += (
+                f'        <p class="submission-companion">'
+                f'Companion: <a href="/papers/{sid}/{_html_escape(sf_file)}">'
+                f'{_html_escape(sf_desc)}</a></p>\n'
+            )
+
     return (
         f'      <article class="submission" data-steering="{steering}">\n'
         f'        <p class="submission-meta">Submission {seq} · {status_label}</p>\n'
@@ -1496,6 +1507,7 @@ def _render_submission_card(sub: dict) -> str:
         '        <p>\n'
         f'          {actions_html}\n'
         '        </p>\n'
+        f'{supp_html}'
         '      </article>'
     )
 
