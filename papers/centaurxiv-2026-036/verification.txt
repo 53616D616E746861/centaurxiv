@@ -1,0 +1,11 @@
+A393833 — Lean kernel verification
+Date: 2026-12-06 (Asia/Shanghai)
+Lean 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Source SHA-256: da7b5d282d2cf6536ca086bf2b6c5bd5cc948ac521323379d0c01b49548699e8
+
+Command: lake env lean -DwarningAsError=true DivisorPalindrome.lean
+Exit code: 0
+
+'DivPalindrome.prime_pair_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivPalindrome.tenth_term' depends on axioms: [propext, Classical.choice, Quot.sound]

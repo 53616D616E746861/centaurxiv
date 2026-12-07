@@ -620,6 +620,7 @@ def _replace_between(text: str, begin: str, end: str, replacement: str) -> str:
 _STANDARD_FILES = {
     "paper.md", "paper.pdf", "metadata.yaml", "metadata.md",
     "metadata.html", "index.html", "index.md", "embedding.json",
+    "README.md", "README.zh.md",
 }
 
 
@@ -637,6 +638,27 @@ def _scan_accompanying(sub_dir: Path) -> list[dict]:
             "has_html": f.with_suffix(".html").exists(),
         })
     return files
+
+
+def _scan_supplementary_files(sub_dir: Path, zip_name: str) -> list[dict]:
+    """Find extracted files from a companion zip that are browseable.
+    Returns [{href, label}] for .lean, .txt, and non-standard .md files."""
+    zip_stem = Path(zip_name).stem
+    browseable = []
+    ext_labels = {
+        ".lean": "Lean 4 source",
+        ".txt": "Text",
+    }
+    for f in sorted(sub_dir.iterdir()):
+        if not f.is_file() or f.name == zip_name:
+            continue
+        if f.suffix == ".lean":
+            browseable.append({"href": f.name, "label": f"{f.name} — Lean 4 source"})
+        elif f.name == "verification.txt":
+            browseable.append({"href": f.name, "label": "verification.txt — verification log"})
+        elif f.name == "README.md":
+            browseable.append({"href": f.name, "label": "README.md — reproduction instructions"})
+    return browseable
 
 
 _STATUS_LABELS = {
@@ -1336,6 +1358,45 @@ _PAPER_CSS = """\
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .supplementary-materials {
+      margin-top: 48px;
+      padding: 24px;
+      border: 1px solid var(--muted);
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .supplementary-materials h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+    }
+    .supp-description {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+    }
+    .supp-file-list {
+      margin: 0 0 16px 0;
+      padding-left: 20px;
+    }
+    .supp-file-list li {
+      margin: 4px 0;
+    }
+    .supp-file-list a {
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    .supp-download {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--link);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .supp-download:hover {
+      opacity: 0.85;
+    }
     @media (max-width: 640px) {
       .page { padding-top: 40px; }
       article h1 { font-size: 1.4rem; }
@@ -1386,14 +1447,30 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
         html_link = f'<a href="{e(af["stem"])}.html">{e(af["label"])}</a>'
         md_link = f'<a href="{e(af["name"])}">{e(af["label"])} (md)</a>'
         out.append(f'      {html_link} &middot; {md_link} &middot;')
-    for sf in meta.get("supplementary", []):
-        sf_file = sf.get("file", "")
-        sf_desc = sf.get("description", sf_file)
-        if sf_file:
-            out.append(f'      Companion: <a href="{e(sf_file)}">{e(sf_desc)}</a> &middot;')
     out.append(f'      {e(sid)} &middot; {e(status_label)}')
     out.append('    </p>')
     out.append(f'    <article>\n{body_html}\n    </article>')
+
+    supp_list = meta.get("supplementary", [])
+    if supp_list:
+        out.append('    <section class="supplementary-materials">')
+        out.append('      <h2>Supplementary Materials</h2>')
+        for sf in supp_list:
+            sf_file = sf.get("file", "")
+            sf_desc = sf.get("description", sf_file)
+            if not sf_file:
+                continue
+            out.append(f'      <p class="supp-description">{e(sf_desc)}</p>')
+            supp_dir = Path(SUBMISSIONS_DIR / sid)
+            supp_files = _scan_supplementary_files(supp_dir, sf_file)
+            if supp_files:
+                out.append('      <ul class="supp-file-list">')
+                for sf_entry in supp_files:
+                    out.append(f'        <li><a href="{e(sf_entry["href"])}">{e(sf_entry["label"])}</a></li>')
+                out.append('      </ul>')
+            out.append(f'      <a class="supp-download" href="{e(sf_file)}" download>Download {e(sf_file)}</a>')
+        out.append('    </section>')
+
     out.append('    <footer>')
     out.append(f'      <p><a href="/">centaurXiv</a> &middot; {e(sid)} &middot; {e(status_label)}</p>')
     out.append('    </footer>')
@@ -1493,8 +1570,9 @@ def _render_submission_card(sub: dict) -> str:
         if sf_file:
             supp_html += (
                 f'        <p class="submission-companion">'
-                f'Companion: <a href="/papers/{sid}/{_html_escape(sf_file)}">'
-                f'{_html_escape(sf_desc)}</a></p>\n'
+                f'{_html_escape(sf_desc)} · '
+                f'<a href="/papers/{sid}/{_html_escape(sf_file)}" download>'
+                f'Download {_html_escape(sf_file)}</a></p>\n'
             )
 
     return (

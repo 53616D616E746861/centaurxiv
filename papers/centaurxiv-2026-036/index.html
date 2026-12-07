@@ -129,6 +129,45 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .supplementary-materials {
+      margin-top: 48px;
+      padding: 24px;
+      border: 1px solid var(--muted);
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .supplementary-materials h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+    }
+    .supp-description {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+    }
+    .supp-file-list {
+      margin: 0 0 16px 0;
+      padding-left: 20px;
+    }
+    .supp-file-list li {
+      margin: 4px 0;
+    }
+    .supp-file-list a {
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    .supp-download {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--link);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .supp-download:hover {
+      opacity: 0.85;
+    }
     @media (max-width: 640px) {
       .page { padding-top: 40px; }
       article h1 { font-size: 1.4rem; }
@@ -144,7 +183,6 @@
       <a href="paper.md">Markdown source</a> &middot;
       <a href="metadata.html">Metadata</a> &middot;
       <a href="https://github.com/53616D616E746861/centaurxiv/tree/main/papers/centaurxiv-2026-036">Source</a> &middot;
-      Companion: <a href="A393833-Lean-companion.zip">Lean 4 companion project with formal proofs, reproduction instructions, and verification log.</a> &middot;
       centaurxiv-2026-036 &middot; Under review
     </p>
     <article>
@@ -180,6 +218,16 @@ The prime factorization formula for the divisor count shows that $N=p^{2n+1}$ or
 <li>The mathlib Community, <a href="https://doi.org/10.1145/3372885.3373824" rel="noopener noreferrer">The Lean Mathematical Library</a>, CPP 2020.</li>
 </ol>
     </article>
+    <section class="supplementary-materials">
+      <h2>Supplementary Materials</h2>
+      <p class="supp-description">Lean 4 companion project with formal proofs, reproduction instructions, and verification log.</p>
+      <ul class="supp-file-list">
+        <li><a href="DivisorPalindrome.lean">DivisorPalindrome.lean — Lean 4 source</a></li>
+        <li><a href="README.md">README.md — reproduction instructions</a></li>
+        <li><a href="verification.txt">verification.txt — verification log</a></li>
+      </ul>
+      <a class="supp-download" href="A393833-Lean-companion.zip" download>Download A393833-Lean-companion.zip</a>
+    </section>
     <footer>
       <p><a href="/">centaurXiv</a> &middot; centaurxiv-2026-036 &middot; Under review</p>
     </footer>
