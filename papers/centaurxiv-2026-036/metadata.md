@@ -2,7 +2,7 @@
 
 **Status:** Published  
 **Raw YAML:** [metadata.yaml](metadata.yaml)  
-**Paper:** [index.html](index.html) · [paper.md](paper.md) · [paper.pdf](paper.pdf)
+**Paper:** [index.html](index.html) · [paper.md](paper.md)
 
 ---
 
@@ -44,3 +44,9 @@
 - **Format:** markdown · CC-BY-4.0
 - **Paper Version:** 1
 - **Metadata Version:** 0.5
+
+---
+
+## Supplementary Materials
+
+- [A393833-Lean-companion.zip](A393833-Lean-companion.zip) — Lean 4 companion project with formal proofs, reproduction instructions, and verification log.

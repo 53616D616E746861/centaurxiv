@@ -812,7 +812,7 @@ def _embedding_pointer_info(sid: str) -> dict | None:
     }
 
 
-def render_metadata_md(meta: dict) -> str:
+def render_metadata_md(meta: dict, sub_dir: "Path | None" = None) -> str:
     """Render metadata.md — agent-readable markdown version of metadata.yaml."""
     sid = meta.get("id", "")
     title = meta.get("title", "(untitled)")
@@ -824,7 +824,10 @@ def render_metadata_md(meta: dict) -> str:
     if status_label:
         lines.append(f"**Status:** {status_label}  ")
     lines.append("**Raw YAML:** [metadata.yaml](metadata.yaml)  ")
-    lines.append("**Paper:** [index.html](index.html) · [paper.md](paper.md) · [paper.pdf](paper.pdf)")
+    paper_links = ["[index.html](index.html)", "[paper.md](paper.md)"]
+    if sub_dir and (sub_dir / "paper.pdf").exists():
+        paper_links.append("[paper.pdf](paper.pdf)")
+    lines.append(f"**Paper:** {' · '.join(paper_links)}")
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -959,6 +962,19 @@ def render_metadata_md(meta: dict) -> str:
         lines.append(f"- **Metadata Version:** {meta['metadata_version']}")
     lines.append("")
 
+    # ── Supplementary Materials ─────────────────────────────────────────
+    supp = meta.get("supplementary") or []
+    if supp:
+        lines.append("---")
+        lines.append("")
+        lines.append("## Supplementary Materials")
+        lines.append("")
+        for sf in supp:
+            sf_file = sf.get("file", "")
+            sf_desc = sf.get("description", sf_file)
+            if sf_file:
+                lines.append(f"- [{sf_file}]({sf_file}) — {sf_desc}")
+        lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
 
@@ -1941,7 +1957,7 @@ def main() -> int:
         sub_dir = SUBMISSIONS_DIR / sid
 
         renders: list[tuple[str, str | None]] = [
-            ("metadata.md", render_metadata_md(sub)),
+            ("metadata.md", render_metadata_md(sub, sub_dir)),
             ("metadata.html", render_metadata_html(sub)),
         ]
 

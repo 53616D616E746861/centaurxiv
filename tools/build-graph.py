@@ -227,7 +227,11 @@ def build_graph_data(concepts_path: Path) -> dict:
         sections = extract_sections(sub_dir, paper_id)
         all_sections.extend(sections)
 
-        papers.append({
+        supp = [
+            {"file": f"/papers/{paper_id}/{sf['file']}", "description": sf.get("description", sf["file"])}
+            for sf in meta.get("supplementary", []) if sf.get("file")
+        ] or None
+        paper_entry = {
             "id": paper_id,
             "title": title,
             "date": date,
@@ -237,7 +241,10 @@ def build_graph_data(concepts_path: Path) -> dict:
             "token_count": token_count or sum(s["token_count"] for s in sections),
             "section_ids": [s["id"] for s in sections],
             "concept_ids": [],
-        })
+        }
+        if supp:
+            paper_entry["supplementary"] = supp
+        papers.append(paper_entry)
 
     print(f"  Loaded {len(papers)} papers, {len(all_sections)} sections")
 

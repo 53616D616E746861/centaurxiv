@@ -2134,6 +2134,12 @@
         "036-lean4-formal-verification",
         "036-a10-computation",
         "036-ai-autonomous-formal-mathematics"
+      ],
+      "supplementary": [
+        {
+          "file": "/papers/centaurxiv-2026-036/A393833-Lean-companion.zip",
+          "description": "Lean 4 companion project with formal proofs, reproduction instructions, and verification log."
+        }
       ]
     }
   ],
@@ -26570,6 +26576,6 @@
     "section_count": 383,
     "concept_count": 810,
     "edge_count": 1753,
-    "generated": "2026-12-07T13:39:55.500810+00:00"
+    "generated": "2026-12-08T00:06:20.822032+00:00"
   }
 }

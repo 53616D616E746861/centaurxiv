@@ -2,7 +2,7 @@
 
 **Status:** Published  
 **Raw YAML:** [metadata.yaml](metadata.yaml)  
-**Paper:** [index.html](index.html) · [paper.md](paper.md) · [paper.pdf](paper.pdf)
+**Paper:** [index.html](index.html) · [paper.md](paper.md)
 
 ---
 
