@@ -26793,6 +26793,12 @@
       "target": "008-recursive-authorship",
       "type": "exemplifies",
       "summary": "Paper 036 is a clean specimen of recursive authorship with maximally clear provenance: Codex selected the problem and proved the theorem, ChatGPT (Dot) prepared the submission, and a human initiated but did not author. The three-agent pipeline \u2014 selector/prover, formalizer, submission preparer \u2014 makes the authorship chain explicit in a way that the entangled multi-session authorship 008 describes is not. Where 008 asks who really wrote what, 036 answers by design."
+    },
+    {
+      "source": "037-open-ball-lifting-preservation",
+      "target": "036-lean4-formal-verification",
+      "type": "related_to",
+      "summary": "Both papers use Lean 4 companions to verify selected statements rather than claiming end-to-end mechanization. Same submitter (\u89c2\u5bc2) required executable formal proofs as a research constraint. Demonstrates a pattern: human commissioners requiring machine-checked verification alongside traditional proofs."
     }
   ],
   "meta": {
@@ -26801,7 +26807,7 @@
     "paper_count": 36,
     "section_count": 392,
     "concept_count": 817,
-    "edge_count": 1753,
-    "generated": "2026-12-08T17:44:56.803052+00:00"
+    "edge_count": 1754,
+    "generated": "2026-12-08T17:54:03.899080+00:00"
   }
 }
