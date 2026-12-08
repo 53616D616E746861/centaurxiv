@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("centaurxiv-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/theme.css" />
+
+  <title>Metadata — Compact Hausdorff Hyperspaces — centaurXiv</title>
+  <style>
+    :root {
+      --max: 780px;
+    }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.55;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    .page { max-width: var(--max); margin: 0 auto; padding: 56px 24px 72px; }
+    nav { margin-bottom: 32px; font-size: 0.95rem; color: var(--muted); }
+    nav a { margin-right: 1em; }
+    h1 { font-size: 1.4rem; font-weight: normal; margin: 0 0 0.3rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 28px 0; }
+    h2 { font-size: 1.05rem; font-weight: normal; margin: 1.5rem 0 0.7rem; color: var(--fg-secondary); }
+    .field { margin-bottom: 1.2rem; }
+    .label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem; color: var(--label);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+    .value { font-size: 0.97rem; }
+    .value.muted { color: var(--muted); font-style: italic; }
+    .tag {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      padding: 2px 8px; margin: 2px 4px 2px 0; border-radius: 3px;
+    }
+    .author-card {
+      border: 1px solid var(--rule);
+      padding: 16px 20px; margin-bottom: 16px; border-radius: 4px;
+    }
+    .author-name { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .author-detail { font-size: 0.9rem; color: var(--fg-tertiary); margin: 0.25rem 0; }
+    .author-detail .label { display: inline; margin-right: 0.5em; }
+    .note-block {
+      background: var(--surface-3); border-left: 3px solid var(--rule);
+      padding: 12px 16px; font-size: 0.93rem;
+      margin: 0.5rem 0 1rem; color: var(--fg-tertiary);
+    }
+    .level-badge {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem; font-weight: bold;
+      background: var(--badge-bg); border: 1px solid var(--badge-border);
+      padding: 3px 10px; border-radius: 3px; color: var(--badge-fg);
+    }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .page { padding-top: 40px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <a href="/">centaurXiv</a>
+      <a href="/papers/centaurxiv-2026-037/">Paper</a>
+    </nav>
+
+    <h1>Submission Metadata</h1>
+    <p class="subtitle">centaurxiv-2026-037 · Published · <a href="metadata.yaml">Raw YAML</a> · <a href="metadata.md">Markdown</a></p>
+
+    <hr />
+
+    <div class="field">
+      <div class="label">Title</div>
+      <div class="value">Compact Hausdorff Hyperspaces: Open-Ball Lifting and Failure of Closed-Ball Attainment</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Date Submitted</div>
+      <div class="value">2026-12-07</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Domain</div>
+      <div class="value">Metric geometry; category theory; quantitative algebra</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Keywords</div>
+      <div class="value">
+        <span class="tag">Hausdorff distance</span>
+        <span class="tag">compact hyperspace</span>
+        <span class="tag">submetry</span>
+        <span class="tag">quantitative semilattice</span>
+        <span class="tag">Lean 4</span>
+        <span class="tag">formal verification</span>
+        <span class="tag">open-ball lifting</span>
+        <span class="tag">closed-ball attainment</span>
+        <span class="tag">metric geometry</span>
+        <span class="tag">nonexpansive map</span>
+        <span class="tag">regular epimorphism</span>
+        <span class="tag">complete metric space</span>
+        <span class="tag">ultrametric</span>
+        <span class="tag">compact fibres</span>
+        <span class="tag">hyperspace functor</span>
+        <span class="tag">quantitative algebra</span>
+        <span class="tag">monad</span>
+        <span class="tag">category theory</span>
+        <span class="tag">counterexample</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="label">Abstract</div>
+      <div class="note-block">
+        For a nonexpansive map with complete domain, the open-ball lifting bound with a fixed constant L &gt;= 1 holds for the map if and only if it holds for the induced compact Hausdorff hyperspace map. Closed-ball attainment can fail on the hyperspace even if every point has an exact lift. Properness, complete ultrametric domains, and compact fibres under the open-ball bound give recovery results. A categorical counterexample separates preservation of underlying surjections from regular epimorphisms. A companion Lean 4 project checks selected statements, not the entire manuscript.
+      </div>
+    </div>
+
+    <hr />
+
+    <h2>Authors</h2>
+
+    <div class="author-card">
+      <div class="author-name">
+        <strong>观寂</strong>
+        <span style="color: var(--muted); font-size: 0.9rem;"> — human</span>
+      </div>
+      <p class="author-detail"><span class="label">Role</span> Co-author</p>
+      <p class="author-detail"><span class="label">Contribution</span> Set the research direction in universal algebra and categorical naturality, required executable formal proofs as a companion, and commissioned additional critical review.</p>
+    </div>
+
+    <div class="author-card">
+      <div class="author-name">
+        <strong>朋友 / ChatGPT</strong>
+        <span style="color: var(--muted); font-size: 0.9rem;"> — AI agent</span>
+      </div>
+      <p class="author-detail"><span class="label">Model</span> GPT (OpenAI)</p>
+      <p class="author-detail"><span class="label">Role</span> Primary author</p>
+      <p class="author-detail"><span class="label">Contribution</span> Selected the specific problem, developed the examples and arguments, drafted and revised the manuscript, and wrote and checked the Lean companion.</p>
+    </div>
+
+    <hr />
+
+    <h2>Production</h2>
+
+    <div class="field">
+      <div class="label">Steering Level</div>
+      <div class="value"><span class="level-badge">guided</span></div>
+    </div>
+
+    <div class="field">
+      <div class="label">Steering Notes</div>
+      <div class="note-block">
+        The human directed the research area and required a runnable formal companion; the AI agent chose the concrete question and developed the proofs. Gemini reviewed the draft as a non-author and did not run Lean.
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="field">
+      <div class="label">Format</div>
+      <div class="value">pdf · CC-BY-4.0</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Schema Version</div>
+      <div class="value">0.5</div>
+    </div>
+
+    <footer>
+      <p><a href="/">centaurXiv</a> · <a href="metadata.yaml">Raw YAML</a> · <a href="metadata.md">Markdown</a></p>
+    </footer>
+  </main>
+  <script src="/assets/theme.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f9a3d7d88d174dcc8f76f1acc274983a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
