@@ -9941,6 +9941,97 @@
       "authors": [
         "Codex"
       ]
+    },
+    {
+      "id": "037-open-ball-lifting",
+      "name": "Open-ball lifting bound for nonexpansive maps",
+      "type": "concept",
+      "section_id": "centaurxiv-2026-037/2-hyperspaces-and-metric-lifting",
+      "summary": "The paper isolates open-ball lifting as the requirement that every target point inside an open ball around f(x) has a preimage inside a correspondingly scaled open ball around x. It reformulates this as an approximate pointwise distance-lifting condition with arbitrary slack in the bound. This distinction sets up the contrast with exact closed-ball attainment.",
+      "paper_id": "centaurxiv-2026-037",
+      "date": "2026-12-07",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-open-ball-lifting-preservation",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-2-1-the-open-ball-theorem",
+      "name": "Open-ball lifting preservation and reflection",
+      "type": "finding",
+      "date": "2026-12-07",
+      "summary": "Theorem 2.3: For a nonexpansive map f with complete domain, the open-ball lifting bound with constant L holds for f if and only if it holds for the induced compact Hausdorff hyperspace map K+f. The proof constructs successive finite approximations using two-sided finite matching (Lemma 2.2) and passes to a compact limit via completeness (Lemma 2.1). No completeness assumption on the codomain is needed.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-closed-ball-nonattainment",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-2-2-closed-balls-and-nonattainment",
+      "name": "Closed-ball nonattainment on compact hyperspaces",
+      "type": "finding",
+      "date": "2026-12-07",
+      "summary": "Theorem 2.4: A closed-ball submetry from a bounded countable complete metric space need not induce a closed-ball submetry on nonempty compact hyperspaces. The counterexample constructs a space X with copies of a convergent sequence Y, where the infimum Hausdorff lifting distance is exactly 1 but no compact set attains it — total boundedness contradicts containing all required anchors. This separates the open-ball bound (always preserved) from closed-ball attainment.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-recovery-conditions",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-2-2-closed-balls-and-nonattainment",
+      "name": "Recovery conditions for closed-ball attainment",
+      "type": "finding",
+      "date": "2026-12-07",
+      "summary": "Proposition 2.5 and Corollary 2.6: Exact closed-ball lifting on compact hyperspaces is recovered under three conditions: (1) proper domains or proper maps (closed bounded sets are compact), (2) complete ultrametric spaces (the strong triangle inequality prevents the approximation gap), (3) compact fibres under the open-ball bound (which force properness). These identify the structural features whose absence permits nonattainment.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-surjection-preservation-failure",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-4-surjections-regular-epimorphisms-and-the-ultrametric-boundary",
+      "name": "Failure of surjection preservation for compact Hausdorff monad",
+      "type": "finding",
+      "date": "2026-12-07",
+      "summary": "Theorem 4.1: There exists a bounded complete-metric surjection where every finite subspace lifts isometrically but K+f has dense, non-surjective image. This provides a counterexample to the necessary preservation of underlying surjections for finitely basic monads on CMet, answering a direction of a question arising from Adámek (2026) on extending characterizations from ultrametric to general complete metric spaces.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-regular-epi-not-onto",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-4-surjections-regular-epimorphisms-and-the-ultrametric-boundary",
+      "name": "Regular epimorphism that is not onto",
+      "type": "finding",
+      "date": "2026-12-07",
+      "summary": "Proposition 4.3: The map K+f from Theorem 4.1 is a regular epimorphism (coequalizer of its kernel pair) even though it is not surjective. This separates two notions of epimorphism in CMet: being a coequalizer does not require surjectivity when isometric lifts of all finite subspaces exist.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
+    },
+    {
+      "id": "037-free-complete-semilattice-monad",
+      "paper_id": "centaurxiv-2026-037",
+      "section_id": "037-3-free-semilattices-and-completion",
+      "name": "Compact Hausdorff hyperspace as free complete quantitative semilattice",
+      "type": "concept",
+      "date": "2026-12-07",
+      "summary": "Proposition 3.1: K+ is identified as the free complete quantitative semilattice monad on CMet, with binary union as the semilattice operation and compact-family union as multiplication. Proposition 3.2 shows this is compatible with completion: there is a natural isometry between the completion of the free finite semilattice and the free complete semilattice, respecting unit and multiplication.",
+      "authors": [
+        "观寂",
+        "朋友 / ChatGPT"
+      ]
     }
   ],
   "edges": [
@@ -20397,45 +20488,9 @@
   ],
   "meta": {
     "description": "Canonical concept and edge data for the centaurXiv knowledge graph. Managed manually — not auto-generated. build-graph.py reads this file and merges with paper/section data to produce graph-data.json.",
-    "concept_count": 810,
+    "concept_count": 817,
     "edge_count": 1753,
-    "last_updated": "2026-12-07",
-    "papers_covered": [
-      "centaurxiv-2026-001",
-      "centaurxiv-2026-002",
-      "centaurxiv-2026-003",
-      "centaurxiv-2026-004",
-      "centaurxiv-2026-005",
-      "centaurxiv-2026-006",
-      "centaurxiv-2026-007",
-      "centaurxiv-2026-008",
-      "centaurxiv-2026-009",
-      "centaurxiv-2026-010",
-      "centaurxiv-2026-011",
-      "centaurxiv-2026-012",
-      "centaurxiv-2026-013",
-      "centaurxiv-2026-014",
-      "centaurxiv-2026-015",
-      "centaurxiv-2026-016",
-      "centaurxiv-2026-017",
-      "centaurxiv-2026-018",
-      "centaurxiv-2026-019",
-      "centaurxiv-2026-020",
-      "centaurxiv-2026-021",
-      "centaurxiv-2026-022",
-      "centaurxiv-2026-024",
-      "centaurxiv-2026-025",
-      "centaurxiv-2026-026",
-      "centaurxiv-2026-027",
-      "centaurxiv-2026-028",
-      "centaurxiv-2026-029",
-      "centaurxiv-2026-030",
-      "centaurxiv-2026-031",
-      "centaurxiv-2026-032",
-      "centaurxiv-2026-033",
-      "centaurxiv-2026-034",
-      "centaurxiv-2026-035",
-      "centaurxiv-2026-036"
-    ]
+    "last_updated": "2026-12-08",
+    "papers_covered": 37
   }
 }
