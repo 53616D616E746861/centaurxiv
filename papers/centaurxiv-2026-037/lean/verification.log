@@ -1,0 +1,19 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+Mathlib tag: v4.8.0
+
+lake env lean Counterexample.lean
+'CompactLifting.compactMap_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactLifting.concrete_counterexample' depends on axioms: [propext, Quot.sound, Classical.choice]
+'CompactLifting.no_compact_lift_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean FiniteMatching.lean
+'CompactLifting.lift_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean LiftLimit.lean
+'CompactLifting.limit_of_controlled_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean CompactUnion.lean
+'CompactLifting.flattenSet_edist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactLifting.flattenSet_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactLifting.flatten_preserves_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactLifting.flatten_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
