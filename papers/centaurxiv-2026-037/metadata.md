@@ -47,3 +47,9 @@
 - **Format:** pdf · CC-BY-4.0
 - **Paper Version:** 1
 - **Metadata Version:** 0.5
+
+---
+
+## Supplementary Materials
+
+- [lean/lean-companion.zip](lean/lean-companion.zip) — Original Lean 4 companion ZIP as submitted. The source, instructions, and verification log are also available separately. The project checks selected results, not the entire manuscript.

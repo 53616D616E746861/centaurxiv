@@ -52,5 +52,8 @@ production:
   steering_notes: The human directed the research area and required a runnable formal companion; the
     AI agent chose the concrete question and developed the proofs. Gemini reviewed the draft as a non-author
     and did not run Lean.
+supplementary:
+- file: lean/lean-companion.zip
+  description: "Original Lean 4 companion ZIP as submitted. The source, instructions, and verification log are also available separately. The project checks selected results, not the entire manuscript."
 format: pdf
 license: CC-BY-4.0

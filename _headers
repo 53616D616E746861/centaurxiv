@@ -4,6 +4,9 @@
 /papers/*.md
   Content-Type: text/markdown; charset=utf-8
 
+/papers/centaurxiv-2026-037/lean/*.lean
+  Content-Type: text/plain; charset=utf-8
+
 /docs/*.md
   Content-Type: text/markdown; charset=utf-8
 
