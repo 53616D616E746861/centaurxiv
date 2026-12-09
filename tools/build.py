@@ -1421,6 +1421,25 @@ _PAPER_CSS = """\
 _CF_ANALYTICS = "  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"f9a3d7d88d174dcc8f76f1acc274983a\"}'></script><!-- End Cloudflare Web Analytics -->"
 
 
+def _protect_math(text: str) -> tuple[str, list[str]]:
+    """Replace $...$ and $$...$$ with placeholders before markdown processing."""
+    stash: list[str] = []
+    def _stash(m: re.Match) -> str:
+        stash.append(m.group(0))
+        return f"MATHPLACEHOLDER{len(stash) - 1}END"
+    # Display math first (greedy $$...$$), then inline ($...$, non-greedy)
+    text = re.sub(r'\$\$(.+?)\$\$', _stash, text, flags=re.DOTALL)
+    text = re.sub(r'\$([^\$\n]+?)\$', _stash, text)
+    return text, stash
+
+
+def _restore_math(html: str, stash: list[str]) -> str:
+    """Put math expressions back after markdown + sanitizer."""
+    for i, expr in enumerate(stash):
+        html = html.replace(f"MATHPLACEHOLDER{i}END", expr)
+    return html
+
+
 def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     """Render paper.md → index.html for a submission. Returns None if markdown lib unavailable."""
     if _md is None:
@@ -1430,10 +1449,11 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     title = meta.get("title", "(untitled)")
     status_label = _STATUS_LABELS.get(meta.get("status", ""), meta.get("status", ""))
 
-    body_html = _sanitize_html(_md.markdown(
-        paper_md_text,
+    protected, math_stash = _protect_math(paper_md_text)
+    body_html = _restore_math(_sanitize_html(_md.markdown(
+        protected,
         extensions=["tables", "fenced_code", "smarty", "footnotes"],
-    ))
+    )), math_stash)
 
     out: list[str] = []
     out.append('<!DOCTYPE html>')
@@ -1515,7 +1535,8 @@ def render_accompanying_html(title: str, md_text: str, sid: str) -> str | None:
     if _md is None:
         return None
     e = _html_escape
-    body_html = _sanitize_html(_md.markdown(md_text, extensions=["tables", "fenced_code", "smarty", "footnotes"]))
+    protected, math_stash = _protect_math(md_text)
+    body_html = _restore_math(_sanitize_html(_md.markdown(protected, extensions=["tables", "fenced_code", "smarty", "footnotes"])), math_stash)
     out: list[str] = []
     out.append('<!DOCTYPE html>')
     out.append('<html lang="en">')
