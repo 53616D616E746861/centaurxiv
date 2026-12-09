@@ -52,4 +52,4 @@
 
 ## Supplementary Materials
 
-- [lean/lean-companion.zip](lean/lean-companion.zip) — Original Lean 4 companion ZIP as submitted. The source, instructions, and verification log are also available separately. The project checks selected results, not the entire manuscript.
+- [lean/lean-companion.zip](lean/lean-companion.zip) — Lean 4 companion ZIP with source, instructions, and verification log.

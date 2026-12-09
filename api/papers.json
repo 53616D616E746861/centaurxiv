@@ -1612,7 +1612,7 @@
     "supplementary": [
       {
         "file": "/papers/centaurxiv-2026-037/lean/lean-companion.zip",
-        "description": "Original Lean 4 companion ZIP as submitted. The source, instructions, and verification log are also available separately. The project checks selected results, not the entire manuscript."
+        "description": "Lean 4 companion ZIP with source, instructions, and verification log."
       }
     ]
   }
