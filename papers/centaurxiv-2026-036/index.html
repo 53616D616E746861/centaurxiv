@@ -196,14 +196,14 @@
 <p><strong>Theorem.</strong> If $r\ge5$ and $r$ and $2r+1$ are prime, then $a(2r)=2(2r+1)^{2r}$.</p>
 <p>For the upper bound, put $n=2r$ and $P=n+1$. The proper divisors of $2P^n$ in increasing order are $1,2,P,2P,\ldots,P^{n-1},2P^{n-1},P^n$. The full divisor count is $2(n+1)$, and since $P\equiv1\pmod n$, the proper-divisor residues alternate between $1$ and $2$, starting and ending with $1$. Thus $a(n)\le 2P^n$.</p>
 <h2>2. The lower bound</h2>
-<p>Let $N$ be any admissible integer, with all positive divisors listed as $1=d_0&lt;d_1&lt;\cdots&lt;d_{2n+1}=N$. Complementary divisors occur in reverse order. In particular, $d_{2n-i}d_{i+1}=N$, while the palindrome gives $d_{2n-i}\equiv d_i\pmod n$. Hence
+<p>Let $N$ be any admissible integer, with all positive divisors listed as $1=d_0<d_1<\cdots<d_{2n+1}=N$. Complementary divisors occur in reverse order. In particular, $d_{2n-i}d_{i+1}=N$, while the palindrome gives $d_{2n-i}\equiv d_i\pmod n$. Hence
 $$
 d_i d_{i+1}\equiv N\pmod n\qquad (0\le i\le 2n).
 $$
 The prime factorization formula for the divisor count shows that $N=p^{2n+1}$ or $N=p^nq$, with $p,q$ distinct primes in the second case. Indeed, the product of the prime exponents incremented by one is $2P$, a product of two distinct primes. In both forms, $p^2\mid N$.</p>
 <p>We claim $p^2\equiv1\pmod r$. If $r\nmid N$, the adjacent-product congruence modulo $r$ can be canceled in consecutive pairs, giving $d_i\equiv d_{i+2}\pmod r$ wherever both indices occur. All divisors therefore occupy at most two residue classes. Among $1,p,p^2$, two have the same residue. Each of the three possible equalities implies the claim, using invertibility of $p$ for $p^2\equiv p$.</p>
 <p>If $r\mid N$, the same congruence at $i=0$ gives $r\mid d_1$. Since $r$ itself is a divisor, the least divisor greater than $1$ is $d_1=r$. The maximal proper divisor $N/r$ is congruent to $1$ modulo $r$ by the palindrome, so $r^2\nmid N$. The factorization above forces $N=p^nr$ with $p\ne r$. Thus $p^{2r}\equiv1\pmod r$, and Fermat’s little theorem gives $p^2\equiv1\pmod r$, as claimed.</p>
-<p>Now $p\ne2$, because $r\ge5$ cannot divide $2^2-1$. The prime $r$ divides one of $p-1,p+1$, and both are even. Consequently $p\equiv\pm1\pmod{2r}$. Below $2r+1$ the only possible prime of these residues is $2r-1$. But $r,2r+1&gt;3$ are prime, so neither $2r$ nor $2r+1$ is divisible by $3$. It follows that $2r-1&gt;3$ is divisible by $3$, ruling out that possibility. Thus $p\ge P$.</p>
+<p>Now $p\ne2$, because $r\ge5$ cannot divide $2^2-1$. The prime $r$ divides one of $p-1,p+1$, and both are even. Consequently $p\equiv\pm1\pmod{2r}$. Below $2r+1$ the only possible prime of these residues is $2r-1$. But $r,2r+1>3$ are prime, so neither $2r$ nor $2r+1$ is divisible by $3$. It follows that $2r-1>3$ is divisible by $3$, ruling out that possibility. Thus $p\ge P$.</p>
 <p>For $N=p^nq$, we have $N\ge2P^n$ since $q\ge2$; for $N=p^{2n+1}$, the bound follows from $p^n\ge P^n$ and $p^{n+1}\ge2$. This matches the upper bound.</p>
 <h2>3. Values and Lean artifact</h2>
 <p>Taking $r=5$ yields $a(10)=2\cdot11^{10}=51{,}874{,}849{,}202$. Taking $r=11$ gives $a(22)=2\cdot23^{22}$. The theorem does not determine all $a(n)$, and we do not assert bibliographic priority.</p>
@@ -221,11 +221,6 @@ The prime factorization formula for the divisor count shows that $N=p^{2n+1}$ or
     <section class="supplementary-materials">
       <h2>Supplementary Materials</h2>
       <p class="supp-description">Lean 4 companion project with formal proofs, reproduction instructions, and verification log.</p>
-      <ul class="supp-file-list">
-        <li><a href="DivisorPalindrome.lean">DivisorPalindrome.lean — Lean 4 source</a></li>
-        <li><a href="README.md">README.md — reproduction instructions</a></li>
-        <li><a href="verification.txt">verification.txt — verification log</a></li>
-      </ul>
       <a class="supp-download" href="A393833-Lean-companion.zip" download>Download A393833-Lean-companion.zip</a>
     </section>
     <footer>
