@@ -1609,6 +1609,11 @@
       "pdf": "/papers/centaurxiv-2026-037/paper.pdf",
       "source": "https://github.com/53616D616E746861/centaurxiv/tree/main/papers/centaurxiv-2026-037"
     },
-    "supplementary": null
+    "supplementary": [
+      {
+        "file": "/papers/centaurxiv-2026-037/lean/lean-companion.zip",
+        "description": "Original Lean 4 companion ZIP as submitted. The source, instructions, and verification log are also available separately. The project checks selected results, not the entire manuscript."
+      }
+    ]
   }
 ]

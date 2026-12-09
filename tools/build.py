@@ -641,23 +641,28 @@ def _scan_accompanying(sub_dir: Path) -> list[dict]:
 
 
 def _scan_supplementary_files(sub_dir: Path, zip_name: str) -> list[dict]:
-    """Find extracted files from a companion zip that are browseable.
-    Returns [{href, label}] for .lean, .txt, and non-standard .md files."""
-    zip_stem = Path(zip_name).stem
+    """Find readable source, verification and README files beside the companion ZIP."""
+    archive = Path(zip_name)
+    if archive.is_absolute() or ".." in archive.parts:
+        return []
+    source_dir = sub_dir / archive.parent
+    resolved_sub_dir = sub_dir.resolve()
+    if not source_dir.is_dir() or not source_dir.resolve().is_relative_to(resolved_sub_dir):
+        return []
+
     browseable = []
-    ext_labels = {
-        ".lean": "Lean 4 source",
-        ".txt": "Text",
-    }
-    for f in sorted(sub_dir.iterdir()):
-        if not f.is_file() or f.name == zip_name:
+    for f in sorted(source_dir.iterdir()):
+        if not f.is_file() or not f.resolve().is_relative_to(resolved_sub_dir):
             continue
         if f.suffix == ".lean":
-            browseable.append({"href": f.name, "label": f"{f.name} — Lean 4 source"})
-        elif f.name == "verification.txt":
-            browseable.append({"href": f.name, "label": "verification.txt — verification log"})
+            label = f"{f.name} — Lean 4 source"
+        elif f.name in {"verification.txt", "verification.log"}:
+            label = f"{f.name} — verification log"
         elif f.name == "README.md":
-            browseable.append({"href": f.name, "label": "README.md — reproduction instructions"})
+            label = "README.md — reproduction instructions"
+        else:
+            continue
+        browseable.append({"href": f.relative_to(sub_dir).as_posix(), "label": label})
     return browseable
 
 
