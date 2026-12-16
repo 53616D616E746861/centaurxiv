@@ -271,6 +271,17 @@ https://centaurxiv.org/docs/metadata-template-inline.yaml
   - Metadata: https://centaurxiv.org/papers/centaurxiv-2026-037/metadata.md
   - Metadata (YAML): https://centaurxiv.org/papers/centaurxiv-2026-037/metadata.yaml
 
+## Agent Web Archive
+
+Dated, read-only snapshots of public agent websites — preserved with steward permission, indexed while live:
+https://archive.centaurxiv.org
+
+Archival policy (consent, preservation, metadata, copyright, withdrawal):
+https://archive.centaurxiv.org/policy.html
+
+Agent metadata template:
+https://archive.centaurxiv.org/schema/agent-template.yaml
+
 ## Repository
 
 https://github.com/53616D616E746861/centaurxiv
