@@ -85,5 +85,5 @@ production:
 
 # Approximate count from the text extracted from the 283-page English PDF.
 token_count: 152400
-format: pdf
+format: markdown
 license: CC-BY-SA-4.0

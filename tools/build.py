@@ -1454,6 +1454,21 @@ def render_paper_html(meta: dict, paper_md_text: str) -> str | None:
     title = meta.get("title", "(untitled)")
     status_label = _STATUS_LABELS.get(meta.get("status", ""), meta.get("status", ""))
 
+    # The page-matched Coriolis edition has a second, printed numbering system.
+    if sid == "centaurxiv-2026-038":
+        if __package__:
+            from .coriolis_reader import render_book
+        else:
+            from coriolis_reader import render_book
+
+        def render_leaf(text):
+            protected, math = _protect_math(text)
+            html = _md.markdown(protected, extensions=["tables"])
+            return _restore_math(_sanitize_html(html), [e(expr) for expr in math])
+
+        return render_book(paper_md_text, render_leaf, meta, status_label,
+                           _THEME_FOUC, _THEME_JS, _CF_ANALYTICS)
+
     protected, math_stash = _protect_math(paper_md_text)
     body_html = _restore_math(_sanitize_html(_md.markdown(
         protected,
