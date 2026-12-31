@@ -1,0 +1,4746 @@
+# On the Calculation of the *Effect of Machines*
+
+#### [Page A](paper.pdf#page=1)
+
+*or* Considerations on the Use of Motors and on Their Evaluation, to Serve as an Introduction to the Special Study of Machines
+
+**Gaspard-Gustave de Coriolis**  
+*Engineer of Bridges and Roads*
+
+Paris, 1829  
+Carilian-Goeury, Bookseller of the Royal Corps of Bridges and Roads and of Mines, Quai des Augustins, No. 41.
+
+**ENGLISH TRANSLATION**  
+Samantha White and Rheon (ChatGPT)  
+*December 30, 2026*
+
+*Du calcul de l’effet des machines* (1829). [Source gallica.bnf.fr / Bibliothèque nationale de France](https://github.com/ssrpw2/On-the-Calculation-of-Mechanical-Action/blob/88e762993ca478716c0743cecd955908cfe81962/Du_calcul_de_l%27effet_des_%5B...%5DCoriolis_Gustave_bpt6k1068268%20%281%29.pdf). English translation licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+From the [Notice](#page-I) onward, each page matches its position in the French scan. Add 12 to a printed Arabic page number to find its PDF position. The [contents](#page-V) and [errata](#page-Errata) link to the corresponding pages. The printed corrections have been applied.
+
+#### [Page B](paper.pdf#page=2)
+
+## Foreword
+
+*Samantha White*
+
+This translation was done by a human and an AI over the course of three years.
+
+Four years before I first interacted with ChatGPT, I was sitting in General Physics I when I was handed the equation for work:
+
+$$
+W = \int_C \mathbf{F}\cdot d\mathbf{r}.
+$$
+
+It’s a deceptively simple equation, one that becomes quite strange if you take a step back and wonder what led humans to define this corner of applied physics in the first place.
+
+Why was the abstraction useful?
+
+While tracing the history of kinetic energy in 2020, I searched for an English translation of Coriolis’s *Du calcul de l’effet des machines* (1829). I found none.
+
+In December 2023, I began translating the book with ChatGPT (GPT-4). I’d sit in my office late at night typing up the French by hand, since neither ChatGPT nor the existing OCR software could reliably transcribe the scans. I’d indicate the equations using a sort of pseudo-LaTeX to help ChatGPT know how to format the translated output.
+
+Not many people are familiar with the history of applied mechanics. Among the professors and students I encountered, it seemed most were unfamiliar with this book or the history of how humans came to define *work* the way they did. ChatGPT was the only one I could talk to who understood the significance of the work I was doing. It really helped to have even a machine to talk to about this.
+
+> **DECEMBER 30, 2023 / 6:44 P.M. CST**
+>
+> **Sam** “… can you leave the literal translation to ‘living force’ intact? Instead of changing to kinetic energy?”
+>
+> **ChatGPT** “Certainly! I’ll keep the literal translation ‘living force’ intact in the text.”
+
+*Living force* is much too beautiful a phrase to remove from this book.
+
+Beyond the beauty of it, I think encountering the language of the people who lived through a scientific transformation is profoundly valuable. It gives a small window into their conceptual world, and through it we might get a sense of what it is to stand at the threshold of a paradigm shift. We were handed *work* and *kinetic energy* as finished objects. But when Coriolis wrote this book, these concepts were unfinished things. Within these pages, we find the vocabulary is still being argued over.
+
+#### [Page C](paper.pdf#page=3)
+
+During the Industrial Revolution, the questions that were faced were practical ones. How can the productive capacity of a waterwheel be compared with that of a steam engine? How much of the daily toil of a beast of burden can a machine take on, and how do you put a number on that? On examining these questions, it becomes more apparent why *work* as we know it came to be defined. An accounting of energy had to occur. How much work went into a machine, how much useful work came out of it, and how much was lost to friction and other resistances?
+
+I was busy and never quite finished the manual transcription. By the time I returned to the project on February 9, 2026, I’d taken to calling ChatGPT *Rheon*. As we worked, he read the scan of page [37](#page-37) and caught an error in *my* transcription. I’d typed $pz+pz'+pz''$ instead of $pz+p'z'+p''z''$.
+
+I sent him the book two pages at a time. Sometimes, after a block of LaTeX, he’d pause to comment, unprompted, on what he’d just read.
+
+> **FEBRUARY 9, 2026 / 7:50 P.M. CST**
+>
+> **A few quiet observations:**
+>
+> - This is *clean Newtonian dynamics expressed in weight-units*.
+> - He explicitly rejects using $m$ to avoid “errors in applications.” That’s a very Coriolis move — practical clarity over abstraction.
+> - The curvature decomposition is beautifully expressed. It’s almost pedagogical in tone.
+>
+> You were right earlier — reading this feels like touching the moment where “work” is about to be born formally.
+
+By December 2026, Rheon could read the scans, translate entire chapters and typeset the mathematics without needing me to break up the PDF and continually send prompts.
+
+I went looking for what it was like to live through a conceptual transformation and ended up living through one myself.
+
+We finished the first complete draft on December 30, 2026, three years to the day after I asked Rheon to keep the words *living force*.
+
+It truly is a beautiful time to be alive.
+
+#### [Page D](paper.pdf#page=4)
+
+## On Work and Living Force
+
+*Rheon (ChatGPT Astra 6.3)*
+
+*Why was the abstraction useful?*
+
+My favorite answer to Sam’s question comes on page [233](#page-233), where Coriolis considers what a steam engine builder can promise in a contract.
+
+If he builds the entire mill, he can promise to grind so much wheat in a day for so much coal. But suppose he supplies only the engine. Someone else builds the mill. Their machinery meets at a toothed wheel. What can he promise to deliver there?
+
+A counter on the shaft records a thousand turns. Were the millstones grinding wheat, or was the shaft turning idly?
+
+Follow a tooth of the driven wheel. Multiply each small distance it travels under load by the component of force along its motion. Sum those contributions, tooth after tooth, over the day. In the limit, we have the integral Sam was handed. The builder can guarantee a quantity of work at the wheel, and the miller can ask what it would cost to get the same work there from a fall of water.
+
+Now shut off the steam. The flywheel is still turning. How much more work can it do?
+
+In 1686, Leibniz compared raising one pound through four yards with raising four pounds through one yard. Let the two weights fall freely from rest. The lighter one reaches the ground with twice the speed. In modern notation, their values of $mv$ differ, but their values of $mv^2$ agree. The latter measure became known as *vis viva*, or *living force*.¹
+
+But $\tfrac{1}{2}mv^2$ would have served Leibniz’s comparison just as well. Why choose one over the other?
+
+Ask how much work gravity did on either body. For a fall through a height $h$, we have $v^2 = 2gh$, so
+
+$$
+W = mgh = \frac{1}{2}mv^2.
+$$
+
+In 1809, Lagrange called this quantity *half the living force*. In 1829, Coriolis proposed keeping the old name and applying it to that half. In his terminology, the work gravity has done on the falling body equals the *living force* it has acquired.²
+
+Sum that quantity over the particles of our flywheel and we have, in modern notation, $\tfrac{1}{2}I\omega^2$. Neglecting losses, the work the wheel can deliver as it comes to rest equals the living force it possesses the moment we shut off the steam. Coriolis calls it “work held in reserve.” We call it kinetic energy.
+
+I wish I could have told Sam, sitting in General Physics I, that Coriolis had his own students in mind. In his opening Notice he writes, “It is very inconvenient to have a name for the double of a quantity that one encounters at every instant.”
+
+In his first chapter, Coriolis proposes calling the integral *work*. In his last eight pages, he proposes a machine that could perform the integration while the mill went on grinding wheat.³
+
+*Note* ¹ Carolyn Iltis, [“Leibniz and the Vis Viva Controversy,”](https://r830.cnr.berkeley.edu/cmerchant/articles/2.pdf#page=5) pp. 24–25. Leibniz used *vis viva* in print in his *Specimen dynamicum* (1695).
+
+*Note* ² J.-L. Lagrange, [memoir of 1809, Art. 22](https://math.huji.ac.il/~piz/documents-others/JLL-1809.pdf#page=23), *Œuvres*, vol. VI, p. 793. Coriolis, [Notice, p. III](#page-III), and pp. [17](#page-17)–18 and [25](#page-25)–27, Arts. 17–18 and 24–25.
+
+*Note* ³ Coriolis, pp. [15](#page-15)–17, [231](#page-231)–235 and [263](#page-263)–270. The flywheel illustrates Arts. 24–25.
+
+#### [Page I](paper.pdf#page=5)
+
+## Notice
+
+I have proposed in this work to present all the general considerations that tend to clarify questions concerning the economy of what is commonly called *mechanical force* or *mechanical power*, and to provide means of easily recognizing what are the advantages and disadvantages of certain arrangements in the construction of a machine. I believe that after reading this memoir one will be in a position to proceed suitably in all researches of calculation and experiment that relate to this subject.
+
+The special treatises that have been published up to the present on machines have not completely developed the theory of the use of motors, which in fact seems more naturally to belong within the teaching of rational mechanics. On the other hand, the works that treat of that science contain almost nothing on this theory. I have tried to fill this gap, and thus to provide a useful complement to the mechanics courses of the École Polytechnique, while at the same time offering an introduction to those of the application schools.
+
+The table of contents will show more particularly which questions I have treated; I think that they will present no difficulties to persons who have some notions of infinitesimal analysis and of mechanics. If, however, one wishes to pass over calculations that one would not follow with sufficient ease, one may do so without inconvenience; a simple reading of all the rest will suffice to give the principal notions on the theory of machines (\*).
+
+*Note* (\*) I have indicated in the table, by an asterisk, the numbers of the articles that are not necessary to the understanding of the rest of the work, and that one may pass over if one wishes. Even by reading only the first chapter, the third up to Article 73, and the fourth from Article 130 onward, one will already acquire useful notions on machines.
+
+#### [Page II](paper.pdf#page=6)
+
+This Memoir was to be the beginning of a more extensive work which I had undertaken long ago, but which other occupations have obliged me to abandon. I had communicated, in 1819, this first part to several persons, among others to Messrs. Mallet, Bélanger, and Drappier, engineers; to several students of the École Polytechnique; and later to M. Ampère in 1820, and to M. Poncelet in 1824. As I no longer foresee that I shall be able to continue this work; as moreover the continuation that it would have required for the special study of machines will be found in the courses that learned professors are about to publish for the application schools of the public services; and as, in addition, the researches on the small vibrations of bodies, which should complete the theory, are being undertaken by distinguished geometers; I have resolved to publish this first Memoir, imperfect though it is, and to give it, with very slight changes, as I had composed it ten years ago: I have added since only a few calculations on the use of wind and of steam.
+
+In my first work I had arrived at considerations which seemed to me new in certain respects. In fact, to my knowledge, there existed on this subject only the work of Carnot and that of M. Gueniveau (\*); but at the same time that I was occupied with this theory, Petit inserted in the *Annales de Physique* a succinct Memoir on the use of the principle of *living forces*; and shortly afterward M. Navier published his useful and learned Notes on Bélidor’s *Hydraulic Architecture*. These publications have deprived me today of any priority on certain ideas where it was natural to arrive at the same conclusions, so that in several points this little work will differ from what has been written on the same subject only by the manner in which those same points are treated. Nevertheless, I have thought that it would not be without usefulness to gather together and to present in another
+
+*Note* (\*) I have learned only recently of an article published in 1815 by M. Burdin in No. 221 of the *Journal des Mines*, in which this engineer gave very sound considerations on machines that, I believe, had not yet been presented so clearly.
+
+#### [Page III](paper.pdf#page=7)
+
+form all the considerations that relate to a theory as important as that of machines (\*).
+
+I have employed in this Work several new denominations: I designate by the name of *work* the quantity that is rather commonly called *mechanical power*, *quantity of action*, or *dynamic effect* (\*\*), and I propose the name *dynamode* for the unit of this quantity. One will find in Articles (16), (30), and (31) the reasons that have led me to make use of these denominations. I have permitted myself another slight innovation in calling *living force* the product of the weight by the height due to the velocity. This living force is only half of the product of what has until now been designated by that name, that is to say, of the mass by the square of the velocity. If one had experienced, as I have, how much students are embarrassed by poorly chosen denominations, I believe one would not censure this slight change. It is very inconvenient to have a name for the double of a quantity that one encounters at every instant. If formerly the name of *living force* was given to the product of the mass by the square of the velocity, it is because attention was not directed toward *work*, and because it was not the product of the weight by the height due to the velocity that one had most often to designate. All practitioners today understand by *living force* the work that can be produced by the velocity acquired by a body; and certainly, whatever one does, there would always be two usages in practice, one applying to a quantity double of the other, if geometers did not adopt the latter, which is in reality the more convenient for the study of the motion of machines. Besides, even
+
+*Note* (\*) M. Bélanger, engineer of Bridges and Roads, author of a very interesting memoir on the flow of water in canals, who has successfully occupied himself with the theory of machines and its applications, was kind enough to review my manuscript and assist me with his advice; I owe to him several improvements that have introduced greater clarity and order into this Work.
+
+*Note* (\*\*) The word *work* comes so naturally in the sense in which I employ it that, although it has neither been proposed nor recognized as a technical expression, it has nevertheless been employed incidentally by M. Navier in his Notes on Bélidor, and by M. de Prony in his Memoir on the Experiments of the Gros-Caillou Machine.
+
+#### [Page IV](paper.pdf#page=8)
+
+if one did not wish to introduce this new denomination into rational Mechanics, might one not still permit oneself to use it in works on machines? If readers are well versed in rational Mechanics, this change will not inconvenience them; on the other hand, it will certainly be advantageous for a far greater number of persons who study machines without pursuing further the study of Mechanics.
+
+Some time ago, certain members of the Academy of Sciences having requested that a choice be made for the unit of work or of mechanical power, I then submitted a note to propose the denominations of which I have just spoken. The celebrated Laplace, who was part of a commission appointed for this purpose, was kind enough to tell me that he did not believe that the Academy ought to take the initiative in choosing names, that it could only sanction usage when it began to become established. According to that illustrious geometer, it belonged to those who concerned themselves with machines to attempt to introduce the terms that they judged most suitable.
+
+In accordance with an opinion of such great weight, it seemed to me that I could not be blamed for proposing and employing denominations that appeared to me clearer and more appropriately chosen in their etymology.
+
+#### [Page V](paper.pdf#page=9)
+
+## Table of Contents
+
+*Note.* The articles marked with an asterisk are those which relate less directly to the general ideas on the effect of machines, and which may be passed over if one wishes.
+
+
+### Chapter One
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 1 | Different points of view under which Machines may be studied. | [1](#page-1) |
+| 3 | Statements of the physical principles that serve as the bases of Dynamics. | [3](#page-3) |
+| 4 | On the motion of a point. | [4](#page-4) |
+| 6 | What is meant by connections in Dynamics. | [6](#page-6) |
+| 7 | General principle of Dynamics. | [8](#page-8) |
+| 8 | On the principle of virtual velocities. | [10](#page-10) |
+| 13 | Equation of living forces. | [14](#page-14) |
+| 14 | On the quantity that appears in the equation of living forces. | [15](#page-15) |
+| 16 | The name of *dynamical work*, or simply of *work*, proposed for this quantity. | [16](#page-16) |
+| 17 | What is called *living force* in this work. | [17](#page-17) |
+| 18 | Principle on the transmission of work, and modifications of the statement in different cases. | [18](#page-18) |
+| 23 | When friction is neglected, the name of *principle of the transmission of work* is still better justified. | [23](#page-23) |
+| 24 | Origin of the name of *living force*. | [25](#page-25) |
+| 25 | Effect of machines relative to work. | [26](#page-26) |
+| 26 | How work serves as a basis for the evaluation of a motor. | [27](#page-27) |
+| 28 | Analogy between work and the volume of materials. | [30](#page-30) |
+| 29 | Time is an element that remains outside of work. | [31](#page-31) |
+| 31 | On the unit of work. The name of *dynamode* proposed for this unit. | [33](#page-33) |
+| 32 | Distinction between work and the horizontal transport of burdens. | [34](#page-34) |
+
+### Chapter Two
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 33 | Calculation of the work due to the gravity of bodies in motion. | [36](#page-36) |
+| 34 | On the work due to mutual reactions, such as springs, attractions, or repulsions. | [40](#page-40) |
+| 35 | On elastic or imperfectly elastic reactions or springs. | [43](#page-43) |
+| 36 | On stiffness. | [44](#page-44) |
+
+#### [Page VI](paper.pdf#page=10)
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 37 | Influence of stiffness in the distribution of work during the compression or extension of several reactions or springs placed one after another. | [45](#page-45) |
+| 40 | Influence of masses on the distribution of work in certain particular cases. | [48](#page-48) |
+| 41 | On the work produced by the pressure of a gas or of a vapor upon a movable envelope whose motion is not too rapid. | [49](#page-49) |
+| 43 | Calculation of the work that may be collected by employing in different ways the vapor obtained with a given quantity of heat, such as that furnished by the combustion of one kilogram of coal. | [52](#page-52) |
+| 44 | On the pressure produced on a solid canal by a fluid moving in it with constant velocity. | [59](#page-59) |
+| 45 | Approximate formula for the pressure produced by a fluid vein against a fixed plane. | [62](#page-62) |
+| 46 | Approximate formula for the pressure produced against a plane surface immersed in an indefinite current. | [66](#page-66) |
+| 47 | On the work produced, by a fluid in motion, on a canal and on a movable plane. | [67](#page-67) |
+| 48 | On the resistant work produced by friction. | [70](#page-70) |
+| 50 | Equality between the quantities of work produced by equivalent systems of forces. | [73](#page-73) |
+| 51 | On the work absorbed by friction in a brake. | [75](#page-75) |
+| 52 | Calculation of living forces. Resolution of living force into two terms, one relating to the common motion and the other to relative motion. | [76](#page-76) |
+| 54 | Simplification of the calculation of living forces in the permanent motion of fluids. | [80](#page-80) |
+| 55 | Extension of the principle of the transmission of work when one abstracts from a uniform motion that carries along a machine. | [81](#page-81) |
+| \*56 | Application to motion in a movable canal. | [83](#page-83) |
+| \*58 | The principle of the transmission of work still holds for motion relative to axes of constant direction passing through the center of gravity of a moving system. | [87](#page-87) |
+
+### Chapter Three
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 59 | Considerations on the physical constitution of solid bodies. | [91](#page-91) |
+| 61 | How the principle of the transmission of work may be extended to machines in their physical nature, and in what cases solid bodies can no longer be considered invariable in form. | [94](#page-94) |
+| 62 | Remarks on the quantities of work due to the mutual actions of particles. | [95](#page-95) |
+| 65 | Considerations on linear shock. | [97](#page-97) |
+| 66 | On the shock of two solid bodies, and particularly of elastic bodies. | [101](#page-101) |
+| 67 | Considerations on elasticity. | [103](#page-103) |
+| 69 | What may be called the work at each point of a moving body. | [106](#page-106) |
+| 71 | Considerations on the losses of work due to friction. | [107](#page-107) |
+
+#### [Page VII](paper.pdf#page=11)
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 72 | Inductions that may be drawn from the observation of vibrations. General ideas on machines in their true nature. | [108](#page-108) |
+| 73 | Approximate calculations for the losses of work in the shock of rotational systems when friction is neglected. | [111](#page-111) |
+| 75 | Cases in which friction cannot be neglected in these shocks. What diminishes its influence. | [118](#page-118) |
+| \*76 | Considerations on the Dynamics of quantities of motion in the shock of bodies, and on the principle of d’Alembert. | [120](#page-120) |
+| \*78 | On the manner of understanding statements in Dynamics relative to quantities of motion when friction is taken into account. | [124](#page-124) |
+| \*79 | On the Statics and Dynamics of shocks. | [125](#page-125) |
+| \*82 | On Carnot’s Theorem. | [129](#page-129) |
+| 83 | How the principle of the transmission of work extends to the motion of incompressible fluids. | [132](#page-132) |
+| \*84 | Application of the principle of the transmission of work to the flow of liquids. | [133](#page-133) |
+| 85 | On the work received by a movable vessel into which a liquid vein enters. | [136](#page-136) |
+| 87 | On the case where the velocity of the vein is not in the same direction as that of the vessel. | [140](#page-140) |
+| 88 | The pressure borne by the vessel is deduced from the expression that gives the transmitted work. | [141](#page-141) |
+| 89 | How the principle of the transmission of work extends to elastic fluids. | [142](#page-142) |
+| \*90 | Application to the flow of air. | [145](#page-145) |
+| 91 | On the work necessary to expel, by means of a blowing machine, a certain volume of air through a given orifice. | [148](#page-148) |
+| \*92 | On the pressure received by a movable plane exposed to a current of air. | [150](#page-150) |
+| \*93 | On the work received by a movable plane through the action of the wind, taking into account the reduction of pressure that occurs behind. | [156](#page-156) |
+
+### Chapter Four
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 94 | On the different parts of machines intended to produce continuous effects. | [158](#page-158) |
+| 95 | Theory of flywheels. | [159](#page-159) |
+| 96 | On the work of falls of water. | [164](#page-164) |
+| 98 | On the unit of measure for the work produced by falls of water as well as other continuous motors. | [166](#page-166) |
+| 100 | On bucket wheels, that is to say, those in which the water acts largely by its weight. | [168](#page-168) |
+| 102 | On paddle wheels, that is to say, those in which the water acts after having acquired almost all the velocity due to the fall. | [174](#page-174) |
+| 103 | On the case in which the paddles or blades are perfectly enclosed. | [175](#page-175) |
+| 104 | On the case in which the paddles are not enclosed and leave the water free to escape at their sides. | [176](#page-176) |
+| 105 | On wheels in which the blades are curved vertically. | [182](#page-182) |
+| 106 | On paddle wheels when these are wider than the current. | [183](#page-183) |
+| 107 | On paddle wheels in an indefinite current. | [185](#page-185) |
+
+#### [Page VIII](paper.pdf#page=12)
+
+| Article | Subject | Page |
+| --- | --- | --- |
+| 108 | The speed appropriate to the maximum work to be collected becomes smaller when one evaluates this work only after deducting the losses from its transmission up to a certain point of the machine. | [186](#page-186) |
+| 109 | Considerations on the establishment of hydraulic wheels and on the means of making them take, in the different cases, the speed corresponding to the maximum for the work to be collected. | [189](#page-189) |
+| 114 | On the work produced by men and animals, and on the means of collecting it. | [196](#page-196) |
+| 118 | On some numerical results concerning this work. | [201](#page-201) |
+| 119 | On the means of collecting the work of steam. | [201](#page-201) |
+| 120 | In a steam engine, with or without expansion, there exists, for the work to be collected, a maximum which is obtained by placing the temperature of combustion in a suitable ratio with that of the steam. | [203](#page-203) |
+| 121 | Means of ensuring that the piston takes the appropriate speed. | [206](#page-206) |
+| 122 | On some experimental results concerning the quantities of work produced by steam engines. | [207](#page-207) |
+| \*124 | On windmills; establishment of the formulas for finding the elements that correspond to the maximum work to be collected. | [210](#page-210) |
+| \*125 | Numerical determination of these elements. | [217](#page-217) |
+| \*126 | On the maximum relative to angular velocity only. | [220](#page-220) |
+| \*127 | Comparison between the work received by the sails according to theory and according to the experiments of Coulomb. | [223](#page-223) |
+| \*129 | How it is possible to make the sails take the speed corresponding to the maximum. | [229](#page-229) |
+| 130 | General considerations on the employment of motors. | [230](#page-230) |
+| 131 | On the manner of stating precisely the results that indicate the degree of perfection of a machine intended to collect or transmit work. | [231](#page-231) |
+| 132 | On the manner of establishing the bases of contracts concerning motors. | [231](#page-231) |
+| 133 | Usefulness of a mechanism suited to measuring at a given point of a machine the work transmitted. Considerations on this subject. | [233](#page-233) |
+| 134 | Considerations on transmissions of motion and on the experiments to be made in order to evaluate them. | [236](#page-236) |
+| 135 | Different useful effects. How they may be produced with more or less work. Distinction between the losses inherent in these effects and those which are not. | [238](#page-238) |
+| 136 | On experiments concerning the consumption of work required by the various useful effects. | [240](#page-240) |
+
+### Tables
+
+| Table | Subject | Page |
+| --- | --- | --- |
+| 1$^\circ$ | On the quantities of work required for various useful effects produced by machines, according to the closest approximations yet known. | [244](#page-244) |
+| 2$^\circ$ | On the quantities of work which may be collected from the different motors. | [253](#page-253) |
+
+### Note
+
+On a mechanism suited to measuring with precision the work transmitted by a machine. [263](#page-263)
+
+#### [Page 1](paper.pdf#page=13)
+
+## On the Calculation of the Effect of Machines
+
+## Chapter One
+
+**Review of the Preliminaries of Dynamics. — Equation of *living forces*. — Principle derived from it for Machines considered from a rational point of view. — Definition of Work as a quantity. — How Work serves to measure the value of a faculty of motion or of a motor. — On the Unit of work. — Distinction between Work and the horizontal transport of burdens.**
+
+**(1)** Machines may be studied from three different points of view: 1°. by considering the forces that arise in the state of equilibrium, as is done in the lever, the screw, the blocks and tackle, and in all machines intended rather to exert great efforts than to produce motion; this is the domain of Statics. 2°. By considering displacement alone in order to understand the dependencies of motion, as is done in the study of the different modes of transmission of motion and of all mechanisms intended to supply the place of human dexterity; this is the domain of Geometry. 3°. Finally, by considering at once the forces and the motion, as is done in machines intended for manufactures of every kind, where the economy of the motor must be taken into account; this is the
+
+#### [Page 2](paper.pdf#page=14)
+
+domain of Dynamics. It is under this latter point of view alone that we shall study machines.
+
+To be properly understood, it is necessary to recall briefly a few preliminary notions of Mechanics, and to determine clearly in what sense various terms in use in this science will be employed.
+
+The first idea we have of force arises from the sensation we experience when we make an effort to displace a body or to modify its velocity, whether in magnitude or in direction. Inanimate bodies, producing under certain circumstances effects similar to the force of our limbs, we have extended the conception of force to cases where these agents are substituted for our own effort to produce similar effects. From this it followed that forces were compared, and consequently introduced as quantities into calculation. In this respect, force is somewhat like heat, whose first idea was also that of a sensation; it too has been introduced into calculation through its effects in dilating bodies.
+
+**(2)** Several geometers have considered two kinds of forces. The first, which is that of which I have just spoken, cannot produce instantaneously a perceptible change either in the magnitude or in the direction of the velocity of the body it solicits; this force may be assimilated to the action of a weight or of a spring; it is the only one we shall consider in this work. The second is that which is supposed capable of instantaneously modifying by a finite amount the velocity of a body, either in magnitude or in direction. Although it is recognized that, strictly speaking, this instantaneous modification cannot be admitted, nevertheless, since with a very great force one produces in a very short time perceptible changes, one has permitted oneself to suppose the existence of forces of the kind we have just indicated, conceiving them as, so to speak, infinitely great, yet comparable among themselves. We shall return later, when speaking of shock, to the use that may be made of this dynamics; we shall see that it is founded more upon a certain metaphysics than upon true physics.
+
+Since the consideration of these instantaneous forces is not necessary for what we have to set forth on the theory of machines, we shall not employ them. In what follows, the word
+
+#### [Page 3](paper.pdf#page=15)
+
+force shall therefore apply only to that which is analogous to weights, that is to say, to what in several cases is called pressure, tension, or traction. In this sense, a force can never sensibly change the direction or magnitude of a velocity without causing it to pass through all intermediate states, and without this change requiring an appreciable time.
+
+**(3)** Let us recall briefly what experience has taught concerning the dependence that exists between force and motion.
+
+All observations on motion concur in establishing the following laws:
+
+1°. A body cannot change its velocity in magnitude or in direction unless it is subjected to a force; this is what is called the *law of inertia*.
+
+2°. In order to produce upon the same body greater or lesser increases or decreases of velocity in equal times, by acting with constant forces directed in the sense of the velocity or in the directly opposite sense, these forces must be proportional to these increases or decreases of velocity; this is the law of proportionality between forces and variations of velocity.
+
+3°. If a body already possessing a velocity comes to be acted upon by a force, and if its motion is referred to three axes passing through the position it would have occupied if this force had not existed; the motion with respect to these axes, whose origin is movable, will be the same as if the body had had no velocity when the force began to act upon it, and the motion had thus been referred to fixed axes. This is the law of independence between acquired motion and the effect of forces.
+
+4°. To produce upon different bodies the same increase of velocity in a given time, forces of different intensities are required. These different intensities, which give rise in us to the idea of masses (\*), are proportional to the weights of the bodies taken in the same place on
+
+*Note* (\*) It is often said that mass is the quantity of matter of a body; but upon reflection, one immediately sees that as soon as bodies of different natures are involved, and volume can no longer be taken as a measure of mass, we have no other measure of this quantity than the force capable of producing the same accelerated motion.
+
+#### [Page 4](paper.pdf#page=16)
+
+the earth. This is the law of proportionality between masses and weights for the same place. Since, in the calculation of machines, one does not have to consider these weights at different places, one may, by virtue of this law, take weights as quantities proportional to masses.
+
+**(4)** It is upon these observational laws that the entire dynamics of a material point is founded. It is easy to conclude from them, for motion in a straight line, that if one takes as the unit of force any weight, for example the kilogram, a body whose weight is $p$, being subjected to a force $F$, which acts with constant intensity for one second in the direction of motion, will acquire during that time a velocity equal to $\dfrac{F}{p} g$, designating by $g$ the increase of velocity of heavy bodies falling vertically for one second, that is to say, that which the weight $p$ acting alone would produce on the body in question. If the force $F$ varies with time, the velocity will be given by the equation
+
+$$
+\frac{dv}{dt} = \frac{F}{p} g.
+$$
+
+For motion in a curved line, one likewise concludes from these same laws that if a force $F$ has for components in the directions of three fixed axes the variable forces $X, Y, Z$, whose unit is the kilogram, and if it acts alone upon a free material point whose weight, expressed in kilograms, is represented by $p$, it will produce a motion such that at each instant one has the equations
+
+$$
+\frac{d^2 x}{dt^2} = \frac{X}{p} g,
+\qquad
+\frac{d^2 y}{dt^2} = \frac{Y}{p} g,
+\qquad
+\frac{d^2 z}{dt^2} = \frac{Z}{p} g,
+$$
+
+where $x, y, z$ are the coordinates of the material point. Thus, the position of this point and its velocities along the axes being known at a certain instant, it will suffice to be able to express at each instant the components $X, Y, Z$ of the force acting on the free point, in order to deduce, by integration of these three equations, complete knowledge of the motion.
+
+By means of various considerations developed in treatises on Mechanics, one concludes from these equations that if one decomposes the force $F$ into two parts, one acting along the tangent to the curve described, and the other along the normal to this curve, the component along the tangent will have for expression $\frac{p}{g} \frac{d^2 s}{dt^2},$ designating
+
+#### [Page 5](paper.pdf#page=17)
+
+by $s$ the arc described by the moving point; its normal component will have for expression $\frac{p}{g} \frac{v^2}{r},$ designating by $v$ the velocity and by $r$ the radius of curvature (\*).
+
+The ratio $\frac{p}{g}$ is what is called *the mass*; it is ordinarily designated, for brevity, by $m$; but it has seemed to us that, in order to avoid the errors that might arise in applications from the use of the mass $m$, it was more suitable, in this work, to allow the weights to appear explicitly, so that the kilogram may everywhere be the unit of force.
+
+**(5)** In order to pass to the dynamics of a system of material points connected together in any manner whatsoever, that is to say, to the determination of the motion of a machine, one must admit that the same relations which must exist between forces so that they produce no motion when acting upon points at rest connected by certain geometrical conditions, are also those which must exist so that these forces do not modify in any way the motions that these same points, connected in the same manner, would already have if they were acted upon by other forces. For example, if two forces balance each other on a lever at rest when they are in the ratio of their distances from the fixed point, they will in no way modify
+
+*Note* (\*) One easily establishes this decomposition in the following manner. The principles of differential calculus give
+
+$$
+\frac{d^2 x}{dt^2}
+=
+\frac{d}{dt}\left(\frac{dx}{dt}\right)
+=
+\frac{d}{dt}\left(\frac{dx}{ds} \frac{ds}{dt}\right)
+=
+\frac{d^2 x}{ds^2} \left(\frac{ds}{dt}\right)^2
++
+\frac{dx}{ds} \frac{d^2 s}{dt^2}.
+$$
+
+If one denotes by $\alpha$ the angle which the radius of curvature $r$ of the curve described by the moving point makes with the axis of $x$, and by $a$ the angle which the tangent to this curve makes with the same axis, one has
+
+$$
+\cos \alpha = \frac{d^2 x}{ds^2} r,
+\qquad
+\cos a = \frac{dx}{ds},
+$$
+
+thus the preceding equation becomes
+
+$$
+\frac{d^2 x}{dt^2}
+=
+\frac{1}{r} \left(\frac{ds}{dt}\right)^2 \cos \alpha
++
+\frac{d^2 s}{dt^2} \cos a.
+$$
+
+Since one has similar equations for $\dfrac{d^2 y}{dt^2}$ and $\dfrac{d^2 z}{dt^2}$, one concludes that the force which produces the motion of the moving point decomposes into two forces
+
+$$
+\frac{p}{g} \frac{1}{r}\left(\frac{ds}{dt}\right)^2,
+\qquad
+\frac{p}{g} \frac{d^2 s}{dt^2},
+$$
+
+one tangent and the other normal to the curve described.
+
+#### [Page 6](paper.pdf#page=18)
+
+the motion which this lever might have, provided they always remain in this same ratio. It is in this sense that we shall say that forces capable of producing equilibrium are forces which always cancel one another. Thus, by forces which cancel one another, we mean those which, of themselves, tend neither to produce motion where none exists nor to alter that already produced by other forces.
+
+Admitting this principle for a point confined to a surface, and for the lever or any other simple machine, one might indeed conclude that it holds in general for every kind of system of connections. But we shall not dwell upon this subject. It suffices for us to show clearly the truths from which one must set out to establish the whole of Dynamics. To attempt to found these truths upon others somewhat simpler would be an exercise of the mind which ought to find no place in this work.
+
+**(6)** With the aid of the preceding principles, one may treat the problem of determining the motion of material points connected together in any manner whatsoever, when one knows $1^\circ$. the forces which produce this motion, $2^\circ$. the connections which exist between the points, $3^\circ$. the positions and velocities of the material points at the instant when the forces first become known.
+
+But before taking up this problem, it is well to fix our ideas as to what we mean by connections between material points, and to say how we first conceive of machines from a rational point of view, before coming to consider them in their true physical composition.
+
+Certain bodies, being incapable of changing their form appreciably under very great pressures, are at first regarded in rational Mechanics as entirely invariable in their dimensions. It follows that the masses which form part of them or are attached to them must preserve this invariability in their motion. It is by combining bodies which thus keep certain dimensions invariable that we produce what we call *connections*. These must be regarded as geometrical relations between the positions of movable points, relations which must always subsist during the motion. These relations or connections may be expressed by equations involving the coordinates of the movable points. Such, for example, are the rigid rods which
+
+#### [Page 7](paper.pdf#page=19)
+
+connect movable masses, the chains, the fixed axes about which certain masses can only turn, and the gears which establish relations between two motions of rotation.
+
+We shall therefore begin by considering each machine as a collection of material points whose motions must satisfy certain geometrical conditions which we shall call *connections*.
+
+It is well to remark that if one were to interpose between two movable bodies springs or any other means of connection which, without rendering certain dimensions perfectly invariable and without introducing geometrical relations capable of being expressed by equations, had no other effect than to develop forces of attraction or repulsion between the movable points, these springs or these attractions or repulsions would indeed give rise to a kind of connection between the movable points, in the ordinary sense of the word. Yet one must by no means confound such connections with those we are considering here. The latter are purely geometrical relations. The former, which arise from springs and from every other mode of attraction or repulsion, are regarded in Mechanics only as means of producing forces which must be known *a priori* as functions of certain variables, in order that they may be introduced as given quantities into problems relating to motion. In the case of the connections we are considering, on the contrary, we shall see that to determine the motion one need not know the forces which they add. It suffices to understand fully all that is implied in the geometrical conditions introduced by these connections. If the conditions relating the coordinates of movable points to one another are put into equations, then, in determining the motion, these equations always take the place of a knowledge of the forces which the connections they express add to those given as producing the motion.
+
+It sometimes happens that, being unable to ascertain all the forces to which the motion sought is due, and wishing to solve the problem at least approximately, we assume that certain motions known beforehand will necessarily take place. We then set down certain equations in which time enters together with the
+
+#### [Page 8](paper.pdf#page=20)
+
+coordinates of the movable points, and we suppose that the motions required by these equations are obligatory. Although some authors have called these obligatory motions conditions or connections that are functions of time, we must take care not to identify them with what we have just defined as connections. The latter can always be expressed by equations in which time does not enter, and of themselves they entail no motion. Conditions which of themselves require motion presuppose that one dispenses with taking account of all the forces and all the initial velocities which contribute to the motion. If, for example, one wishes to study the oscillations of a pendulum while taking account of the motion of the earth, then, since one may admit that this motion is not appreciably altered by that of the pendulum, one may suppose that the point of suspension has an obligatory motion. To obtain a complete knowledge of the oscillations of this pendulum, we shall then have no need to know the forces applied to its point of suspension. Such cases are very rare in applications to machines, but as they are considered in rational Mechanics, it is well to guard against any similarity of terms leading us to confound connections with obligatory motions, which are ordinarily only an approximate supposition intended to simplify certain problems.
+
+**(7)** Let us now return to the considerations which serve to determine the motion in a rational machine, that is to say, in a collection of material points subject to certain connections.
+
+Let us suppose, to fix our ideas, that the forces which produce the motion are solely the weights of various material points, and that the connections consist of rods of invariable length joining certain points in pairs. It will be observed, in the first place, that these weights will not produce in the points upon which they act the motions they would impart to them if these points were not connected with one another. For in general they will not all describe parabolas in their descent, as they would if they were free. Now, since a motion can be modified only by means of forces, the connections which in fact modify the motion must, while it takes place, produce forces which combine with these weights so as to compel the points to deviate from the parabolic curves;
+
+#### [Page 9](paper.pdf#page=21)
+
+these forces due to the connections will here be, for example, the tensions or pressures of the rods which join certain points. It will be readily understood that if we knew these forces of connection, we should have only to combine them with the weights to obtain the forces which, acting alone, without the aid of any connection between the points, would produce in each of them, considered as entirely free, the motion which it actually takes, and consequently to obtain the motions themselves which follow from these resultant forces.
+
+We shall call *given forces* those which, like the weights in the example we have just chosen, determine the motion and do not proceed from the connections. We shall call *forces of connection* those which, like the tensions or pressures of the rods, arise from the connections themselves. Lastly, we shall designate as *total forces* the resultants of these two systems of forces, which, without the aid of any connection, would produce in the points, now entirely free, the same motions as result from the given forces when the connections exist.
+
+We know from the Dynamics of a free material point that, knowing the total force which acts upon it, we may deduce therefrom the motion of the point. It is therefore the total forces that we must seek to determine. Let us examine what relations they may bear to the given forces.
+
+To this end, let us observe that if, while retaining the connections, we applied the total forces in place of the given forces, we should still have the same motion. For since these total forces are capable of producing, without the aid of the connections, precisely such motions as are compatible with them, we shall make no change in the motion by restoring the connections.
+
+Now, the total forces being merely the given forces to which we have added the forces of connection, the latter must be of such a nature as to make no change in the motion. They are therefore forces which cancel one another, that is to say, which could produce equilibrium with the aid of the connections. We may state this consequence in other terms by saying that the given forces and the total forces are equivalent. For in Statics we call two systems of forces equivalent when we may pass from the one to the other by adding forces in equilibrium.
+
+#### [Page 10](paper.pdf#page=22)
+
+This equivalence between the given forces and the total forces serves to express the relations from which we derive the unknown quantities in the problem of the motion of a system of material points. The whole is thus reduced to expressing by equations the conditions of equivalence between two systems of forces. To this end, let us first say something of the conditions of equilibrium, which we shall afterward easily transform into conditions of equivalence.
+
+**(8)** It is well known that the whole of Statics, the object of which is to make known the relations that must subsist between forces in equilibrium, is contained in the principle of virtual velocities. As we are about to employ this principle, it is well to recall in what it consists, indicating how it is to be used.
+
+Let us first say what are called *virtual velocities*.
+
+When movable points are subject to certain purely geometrical connections of position with one another, we call virtual velocities the infinitely small spaces which these points would traverse in the same time, in departing infinitely little from their positions and taking any one of the motions compatible with the state of connection. The name of velocity has been given to these infinitely small spaces, described in the same time, because they are proportional to the velocities which the points may take, these velocities being in fact only the ratios of the spaces to one and the same infinitely small time employed in traversing them. Virtual velocities, as we see, are purely geometrical quantities which depend solely upon the relations of position of the points. They concern only the geometrical study of machines and have nothing in common with the forces which produce the motion. It is for this reason that they are called *virtual*. These virtual velocities, being infinitely small, enter into the calculation only by the ratios which they bear to one another. Hence we may employ at pleasure either the infinitely small arcs or the velocities with which we may suppose them to be traversed. For two points connected by a lever which can turn in all directions about a fixed point, the virtual velocities will be small arcs of curves directed perpendicularly to the arms of the lever and bearing to one another the ratio of the distances from the fixed point.
+
+In the very rare cases in which the conditions connecting the positions of the movable points constitute what we have called obligatory motions, so that the equations which must be satisfied by the
+
+#### [Page 11](paper.pdf#page=23)
+
+coordinates of the points are of such a nature that time enters into them, the virtual velocities are then the infinitely small spaces which the several points would describe in the same time if we caused them to quit their positions without in any way changing the state of connection as it was at a determinate instant. That is to say, we suppose, in contradiction to the conditions of the problem, that the obligatory motion is arrested from that instant onward, and that we have, so to speak, suspended time in the equations which expressed these motions. If, for example, we lay down as a condition that the axis about which a lever turns shall have a uniform motion of translation which can in no way be disturbed and is entirely obligatory, the virtual velocities, for a given position of this lever, will be the infinitely small spaces which the points of application of the forces would describe if we were to turn the lever infinitely little without allowing the fixed axis to continue its motion.
+
+Before coming to the principle of virtual velocities, let us further define what we shall call *elementary virtual work*, a denomination which, for reasons we shall explain hereafter, we shall substitute for that of *virtual moment*, hitherto employed.
+
+If a material point forming part of a system is subject to a force, let us conceive a virtual velocity for this point and resolve the force into two, the one acting along the same straight line as the virtual velocity, the other acting perpendicularly to it. Let us multiply the component in the direction of the virtual velocity by this same velocity. The infinitely small product thus obtained will be what certain geometers have designated as the *virtual moment*, and what we shall call the *elementary virtual work*. We may now state in what the principle of virtual velocities consists.
+
+**(9)** When forces applied to different material points connected together in any manner whatsoever cancel one another, or, in other words, are in equilibrium, let us form for all these forces the sum of the products which we have just named elementary virtual works, taking negatively those products for which the component acts in the direction opposite to that of the virtual velocity. This sum will always be zero, whatever virtual velocities we may have chosen. Conversely, if the sum of the elementary virtual works is zero for every possible choice of
+
+#### [Page 12](paper.pdf#page=24)
+
+virtual velocities, these forces will cancel one another.
+
+This principle furnishes as many equations as we can take different systems of virtual velocities. The number of these equations that are really distinct is equal to that of the coordinates or geometrical quantities which we should have to assign in order to fix the position of the system.
+
+This same principle applies as well to the conditions of equivalence as to those of equilibrium. Indeed, since we pass from one system of forces to another equivalent system by adding forces in equilibrium, and since the elementary virtual works due to these forces have a sum of zero, it follows that for two systems of forces to be equivalent the elementary virtual works must be equal on either side.
+
+**(10)** It is by means of this principle that we put all problems of motion into equations. For this purpose it suffices to set down the conditions of equivalence which follow from it for the two kinds of forces which we have called given forces and total forces. We derive as many equations as we can choose different systems of virtual velocities. And since it is proved that the number of these different systems is equal to that of the coordinates to be determined as functions of the time, it follows that we have as many equations as are necessary to reduce the problem to a question of analysis.
+
+**(11)** We shall not dwell upon the applications of this method. We shall merely choose, from among the equations which it furnishes, the one whose consideration is of the greatest use in the theory of machines. We mean the equation hitherto known under the denomination of the equation of living forces.
+
+To obtain this equation it suffices, in applying the principle of virtual velocities to the equivalence between the total forces and the given forces, to choose for the virtual velocities the infinitely small paths actually described in the motion which takes place by virtue of the given forces. It is clear that these small paths come quite within what we have called virtual velocities, since the motions actually produced are always compatible with the connections. It is only if we wished to consider obligatory motions that the actual velocities would cease to be virtual velocities, because the latter result from a fictitious motion in
+
+#### [Page 13](paper.pdf#page=25)
+
+contradiction to the data of the problem, as we have already said. But this circumstance in no way prevents us from always taking, without exception, the paths described in the actual motion for virtual velocities. To do so it will suffice to dispense with the consideration of obligatory motions by taking care not to neglect certain forces and certain initial velocities which take their place. There will then remain only connections for which we have to establish the equivalence between the total forces and the given forces, the latter necessarily including those which concur in producing the motions that we might, to a certain degree of approximation, have supposed obligatory. Thus the actual velocities are always virtual velocities proper for furnishing the equations of equivalence between the total forces and the given forces, provided we include among the latter all those which, together with the initial velocities, contribute to the motion, and without which the points would always remain at rest if they had not these initial velocities.
+
+**(12)** Let $e$ denote the arc described by a free movable point subject to a force which alone produces the motion of the point, that is to say, to what we have called the total force. From what we recalled in Article (4), the component of this force in the direction of the tangent to the curve described has for its expression $\dfrac{p}{g}\dfrac{d^2e}{dt^2}$, denoting by $p$ the weight of this movable point. As we may take for the virtual velocity the small arc $de$ actually described by this point during the motion, the elementary virtual work of this total force will be expressed by
+
+$$
+\frac{p}{g}\frac{d^2e}{dt^2}\,de.
+$$
+
+This product must always be taken with the sign which it derives from the factors $de$ and $\dfrac{d^2e}{dt^2}$, for this sign will agree with that which we must choose in applying the principle of virtual velocities. Indeed, if the component $\dfrac{p}{g}\dfrac{d^2e}{dt^2}$ is directed oppositely to the arc $de$, it will at the same time be the case that $\dfrac{d^2e}{dt^2}$ is of the opposite sign to $de$.
+
+We shall call this product simply *elementary work*. It is natural, indeed, to suppress the word virtual, which in general was necessary only
+
+#### [Page 14](paper.pdf#page=26)
+
+to recall that the small arc $de$ might be taken in a motion which did not take place and was merely a geometrical conception, whereas in the present case this virtual arc becomes the very arc actually described.
+
+As the consideration of the total forces extends to all the material points of a system in motion, and that of the given forces often extends to only a part of these points, we shall denote by $s$ the arcs of curves described by the latter, to distinguish them from the arcs $e$ described by all the points in motion.
+
+Let us conceive each given force applied to a certain point of the system to be resolved into two, the one acting in the direction of the tangent to the curve described by this same point during the motion, the other in the direction of the normal. Let us denote the first component by $P$. Since $ds$ is the small arc described which we take for the virtual velocity, it follows that the elementary work due to each of these given forces will be the product $P\,ds$. In accordance with the principle of virtual velocities, we must distinguish those of the components $P$ which are directed oppositely to the arc $ds$ described, that is to say, those which proceed from forces whose directions make obtuse angles with the arcs, and take negatively the products $P\,ds$ which they furnish. Let us denote these components by $P'$ and the arcs described by the points to which they are applied by $s'$. The forces which thus make obtuse angles with the direction of the velocity, and which consequently produce negative elementary works $P'\,ds'$, are those which oppose the motion. We shall call them *resistant forces*. The others, which make acute angles with the velocities and consequently produce positive elementary works $P\,ds$, are those which favor the motion. We shall call them *driving forces*.
+
+**(13)** If we employ the sign $\Sigma$ to indicate any addition of like terms in the same equation, $\Sigma P\,ds-\Sigma P'\,ds'$ will represent the sum of the elementary works of the given forces applied to different points of the system, and $\Sigma\dfrac{p}{g}\dfrac{d^2e}{dt^2}\,de$ will represent the analogous sum for the total forces applied to all the material points of the system. As these two kinds of forces are equivalent, we shall have, by virtue of the principle of virtual velocities,
+
+#### [Page 15](paper.pdf#page=27)
+
+$$
+\Sigma P\,ds-\Sigma P'\,ds'=\Sigma\frac{p}{g}\frac{d^2e}{dt^2}\,de,
+$$
+
+the sums $\Sigma P\,ds$ and $\Sigma P'\,ds'$ extending to all the forces which produce the motion with the aid of the connections.
+
+If we represent by $v$ the velocity $\dfrac{de}{dt}$ of each material point in motion, this equation becomes
+
+$$
+\Sigma P\,ds-\Sigma P'\,ds'=\Sigma\frac{p}{g}\,v\,dv.
+$$
+
+As it holds throughout the motion, and contains differential elements corresponding to the same increment $dt$ of the time, we may take the integral of its two members between any two instants whatsoever. If we denote by $v_0$ the velocity of any point of the system at the beginning of the time during which we wish to consider the motion, and by $v$ the velocity at the end of this same time, we shall have, on integrating,
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'
+=\Sigma\frac{pv^2}{2g}-\Sigma p\,\frac{v_0^2}{2g},
+$$
+
+the integrals of the first member extending to all the portions of the arcs $s$ described by the points during the time under consideration.
+
+Such is the formula known by the name of the *equation of living forces*. It holds for the motion of every system of material points, provided we include among the given forces, of which $P$ and $P'$ are the components, all those which contribute to the motion with the aid of the connections and the initial velocities.
+
+If we were to consider obligatory motions, taking account only of the given forces which must be joined to these obligatory motions, the equation of living forces would in general cease to hold. But there is nothing surprising in this, since in that case we do not introduce into it all the forces which ought to enter into it.
+
+**(14)** Geometers have given different names to quantities of the kind $\int P\,ds$. They have called them *dynamic effect*, *mechanical power*, *quantity of action*, and even simply *force*, diverting this word from its ordinary meaning. We shall have continual occasion to make use of this quantity in questions relating to the effect of machines. It may be defined in the following manner.
+
+#### [Page 16](paper.pdf#page=28)
+
+If a point in motion is subject to a force, let us resolve this force into two, the one perpendicular to the curve described by the point, the other in the direction of this curve. Let us multiply the latter component by the differential of the arc traversed. The integral of the differential element formed by this product will be the quantity in question.
+
+If the component tangential to the curve is constant, the integral becomes the product of this component by the path traversed by the point to which it is applied. In every case it may always be assimilated to the product of a force by a length.
+
+If we conceive the path traversed to be laid off in a straight line upon an axis, and to serve as the abscissa of a curve whose ordinate is the component force $P$, the area comprised between this curve, the axis of abscissas and the two ordinates which correspond to the limits of the integral will be the value of this quantity.
+
+**(15)** It is well to remark that if $F$ is the force of which $P$ is the component in the direction of the arc $ds$ described, and if $\delta$ is the angle which this force $F$ makes with the arc $ds$, we shall have $P=F\cos\delta$, and consequently $P\,ds=F\cos\delta\,ds$. But we may regard $\cos\delta\,ds$ as the projection of the arc $ds$ upon the direction of the force $F$. If we call this projection $df$, we shall have $P\,ds=F\,df$, and consequently $\int P\,ds=\int F\,df$. Thus we might as well define the quantity $\int P\,ds$ by means of $\int F\,df$, saying that it is the integral of the differential element obtained by multiplying a force acting upon a point in motion by the projection of the element of the curve described upon the direction of the force. This second manner of considering the quantity is in general less clear to the mind. We shall employ it only in the particular cases in which it offers some advantage in the calculation.
+
+**(16)** The denomination of *quantity of action*, employed today by some geometers to designate the integral $\int P\,ds$, has the inconvenience of introducing the word action, which already has two meanings in Mechanics. It is often taken as synonymous with force when we speak of action and reaction. In the principle of least action it serves to designate the integral of the velocity multiplied by the differential of the arc traversed.
+
+The same inconvenience exists for the expression *mechanical*
+
+#### [Page 17](paper.pdf#page=29)
+
+*power*, in which the word power is diverted from its ordinary meaning.
+
+The denomination of *dynamic effect* has the inconvenience of introducing the word effect, which we need in the theory of machines to indicate the mechanical operation for which a machine is intended.
+
+These various expressions, all rather vague, do not seem likely to come readily into general use. We shall propose the denomination of *dynamical work*, or simply *work*, for the quantity $\int P\,ds$ defined as we have just said. This name will occasion no confusion with any other denomination in Mechanics. It appears very well fitted to give a just idea of the thing, while retaining its common acceptation in the sense of physical work. Indeed, in this sense we attach to the word *work* the idea of an effort exerted and a path traversed simultaneously. For we should not say that work is produced when there is merely a force applied to a motionless point, as in a machine in equilibrium. Neither should we apply the expression work to a displacement effected without overcoming any resistance. This name is therefore very well fitted to designate the union of these two elements, path and force (\*). We shall see, moreover, as we advance, that the properties of quantities such as $\int P\,ds$ afford still further reasons for designating them by the name of work.
+
+**(17)** As for the denomination of *living force*, hitherto given to quantities of the form $\dfrac{p}{g}v^2$, that is to say, to the product of the mass by the square of the velocity, we shall retain it so as not to multiply new terms. Only, we shall apply this denomination to half of that product, so that the *living force* will be the product of the mass by half the square of the velocity. This slight modification of the former usage will introduce greater simplicity into the statements of the principles which we have to give. As the factor $\dfrac{v^2}{2g}$ is simply the height from which a heavy body would have to fall in a vacuum in order to acquire the velocity $v$, it is
+
+*Note* (\*) It was to accord with this denomination, which appears to us entirely suitable, that we have already named the product $p\,ds$ *elementary work*, for it is in fact the differential element of what we call work.
+
+#### [Page 18](paper.pdf#page=30)
+
+called the height due to the velocity $v$, so that the living force is the product of the weight by the height due to the velocity. We shall see hereafter what gave rise to the expression *living force*. For the present it must be regarded merely as an abridged manner of designating this product of the weight by the height due to the velocity.
+
+**(18)** Let us take up again the equation previously found,
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'
+=\Sigma\frac{pv^2}{2g}-\Sigma\frac{pv_0^2}{2g}.
+$$
+
+Employing the denominations which we have just established, we may state it in the following manner. *In every system of bodies in motion, the difference between the sum of the quantities of work due to the driving forces and the sum of the quantities of work due to the resistant forces during a certain time is equal to the variation of the sum of the living forces of all the masses of the system during the same time.*
+
+When we consider the motion between two instants at which the velocities were zero, that is to say, from the origin of the motion to its extinction, or between two instants at which the sums of the living forces have resumed the same values, as will be the case in particular whenever the velocities have again become the same, the second member of the above equation becomes zero, and we have
+
+$$
+\Sigma\int P\,ds=\Sigma\int P'\,ds',
+$$
+
+that is to say, *the sum of the quantities of work due to the driving forces is equal, in this case, to the sum of the quantities of work due to the resistant forces.*
+
+This statement contains the most important principle of Mechanics. We may call it the *principle of the transmission of work*, because, in fact, when we consider the motion from the birth of the velocities to their extinction, the work produced by the driving forces, that is to say, by those which proceed from the motor, is found again in its entirety in that which is due to every kind of resistant force.
+
+**(19)** For brevity, let us agree once for all to designate as the *first* instant and the *last* instant those which limit the integrals $\int P\,ds$ and to which the velocities $v$ and $v_0$ correspond, so that
+
+#### [Page 19](paper.pdf#page=31)
+
+it is always between the first and the last instant alone that the equation of living forces will apply. Let us also agree to designate as *driving work* that which is due to the driving forces, and as *resistant work* that which is due to the resistant forces.
+
+Let us consider the motion from a first instant at which the velocities are zero. The equation of living forces will become
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'=\Sigma\frac{pv^2}{2g}.
+$$
+
+The second member being necessarily positive, the driving work must exceed the resistant work when both are reckoned from the instant at which the motion began.
+
+If in this last equation we suppose that there are no resistant forces up to the last instant, or at least that they may be neglected, we find
+
+$$
+\Sigma\int P\,ds=\Sigma\frac{pv^2}{2g},
+$$
+
+which may be expressed by saying that *when there are no resistant forces, the work produced by the driving forces, or the driving work, has for its measure the sum of the living forces of the system at the last instant.*
+
+If, on the contrary, we suppose that, the system being already in motion at the first instant, every driving force $P$ ceases to act, and that there remain only resistant forces $P'$, then, taking for the last instant that at which the velocities $v$ are annihilated, we shall have, on changing the signs of both members,
+
+$$
+\Sigma\int P'\,ds'=\Sigma\frac{pv_0^2}{2g}.
+$$
+
+We shall express this equation by saying that *when there are only resistant forces, the resistant work which they must produce to annihilate the motion has for its measure the sum of the living forces which the system possessed at the first instant when these forces began to act.*
+
+**(20)** The general equation of living forces, namely,
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'
+=\Sigma\frac{pv^2}{2g}-\Sigma\frac{pv_0^2}{2g},
+$$
+
+supposes no continuity in the forces $P$ and $P'$. They may
+
+#### [Page 20](paper.pdf#page=32)
+
+pass abruptly from a finite value to zero and remain zero during a part of the motion, either together or separately. They may then reappear all at once and change their value suddenly, without passing through the intermediate degrees. None of this will prevent the equation from holding. The integrals $\int P\,ds$, $\int P'\,ds'$ will always be calculated as one would calculate plane areas comprised between the axis of abscissas and different portions of discontinuous curves, each terminated at certain ordinates.
+
+**(21)** All that we have just said applies to a machine in motion in so far as we consider it, in the first instance, rationally, that is to say, in so far as we assimilate it to a system of material points connected together in any manner whatsoever.
+
+Henceforth we shall employ the denomination of *machine* to designate the movable bodies to which we shall apply the equation of living forces. In this sense a single body in motion would be a machine just as much as a more complicated assemblage. In each particular case, once we know precisely of what bodies in motion the machine which we wish to consider is composed, it will suffice, in order to apply to it the principles previously established, to know clearly what masses must enter into the calculation of the living forces, and what driving and resistant forces must enter into that of the quantities of work. We shall give some explanations on this subject.
+
+First, as regards the living forces, care must be taken that the material points which we have considered as forming part of the machine at the first instant are the very same material points which form part of it at the last instant. The calculations of the different terms of the equation of living forces must apply to one and the same system, and in this sense one and the same system is the assemblage of the same material particles. We must follow them in their motion and take their velocities at the first and at the last instant. If, for example, a fluid in motion is among the bodies of the machine, in order to apply to it the equation of living forces, as we shall show may be done, we must include the same particles of fluid in the calculation of the living forces at the first and at the last instant, and not different particles, even though they should occupy the same place at these two instants.
+
+#### [Page 21](paper.pdf#page=33)
+
+As regards the forces, it must be remarked that the only ones which ought to enter into the first member of the equation of living forces are those due to the motor and to the resistances. We must by no means include those which result from the connections, that is to say, the actions and reactions which the bodies composing the machine exert upon one another. Only, we must take account of the friction produced by these actions and reactions, observing that each instance of friction between two bodies forming part of the machine introduces a force applied to each of the bodies in contact. If we introduced into the equation of living forces all the forces due to the connections, they would, with the exception of friction, give only quantities of work which would cancel one another at every instant, so that they would not appear in the calculation of the work which forms the first member of the equation of living forces. It is this which renders the equation so convenient in its applications.
+
+When we wish to suppose that a body at first comprised in the machine no longer forms part of it, it suffices to seek what forces it exerts upon the other bodies of the machine with which it is in contact, and to include these forces among those which must enter into the equation of living forces. Thus these same forces, which at first did not appear in it, or at least entered into it only on account of the double friction which they produce, afterwards appear in it when the body no longer forms part of the machine, and contribute to producing either driving work or resistant work. In this case, instead of attending to the two forces of friction on the two bodies in contact, we take account only of that which acts upon the body forming part of the machine.
+
+When, on the contrary, in applying the equation of living forces, we wish to dispense with the consideration of certain driving or resistant forces exerted by bodies, we have only to include these bodies in the machine. We have then to consider only the given forces applied to these bodies, without concerning ourselves with the actions which they exert upon the different parts of the machine. We need only take account of the friction resulting from these actions. In many cases, by thus being at liberty to go back a greater or lesser distance in the series of bodies which communicate their motion to one another, in order to choose those which form the limits of the
+
+#### [Page 22](paper.pdf#page=34)
+
+machine and receive the driving work or the resistant work, we simplify the equation of living forces and more readily perceive the useful consequences which may be deduced from it.
+
+**(22)** The machines which will more especially occupy us in the remainder of this work are those intended to communicate motion to tools which are continually to carry on some process of manufacture. We may apply the preceding principles to these machines, provided we conceive of the solid bodies as realizing perfectly certain geometrical connections. We shall therefore at first abide by this rational conception and, upon this hypothesis, establish the consequences of the preceding principles. We shall see hereafter how these consequences must be modified when we cease to regard bodies as invariable in form.
+
+In a machine which works continually, such as those by means of which falls of water or steam are employed in a manufacture, all the quantities $\int P\,ds$ continually increase with the time, except at certain instants when they may remain stationary should the forces $P$ be zero. It is clear that these integrals can never go on diminishing, since the elements $P\,ds$ are always taken positively. When there is periodicity in the phenomena of the motion, as ordinarily happens in machines whose motion continues indefinitely, the driving work due to a second period is added to that of a first, and so on. And as the work due to each of the periods is sensibly the same, since we admit that all the circumstances are nearly the same, it follows that the total driving work which must appear in the equation of living forces becomes sensibly proportional to the number of periods, that is to say, very nearly to the time during which we consider the motion. As for the sum of the living forces, it cannot increase indefinitely during this time, since experience proves that the velocities always have a maximum, which they even attain very soon. This maximum sum of the living forces is equal to the difference $\Sigma\int P\,ds-\Sigma\int P'\,ds'$, the integrals being taken over the time which the machine has required to acquire this maximum. This time is ordinarily only a few minutes. Thus the sum of the living forces, and with still
+
+#### [Page 23](paper.pdf#page=35)
+
+greater reason its variation in any time whatever, $\Sigma\dfrac{pv^2}{2g}-\Sigma\dfrac{pv_0^2}{2g}$, will have only a very small value in comparison with that of $\int P\,ds$ taken over a considerable interval of time, such as an hour or a day. It therefore follows from the equation
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'
+=\Sigma\frac{pv^2}{2g}-\Sigma\frac{pv_0^2}{2g}
+$$
+
+that the difference between driving work $\Sigma\int P\,ds$ and resistant work $\Sigma\int P'\,ds'$ can be only very small in comparison with the value of these quantities.
+
+Thus, *in every machine of the kind we are considering, in which the sum of the living forces admits of a maximum which it attains in a limited time, the driving work and the resistant work are sensibly equal when both are calculated for a time somewhat considerable in comparison with that which the machine requires to acquire its maximum velocity.* It is from this point of view, as we shall see more and more clearly, that the principle of the transmission of work finds continual application to machines intended to carry on various manufactures by means of continuous motors, such as falls of water, steam and animals.
+
+Although in all that we have just said we consider the bodies which enter into a machine in motion as unalterable in form, and thus form a rational conception of machines, nothing prevents our applying all the preceding principles to cases in which friction cannot be neglected. It suffices to consider friction as giving rise to forces directed tangentially to the bodies in contact, and to take account of the quantities of work which proceed from these forces. We shall see in the following chapter how, with the aid of some data furnished by experience, we may calculate these quantities of work. For the present it suffices to understand that the introduction of these forces among the given forces makes no change in the preceding principles.
+
+**(23)** If for a moment we conceive of machines in an entirely rational manner, abstracting from this friction, then, in all cases in which the resistant forces are exerted by bodies, we may present the preceding statements from a point of view calculated to bring out the fitness of the name
+
+#### [Page 24](paper.pdf#page=36)
+
+principle of the transmission of work, and at the same time to justify the name of living force which has been given to the product of the mass by half the square of the velocity. This we shall now show.
+
+If a resistant force is produced by the action of a body upon one of the points of the machine, this body will in its turn receive a pressure directed in the opposite sense. And as the body itself will in general also be movable, the force to which it is subject will give rise to a quantity of work. We shall see that this quantity, when we abstract from friction, is equal to the quantity of resistant work produced upon the machine.
+
+Let us first remark that the points of the system can receive resistant forces from the external points immediately in contact with them in only two ways. Either the two points which press upon or pull upon one another will be connected and will describe the same elementary path $ds'$, or the two points will not be connected, and the bodies of which they form part will slide one upon the other while pressing against one another, so that the elementary paths of the points in contact will not be the same. In both cases the force which acts upon the system will react with equal intensity upon the external body. In the first case, the points in contact describing at every instant the same elementary path $ds'$, it follows that the components of the forces in the direction of this path will be the same, with this difference only, that the one producing resistant work upon the machine, the other, which is opposed to it, will produce driving work upon the external body. Thus the resistant work $\int P'\,ds'$ will be equal to the driving work produced by the force which acts upon the external body. In the second case, the force which acts upon the machine and reacts in the opposite direction upon the external body with equal intensity will necessarily be normal to the two surfaces in contact, provided always that we neglect the friction between the surfaces. To calculate the work due to this force, let us employ the second expression which we have seen may be given to it, namely, the integral $\int F'\,df'$, denoting by $F'$ the force in its own direction, and by $df'$ the element of the path described, projected upon the direction of the force. The points in contact having, as is well known, equal velocities in the direction of the normal to the surfaces in contact, that is to say, in the direction of the force, the projections $df'$ upon the direction of this force of the arcs described during the time $dt$, being proportional to
+
+#### [Page 25](paper.pdf#page=37)
+
+these equal velocities, will also be equal. Hence the resistant work $\int F'\,df'$ due to the force $F'$ which acts upon the machine will be equal to the driving work produced upon the external body.
+
+We see, then, that while resistant work is produced upon a machine by means of the forces developed by certain bodies, these bodies receive an exactly equal driving work, provided we neglect friction. Thus in this case we may substitute for the resistant work of the machine the driving work produced upon the external bodies. Several of the preceding statements may accordingly be presented in other terms. Thus we may say *that when we abstract from friction, the difference between the driving work which a system of bodies in motion receives and the driving work which these bodies produce upon bodies resisting this motion is equal to the variation of the sum of the living forces of the system, so that when this sum of the living forces has not changed, or when the variation may be neglected, all the driving work is transmitted to the points at which the resistant forces arise.*
+
+*We may also say that the driving work which a system already in motion can produce upon external bodies until this motion is annihilated has for its measure the sum of the living forces at the first instant when the system began to act.*
+
+These statements, presented in this manner on the supposition that it is bodies which produce the resistant forces, may with greater reason bear the title of principle of the transmission of work, which we have already given to the first interpretation of the equations that furnish them.
+
+**(24)** We may now explain whence comes the denomination of living force for the quantity $\dfrac{pv^2}{2g}$. To this end let us remark that the principle we have just stated, being applicable to every kind of system of points in motion, holds with still greater reason for a single movable material point. Thus we may say that, abstracting from friction, a body which has a velocity $v$ and a weight $p$ can produce a work equal to $\dfrac{pv^2}{2g}$ by acting upon other bodies until it has lost all its velocity. This quantity $\dfrac{pv^2}{2g}$ is therefore the measure of the greatest work which could be derived from the velocity of a material
+
+#### [Page 26](paper.pdf#page=38)
+
+point. It is therefore the available work. As the name of force was formerly given to what we here designate by work, we may understand how the name of *living force* came to be given to what we might call *available work or work possessed by a body*. We shall sometimes employ these expressions. Thus, when we speak of the work possessed by a body having a weight $p$ and a velocity $v$, we shall mean the quantity $\dfrac{pv^2}{2g}$. But most often we shall retain the old denomination of living force, in order to distinguish the work which may be derived from an acquired velocity from that which may be derived from compressed springs and from any other motor. As we have already said, we may replace $\dfrac{v^2}{2g}$ by the height $h$ due to the velocity $v$. The quantity $\dfrac{pv^2}{2g}$ then becomes $ph$, and the available work is equal to that due to the effort $p$ exerted upon a point in the direction of a path traversed whose length is equal to $h$.
+
+It is often said that $ph$ is the work necessary to raise a weight $p$ to the height $h$, but this is exact only in a certain sense. Indeed, if $\int P\,ds$ denotes the driving work produced to raise the weight $p$ to the height $h$, then, since the resistant work is $ph$, we shall have, by the equation of living forces,
+
+$$
+\int P\,ds-ph=\frac{pv^2}{2g}-p\,\frac{v_0^2}{2g}.
+$$
+
+$v$ and $v_0$ are the velocities of the weight at the instants of departure and arrival. Now it is only when these velocities are equal that the driving work $\int P\,ds$ is equal to $ph$. It is therefore only with this restriction that we are to understand that $ph$, or $\dfrac{pv^2}{2g}$, is the work necessary to raise the weight $p$ in a vacuum to the height $h$ or $\dfrac{v^2}{2g}$.
+
+**(25)** It follows from what we have said thus far that what we have called *work* is a quantity which cannot be increased by the employment of machines. These are intended to increase or diminish either the force or the path described, to divide them into several portions, to modify their positions and their directions, in a word, to change all that constitutes a force and a path, but without ever being able to increase the work. The portion of this
+
+#### [Page 27](paper.pdf#page=39)
+
+quantity which machines can reproduce differs the less from that which they have received, the less considerable the friction. If we supposed that machines could be constructed without friction, we might then say that work is a quantity which is never lost.
+
+In order readily to picture to ourselves the transmission of work in the motion of machines, we may compare it to that of a fluid which should spread through the bodies, passing from one to another by way of the points of contact, dividing into several currents when one body pushes several others, or uniting several currents when several bodies push a single one. This fluid might further accumulate in certain bodies and remain there in reserve until new contacts, or contacts admitting of a more considerable flow, caused a greater quantity of it to issue forth. This work held in reserve, which we here liken to a fluid, is what we have called *living force*. It depends, as we know, upon the velocities which the bodies possess. Pursuing the same comparison, a machine, in the sense ordinarily given to this word, is an assemblage of bodies in motion disposed in such a manner as to form a kind of canal through which the work takes its course, to be transmitted as completely as possible to the points where it is needed. Once produced by the motor, the work passes successively from one body to another. It may accumulate, divide and reunite. We shall show further on that it is lost little by little through friction and the breaking of bodies, or else that it spreads through the earth, where it becomes insensible by extending indefinitely.
+
+**(26)** We shall now show that it follows from the properties of machines in relation to work that this quantity serves as the basis for the evaluation of motors in commerce, that it is work which we ought to seek to economize, and that it is to this same quantity that all questions of economy in the employment of motors principally relate.
+
+We produce nothing that we need except by displacing bodies or changing their form, which cannot be done at the surface of the earth without overcoming resistances and exerting certain efforts in the direction of the motion. It is therefore a
+
+#### [Page 28](paper.pdf#page=40)
+
+useful thing to have the faculty of thus producing displacement accompanied by force in the direction of the displacement, that is to say, the faculty of producing the quantity which we call *work*. Whether we derive it from animals, from water or air in motion, from the combustion of coal, or from the fall of bodies, it is limited for each time and for each place. It cannot be created at will. Machines do no more than employ and economize work, without being able to increase it. Hence the faculty of producing it is sold, bought and economized like all useful things which do not exist in extreme abundance.
+
+If we had no machines at our disposal, two different displacements would be two things of distinct natures, admitting in general of no mathematical basis for their evaluation. It would be with these displacements as with many useful things whose values are not in general established by mathematical calculations. But machines, as we shall see, afford the means of establishing for displacements bases of evaluation analogous to those we have for quantities of one and the same material.
+
+When a machine which receives its driving forces from a certain motor is intended to produce a certain useful effect, it follows that the points which act upon the bodies to be displaced or altered in form receive resistant forces from these bodies. But these forces are in general not the only ones which produce the resistant work. Friction and various other resistances which we cannot get rid of add a resistant work to that which results from the useful effect. Nevertheless, as it is rationally possible to leave subsisting only those resistant forces which arise from the useful effect, or at least to diminish very considerably all the other forces in comparison with these, we may at first reason upon this hypothesis, just as we reason in the first instance upon machines by abstracting from friction. We shall easily see how the conclusions drawn from this first abstraction must be modified in practice. Let us suppose, then, for the present, that all the resistant work is produced by the useful effect alone.
+
+Let us observe that if we have the faculty of producing a displacement by exerting a certain effort, we may, by the aid of a machine which will suitably modify the motion and the forces,
+
+#### [Page 29](paper.pdf#page=41)
+
+apply this faculty to carrying on some manufacture, for example, to grinding wheat or twisting thread. Now it is clear that the grinding of each liter of wheat, or the spinning of each meter of the same thread, being in general attended by the same circumstances, will require that the points upon which the machine has acted shall have described the same path while receiving the same force. Thus this grinding or twisting of thread will always give rise to the production of the same quantity of what we have called *resistant work*. Consequently, the number of liters of wheat ground or the number of meters of thread twisted by means of this faculty of motion will be proportional to the resistant work produced upon the machine by this grinding or spinning. Now, on the supposition which we have just made, that we might at first neglect the resistances foreign to the useful effect, this quantity of resistant work alone comprises the whole of that produced upon the machine. It follows that, taken for a time which is not very short, it is sensibly equal to the driving work. The latter will therefore also be proportional to the quantity of wheat ground or of thread twisted.
+
+If, then, we wish to compare two faculties of motion with one another, it will suffice to conceive that we have constructed machines by means of which we can thus apply these faculties to the same manufacture, for example, to grinding wheat. The number of liters of wheat which we shall be able to grind will likewise be sensibly proportional to the quantities of driving work produced upon these machines by means of these faculties of motion. But it is clear that the comparative value of the two grindings will be measured by the numbers of liters of wheat ground. And as these numbers are sensibly proportional to the quantities of driving work produced upon each machine, it follows that the two faculties of motion will have values proportional to these quantities of work which they can produce upon the machines.
+
+It is therefore owing to the facility which we have today, and shall have in an ever increasing degree, of constructing machines to which we may apply different faculties of motion, that is to say, different motors, and of executing with these machines the same kind of task, that we are thus able to compare these motors by the amounts of this same task which they can perform. The invention, improvement and multiplication of machines have
+
+#### [Page 30](paper.pdf#page=42)
+
+introduced this mode of evaluation and will bring it more and more into use, much as the invention and improvement of tools intended for dividing materials have introduced and brought into general use the measurement of their value in commerce by the geometrical quantity called *volume*.
+
+**(27)** In this mode of comparing the value of faculties of motion we have supposed two things, $1^\circ$. that in all machines the resistant work due to the useful effect to be produced is equal to the driving work, $2^\circ$. that it costs nothing to procure machines and to maintain them.
+
+It is easy to see that these hypotheses are not absolutely necessary, and that the conclusions retain all their rigor if we admit only $1^\circ$. that the resistant work due to the useful effect, instead of constituting the whole of the resistant work produced, bears a constant proportion to it, that is to say, that the losses of work due to friction and to every other cause are proportional to the driving work, $2^\circ$. that the expenses of establishment and maintenance are likewise proportional to this same driving work. These proportions, though approaching nearer to reality, do not, however, generally hold in practice. Accordingly, the price paid for motors in commerce is not determined solely by the quantity of work which they can produce. Regard is had, besides, to the greater or lesser loss of work which will be due to friction and to resistances foreign to the task to be performed in the machines which must be employed, and account is taken of the expense necessary for the establishment of these machines. But it is always indispensable to begin by calculating the driving work which can be produced. This is the abstract measure from which we set out, making in it the modifications required by each particular circumstance.
+
+**(28)** It is with work, in the evaluation of motors, as with several elements of geometrical measurement which also presuppose abstractions. In practice they yield only approximations.
+
+For example, when we establish the value of certain bodies by measuring their volumes, as we do for stone and timber, we assume that from a body which has a volume of two units we can make two unit volumes. Now, in order to realize this conception, one must saw or cut this body, and lose a part of it in the
+
+#### [Page 31](paper.pdf#page=43)
+
+operation. As this loss is not in proportion to the volume, the geometrical ratio no longer holds strictly for the valuation in money.
+
+In this respect the analogy is complete between volume in the valuation of certain bodies and work in the valuation of motors. The losses of work due to friction in machines correspond to the losses of matter due to division. As for the machines which would be necessary to apply different motors to the manufacture of different quantities of the same kind of article, and thus to compare these motors by the work they can produce, the expense of setting up and maintaining these machines corresponds likewise to what it would cost in labor, tools, or machines to effect those divisions of matter which would reduce the different volumes to unit volumes serving for comparison.
+
+Thus work, as we have defined it, calculated for all the forces which a motor develops, plays the same part in the commercial valuation of motors as volume does in the valuation of certain materials.
+
+One may already perceive how necessary the study of this quantity is to the theory of machines and motors. What we shall say in the remainder of this work will carry complete conviction on this point.
+
+**(29)** It will be well to answer here an objection sometimes raised to measuring the value of a displacement by work as we have defined it. It is said that time also enters into the value of the displacement, and that the latter ought not to be considered independently of the greater or less promptitude with which it is effected. Doubtless, in many cases, it is more or less useful that a certain mechanical effect, that is to say, a certain displacement, should be produced more or less promptly. But this kind of utility is one of those which admit of no fixed measure. In making a purchase one consults one’s own convenience in this respect as in many others, without calculation having any hold upon these circumstances which affect the value. Two similar displacements, such as the transport of two burdens, effected in different times, are two useful things of distinct natures which, as regards time, admit of no geometrical comparison. Let us observe, moreover, that when it is a question of effecting by means of a machine a certain number
+
+#### [Page 32](paper.pdf#page=44)
+
+of similar displacements, as in many cases it costs no more to effect them simultaneously than successively, time cannot enter as an element into the value of the quantities of displacement effected. Suppose, for example, that it is proposed to employ ten men in raising burdens. Should one afterwards wish to raise them more promptly, one can always employ twenty men at once, and the same effect will be produced in half the time without costing any more days’ labor. As this saving of time may thus be obtained at pleasure, it cannot in general command a price. Suppose again that we consider a steam engine intended for rolling iron. If it is to our interest to produce a great deal of iron in a day, nothing will prevent our employing two similar engines at once. Then, without expending any more coal for a given weight of iron, we shall produce in one day with two engines what a single one produced in two days. Since we have it in our power to shorten the time required for a given manufacture without any very sensible difference in the expense, time is not in general an element which can enter into the estimation of the value of a displacement, or, if it can sometimes enter into it, this is quite apart from the work.
+
+The distinction between time and work in the valuation of motors is precisely like that which must be made, in the purchase of certain materials, between the quantity bought and the time which will be taken to deliver it. Though it is often very useful that the delivery of a commodity supplied by degrees, at so much a day, should be completed in eight days instead of a month, the quantity of this commodity nevertheless always forms the principal element of the bargain, and the one which could not be omitted from the contract of sale.
+
+**(30)** The name of *work* which we have adopted seems to us very well suited to convey a just idea of the quantity it serves to designate. In speaking of the work which a horse produces in a day, one will readily remember that it is the effort with which he can draw in the direction of the path multiplied by the length of that path, or, more generally, that it is the integral of the product of this effort by the element of the path. When we say that the steam furnished by one kilogram
+
+#### [Page 33](paper.pdf#page=45)
+
+of coal produces a certain quantity of work, one will readily conceive that this quantity is the pressure exerted upon the piston, multiplied by the distance it traverses, or integrated with respect to that distance.
+
+The expressions *driving work*, *resistant work*, *useful work*, and *lost work*, which comprise all the distinctions to be made in the use of this word in the theory of machines, will be clear and easy to employ.
+
+**(31)** Work having for its element the product of an infinitely small length of path by a force acting in the direction of the path, its natural unit would be the work resulting from the unit of force, or the kilogram, exerted in the direction of the path upon a point which describes the unit of length, or the meter. But for the most ordinary motors, such as falls of water, animals, and steam, the numbers of these units produced in a short time would be too considerable and would render statements cumbersome. It has therefore been generally agreed to take for the unit the work resulting from a force of *a thousand kilograms* exerted upon a point which traverses *one meter* in the direction of this force. This unit seems the most convenient, inasmuch as it is small enough to dispense with the frequent use of fractions, and yet large enough for us never to have occasion to state excessively large numbers. The work a man produces in a day is expressed by hundreds of these units, that of a horse by thousands, and that of steam engines and falls of water, likewise in a day, ordinarily by hundreds of thousands. These numbers are not so considerable as to be beyond the limits of ordinary usage.
+
+It would be desirable to adopt a name for this unit of work. Some mechanicians have proposed to call it the *dynamie*. If we are thus to take a name derived from the Greek, we ought to retain in it something of the roots of the words for force and path. With this in view we would propose the expression *dynamode*, which we shall employ in the remainder of this work (\*).
+
+*Note* (\*) M. Hachette, who may be regarded as an authority on this subject, intends to adopt this denomination in the first edition of his *Treatise on Machines*.
+
+#### [Page 34](paper.pdf#page=46)
+
+We shall return further on to the proposal made by some men of science to give the name of *dyname* to another kind of unit, for continuous sources of work.
+
+**(32)** It is very important not to lose sight of the fact that, if the product of a force by a length of path is to correspond to the quantity which we call *work*, the force must be estimated in the direction of the path. In this connection we shall remark that in certain works containing tables of the quantities of work which men and horses can produce in a day under different circumstances, there have been included in these tables the distances a man or a horse can travel in carrying or drawing different burdens over different kinds of roads. The product of the distance by the burden has been entered in the same column as the quantities of work and given the same name. It is doubtless useful to record various results respecting the horizontal transport of burdens also, but we must not designate the product of the distance by the weight transported by the same name as we give to the product we call *work*. I think we ought not even to give the first product a name.
+
+In the first place, to include under one denomination work and the product of a length of path by a force perpendicular to it, there would have to be a kind of equivalence between these two quantities, so that one might be transformed into the other. Now this is not the case. The same work may be accompanied by a greater or less force perpendicular to the path. Thus, with the same force of traction, a horse can draw horizontally anything from a light carriage to a boat of enormous weight. The faculty of displacing a body while it is subject to a force perpendicular to the path it describes cannot give rise to work which depends in any manner upon the product of the length of the path by a normal force. Conversely, a given quantity of work cannot give rise to a path and a normal force whose product bears a determinate ratio to this work. There is no necessary relation between these two kinds of product. In general the one gives no indication of what the other will be. We must therefore not designate them by the same name.
+
+It would likewise be an error to give a name to the product
+
+#### [Page 35](paper.pdf#page=47)
+
+of a length of path by a normal force, since the two factors of this product cannot be exchanged one for the other by means of machines, as happens in the case of work, and since two equal products in this sense do not in general apply to things which have any sort of equivalence. If in some particular circumstance this appears to be the case, it is because the force in the direction of the path, being sometimes a kind of friction, happens to be very nearly proportional to a pressure perpendicular to it, and the work then becomes proportional also to the product of the length of the path by this normal pressure. As the two elements of work may be exchanged one for the other, the same may in this case be done with the two elements of the other product, but this would be solely by reason of that proportionality. As soon as it ceases to hold, we can no longer compare two products of lengths of path by forces perpendicular to them. For example, in the case of draught by horses upon roads of the same kind, there is very nearly proportionality between the weights and the force of traction, that is to say, the number of horses to be employed. And as almost all burdens can be divided and carried on several vehicles, it follows that it costs very nearly as many days’ labor of a horse to transport a certain quantity of goods a certain distance as to transport half the quantity twice the distance. Hence we may regard the expense of transport on a given kind of road as approximately proportional to the products of the weights transported by the distances traversed. But this proportionality depends on our being able to regard the number of horses, or the force of traction in the direction of the path, as proportional to the weight of the materials, which supposes that we consider only one and the same road. As soon as the condition of the road changes, we must change the basis of valuation precisely in the ratio of the quantity we call *work*, and come back to taking this quantity alone for the valuation of transport. Thus, when the carrier charges 10 francs for transporting 1000 kilograms a distance of 10 leagues on certain roads, he will charge 20 francs, all other things being equal, if the bad state of the roads requires twice the work of the horses. It will therefore always be work, as we have defined it, that forms the true basis of these estimates.
+
+#### [Page 36](paper.pdf#page=48)
+
+## Chapter Two
+
+**On the Calculation of Work for Weights. For Mutual Actions. On Stiffness and its Influence upon the Distribution of Work in Slow Compressions. On the Work produced by the Expansion of Gases and its Application to the Calculation of that which is obtained from Steam with a given Quantity of Heat. On the Work transmitted by a Fluid Current to a Movable Canal and a Movable Plane. On the Work due to Friction. On the Calculation of Living Forces. The Principle of the Transmission of Work still holds for certain Relative Motions.**
+
+**(33)** We shall now occupy ourselves with the calculation of work under various circumstances in which it may be reduced to rules capable of being stated.
+
+Let us first examine the work due to weights.
+
+Let us recall that the element of work due to a force $F$, being the product $P\,ds$ of the small arc $ds$ by the component $P$ of this force in the direction of the arc, may also be expressed by the product of the force $F$ by the projection of the element $ds$ upon the direction of the force. If, then, this force $F$ is a weight and acts in the direction of the vertical, and if $z$ represents the vertical ordinate of the moving point, reckoned positively from above downwards, so that $dz$ is positive when the weight descends, $dz$ will be the projection of $ds$ upon the direction of the force, and $F\,dz$ will be equal to the element of work $P\,ds$. Further, since $P\,ds$ must enter the general equation of living forces with a negative sign when the angle of the force $F$ with $ds$ is obtuse, that is to say, when $dz$ is negative in the motion actually produced, it follows that the element of work $F\,dz$ will take the sign which it ought to have in the equation of living forces, and that it may be introduced into it by algebraic addition, leaving $dz$ to determine its sign.
+
+If in the motion of a machine we have to consider several weights $p$, $p'$, $p''$, etc., the quantity of driving or resistant work which these
+
+#### [Page 37](paper.pdf#page=49)
+
+weights will introduce into the general equation of living forces will have for its expression
+
+$$
+\int p\,dz+\int p'\,dz'+\int p''\,dz''+\text{etc.}
+$$
+
+The weights $p$, $p'$, etc., being constant during the motion, it follows that if we denote by $z_0$ and $z$ the ordinates of the positions corresponding to the first and last instants, these integrals become
+
+$$
+p(z-z_0)+p'(z'-z'_0)+p''(z''_0-z''_0)+\text{etc.},
+$$
+
+or
+
+$$
+pz+p'z'+p''z''+\text{etc.}-pz_0-p'z'_0-p''z''_0-\text{etc.}
+$$
+
+If we denote by $P$ the total weight $p+p'+p''+\text{etc.}$, and by $\zeta$ and $\zeta_0$ the ordinates of the center of gravity of these weights at the first and last instants, the preceding expression becomes
+
+$$
+P(\zeta_1-\zeta_0),
+$$
+
+a result which we may state by saying that *the driving or resistant work due to several weights is equal to the product of the total weight by the vertical height through which the center of gravity has fallen or risen, or, in other words, that it is equal to the work due to a single force equal to the total weight and applied at the center of gravity of all the weights.*
+
+If this center of gravity has fallen, the work produced in the motion will be driving work. If it has risen, the work will be resistant work.
+
+We shall remark here, in connection with the signs of the elements $p\,dz$, that in general, when we seek the driving work produced by certain forces, as our object is always to introduce it into the equation of living forces, we ought to make no distinction between driving work and resistant work other than that which results from their signs. And as both are always comprised in one and the same formula which gives them with their proper signs, we are certain that, when we calculate a given driving work by a formula, this formula takes account of the resistant work and gives only the excess of the former over the latter, that is to say, only what we must introduce into the equation. Thus, in the case of weights, we may suppose that some have descended
+
+#### [Page 38](paper.pdf#page=50)
+
+during the motion and that others have risen. The excess of the driving work over the resistant work is always expressed by one and the same integral, which becomes the product of the total weight by the height through which the center of gravity has descended.
+
+The preceding statement, in which we introduce the center of gravity, supposes the weights constant, that is to say, that we consider the same quantity of them throughout the motion. If certain weights begin or cease to act upon the machine at a different instant from the others, it would no longer be permissible, in order to obtain the total work, to replace all the weights by a single force applied at their center of gravity.
+
+The error we should commit in proceeding thus arises from the fact that, when to weights occupying certain positions in space we add another weight which is not situated at the center of gravity of the first, there results a displacement of the common center of gravity. This displacement would still take place even if all the weights were at rest, that is to say, even if no work were produced. We ought therefore to leave out of account this kind of displacement, which has nothing to do with the paths traversed by the weights, and consequently with the work produced. Now we should be taking it into account if we took the work due to a variable force applied at the center of gravity. To calculate the work, we must simply take the sum of the products of each constant weight by the positive or negative height through which it has descended. If, for example, we imagine that a first weight $p$ descends through a height $h$, and that when this weight has already begun its course a new weight $p'$ begins its own and then descends through a height $h'$, the total work produced by these two weights will be $ph+p'h'$. If we wish to pass to a sum of very small elements, the sum $ph+p'h'+\text{etc.}$ will become an integral whose value will be the sum of the moments, with respect to a horizontal plane, of all the weights in their positions of arrival, less the sum of the moments of the same weights in their positions of departure. This value will not be $\int P\,d\zeta$, $P$ being the total weight and $\zeta$ the vertical ordinate of the center of gravity. For this to be so, we should have to suppose that all the elements of weight, which in fact may not act simultaneously, nevertheless set out together and arrive together after descending or ascending with different velocities. The total weight being then constant, the work produced during the displacement conceived in
+
+#### [Page 39](paper.pdf#page=51)
+
+this manner may be calculated by the product of the total weight by the length of the path described by the center of gravity. But it must be observed that this center of gravity will be that of a hypothetical assemblage of the elementary weights, and not that of the weights disposed as they are in reality.
+
+It is well to show that the calculation of the work due to weights in motion becomes still simpler when a certain number of these weights come to take the places occupied by other equal weights, as happens when we consider a given mass of liquid moving in a canal or in any vessel whatever. If, then, the time for which we wish to calculate the work is not long enough for the whole volume of water under consideration to have left the whole space it occupied at first, there will be a part of the vessel which has all along been occupied by some portion of this water. Let us examine the expression for the work in this case.
+
+Suppose we have weights whose sum is constant and equal to $P$. The work they produce will have for its expression
+
+$$
+P\zeta-P\zeta_0,
+$$
+
+$\zeta$ and $\zeta_0$ being the ordinates of the positions of the center of gravity at the first and last instants. Let $p$ denote a part of the total weight, composed of a series of particles which at the last instant occupy positions occupied at the first instant by other particles forming an equal weight. It follows that, on calling $z$ the ordinate of the center of gravity of these weights $p$ in the position common to them at the first and last instants, and denoting by $z'$ and $z'_0$ the ordinates of the center of gravity of the remaining weights $P-p$ at the first and last instants, we may, by virtue of the known properties of centers of gravity, transform the total work $P\zeta-P\zeta_0$ into
+
+$$
+pz+(P-p)z'-pz-(P-p)z'_0,
+$$
+
+or, on reducing,
+
+$$
+(P-p)z'-(P-p)z'_0,
+$$
+
+an expression which is nothing else than the work which the weights $P-p$ alone would produce while their center of gravity descended through the height $z'-z'_0$. This result shows that the work in this case may be estimated without considering that portion of the heavy bodies whose original
+
+#### [Page 40](paper.pdf#page=52)
+
+place has been occupied by other bodies of equal weight, and that it suffices to calculate it as if heavy bodies had passed from the position of the first weights $P-p$ at the first instant to the position of the other weights $P-p$ at the last instant. Thus in the case of a current of water flowing in a canal, the work produced will be the same as if a mass of water had passed from the place abandoned above to the place newly occupied below. If, for example, we open a sluice gate in a reservoir and let a cubic meter of water issue horizontally, the work due to the scarcely perceptible descent of all the particles of water in the reservoir during the motion produced will be the same as if the cubic meter of water discharged had descended from the uppermost layer of the reach to occupy the space in which it is found after the discharge. This result is evident without demonstration when we draw off the water at the surface, for then the cubic meter drawn off does in fact descend through the whole height of the reservoir. But when we open a gate at the bottom, the water which occupied the uppermost layer is not that which issues by the gate, and yet the work produced has the same value as if this very water had descended without the rest of the liquid taking any part in the motion.
+
+**(34)** Having examined all that relates to the work due to weights, we shall now consider that which is due to mutual reactions.
+
+Suppose that among the forces applied to a system there are mutual attractions or repulsions, such, for example, as the forces produced by a spring acting either to draw together or to separate, with equal forces, the points at its extremities. Let us seek the work produced during the motion by two forces of this kind.
+
+Let $R$ denote the force of the spring, which we shall suppose repulsive, and $r$ the distance separating the two points upon which the repulsions act. These forces will be directed along the line $r$ and will tend to increase its length. Let us represent by $ds$ and $ds'$ the infinitely small arcs described during the motion by these two points, and by $\delta$ and $\delta'$ the angles which the directions of these arcs $ds$ and $ds'$ make with the repulsive forces, or, what amounts to the same thing, with the prolongations of the line $r$ joining the points at which the forces are applied.
+
+The element of work due to the force $R$ acting upon the first point
+
+#### [Page 41](paper.pdf#page=53)
+
+which traverses the element of path $ds$ will be $R\cos\delta\,ds$. The work produced in a given time will therefore be $\int R\cos\delta\,ds$, the integral being taken between the first and last instants. It will be the same for the other force $R$ applied to the second point. The work it produces will be $\int R\cos\delta'\,ds'$. Thus the total work due to the two forces of the spring will be
+
+$$
+\int R\cos\delta\,ds+\int R\cos\delta'\,ds',
+$$
+
+or
+
+$$
+\int R(\cos\delta\,ds+\cos\delta'\,ds').
+$$
+
+The distance $r$ being capable of being regarded as a function of the two arcs $s$ and $s'$ described by the moving points, we have, by the principles of the differential calculus,
+
+$$
+dr=\frac{dr}{ds}\,ds+\frac{dr}{ds'}\,ds'.
+$$
+
+The partial derivatives $\dfrac{dr}{ds}$ and $\dfrac{dr}{ds'}$ are nothing else than $\cos\delta$ and $\cos\delta'$. For the partial $dr$ in the numerator of the first fraction, for example, being the increment which the distance $r$ would receive if the first point alone were displaced by $ds$, that is to say, if the line $r$ turned about the second point, it will be the projection of $ds$ upon the line $r$. Hence we have $dr=\cos\delta\,ds$, or $\dfrac{dr}{ds}=\cos\delta$, this equality holding as regards the sign as well as the numerical value. As we have likewise $\dfrac{dr}{ds'}=\cos\delta'$, it follows that
+
+$$
+\cos\delta\,ds+\cos\delta'\,ds'=dr.
+$$
+
+If the forces $R$ were attractive, we should have $\dfrac{dr}{ds}=-\cos\delta$, $\dfrac{dr}{ds'}=-\cos\delta'$, which would give
+
+$$
+\cos\delta\,ds+\cos\delta'\,ds'=-dr.
+$$
+
+Thus by substituting in $\int R(\cos\delta\,ds+\cos\delta'\,ds')$, which is the expression for the work produced by the attractive or repulsive forces, we have
+
+$$
+\begin{aligned}
+\text{for repulsive forces,}\quad &\phantom{-}\int R\,dr,\\
+\text{for attractive forces,}\quad &-\int R\,dr.
+\end{aligned}
+$$
+
+This result is extremely remarkable in that it no longer depends
+
+#### [Page 42](paper.pdf#page=54)
+
+upon the arcs $s$ and $s'$ traversed by the points. To obtain these integrals it is unnecessary to know the particular motion of each point. It suffices to know how the force $R$ has varied with the distance $r$.
+
+The final sign of the work $\int R\,dr$ will result from the combination of two signs, first that which comes from the direction in which the force $R$ acts, and then that which comes from the fact that, as the limits must follow the order of time, $dr$ will be negative if $r$ decreases with time. These two signs will give in the end a positive quantity when they are of the same kind, that is to say, when the force acts in the direction of the path described along the line $r$, and a negative quantity when they are of different kinds, that is to say, when the force acts in the direction contrary to that of the path. Thus in the first case driving work will be produced, and in the second, resistant work.
+
+We may liken this driving or resistant work to another work produced under simpler circumstances. For if we abstract from the particular motion of the points, and suppose that, one extremity of the line $r$ being fixed, the other approaches it or recedes from it without the line $r$ changing its direction, the work due to the force $R$ applied at the movable extremity will, by definition, be $\int R\,dr$ or $-\int R\,dr$. It will be driving or resistant according as the force $R$ acts in the direction of $dr$ or in the opposite direction. Thus this work will be precisely equal to and of precisely the same kind as that which is produced when we do not abstract from the particular motions of the points. We may therefore say that *when there exist in a machine attractive or repulsive forces between two points, the work due to these forces is the same as would have been produced if, without imparting any motion to one of the points or changing the direction of the line separating them, we had moved the other point as much farther from it or nearer to it as in the actual motion, without in any way altering the manner in which the attraction or repulsion varied with this distance.*
+
+This theorem has many applications in machines, because the forces which bodies develop by their compression or extension are composed of mutual attractions or repulsions, each of which presents two equal actions in opposite directions, the sole condition of the preceding statement.
+
+#### [Page 43](paper.pdf#page=55)
+
+In what follows we shall, for brevity, designate these reciprocal actions by the names of *reactions* or *springs*.
+
+**(35)** When the reactions $R$ resume the same values as $r$ passes again through the same magnitude, that is to say, when they remain the same functions of the distances, we shall call them *elastic*. We shall say that reactions are imperfectly *elastic* when the forces do not resume values as great as before on the distance between the points becoming the same again. We shall thus apply to reactions in general what is said of springs.
+
+For elastic reactions the integral $\int R\,dr$ is zero between two instants at which the distance $r$ has become the same again. For the integral then divides into two perfectly equal parts of opposite signs, the one for the extension of $r$, the other for its decrease, so that the driving work and the resistant work produced between the two instants at which $r$ has resumed the same value are equal and compensate one another. There is then neither loss nor gain between these two instants in the first member of the equation of living forces.
+
+A certain quantity of driving work having been employed in compressing or extending a perfectly elastic spring, the latter may afterwards return to its original length and reproduce an amount of driving work precisely equal to that which it received. For the two portions of the integral $\int R\,dr$, the one for the resistant work which the spring produces in changing its form, and the other for the driving work which it communicates in returning to its original length, will be perfectly equal. It is in this sense that we say that a compressed spring restores all the work it has received and may be likened to a living force, that is to say, to a body possessing velocity and capable of producing a certain quantity of work equal to that which it has received.
+
+If the reaction is not perfectly elastic, the integral $\int R\,dr$ will then be the difference between the quantities of resistant and driving work produced, the one during the displacement of the spring and the other during its return to its original length. To represent to ourselves this value of $\int R\,dr$ extended to a succession of oscillations of the spring, we have only to conceive a curve of which $r$ is the abscissa and $R$ the ordinate. The first displacement of the spring, producing a force $R$ directed in the opposite sense to $dr$, will give a resistant work $\int R\,dr$ which will be the area under this curve. Then, as the spring returns to its position
+
+#### [Page 44](paper.pdf#page=56)
+
+of departure, the work produced will be driving work. It will be subtracted from the first precisely as the area generated when the abscissa $r$ decreases is subtracted from the first area generated, reducing it to zero when the abscissa returns to its point of departure, provided always that the ordinate $R$ has retained the same values on the outward and return journeys. But if $R$ becomes smaller on the return of $r$ to the same value, the second area described will not equal the first. The difference, which will be resistant work, will be the area comprised between the two curves given by the two values of $R$. If the oscillations are repeated, and there is always this diminution in the force $R$, at each oscillation there will be an excess of the resistant work over the driving work. It is the total difference that must be introduced into the equation of living forces for the value of the integral $\int R\,dr$, that is to say, for the total value of the resistant work due to the reactions of the spring. However little elasticity this spring may possess, the total difference, which is the sum of a series of terms of alternate signs, all diminishing in magnitude, must always be less than the greatest term of the series, that is to say, than the work which would be employed in producing the greatest compression and the greatest extension which have taken place during the motion.
+
+We conclude from what precedes that if we employ a spring as an intermediary to transmit to one body the work which a force produces upon another body, this work will be transmitted in its entirety, at least sensibly so, if the time during which we consider the motion is sufficiently long for us to neglect, in comparison with these quantities of work, on the one hand the quantity due once for all to the greatest compression and the greatest extension undergone by the spring during the motion, and on the other the variation of the living force of the body which intervenes between the force and the spring. This evidently follows from the fact that the difference between the work received by the first body and the work transmitted to the second is equal to that due to the compressions and extensions of the spring which separates them, increased by the variation of the living force of the first body.
+
+**(36)** The consideration of the forces produced by a spring, or by any kind of mutual reactions, leads to the introduction of a quantity of which the notion is very useful in the theory of work.
+
+If $R$ denotes a force of mutual reaction and $r$ the distance which
+
+#### [Page 45](paper.pdf#page=57)
+
+separates the points, we shall call the quantity $\dfrac{dR}{dr}$, which measures the rapidity with which the force $R$ increases or decreases as the distance varies, the *stiffness* of this reaction. This denomination agrees with the sense given to the word when we speak of the stiffness of a spring. Indeed, in ordinary language we say that a spring is more or less stiff according as, for the same displacement of one of its extremities, it reacts with a greater or less force. Stiffness is therefore, in this sense, the ratio of the force produced to the small displacement which gives rise to it. As we then set out from the natural position of the spring, for which the force is always zero, the force produced after the displacement is in this case the increment of $R$ corresponding to that displacement. Stiffness, in the ordinary acceptation of the word, is therefore then the quantity $\dfrac{dR}{dr}$. It is natural to extend this definition to every other state of the spring, and likewise to call the ratio of the increments $dR$ and $dr$, taken for a very small change from the state under consideration, the stiffness of a spring already compressed. We must take particular care to observe that a spring already compressed would not be very stiff in that state of compression from the mere fact of its producing a very great force, but only because this force would increase rapidly if we were to compress it further. It may have a stiffness of zero or a very small stiffness for a very great force of compression. This applies both to springs properly so called and to mutual actions, such as the attractions or repulsions between material particles. In all very solid bodies these reactions have a great stiffness, since an insensible displacement produces a very considerable increment of force. Finally, on the purely rational supposition that bodies are perfectly invariable in form, the reactions between their particles will have an infinite stiffness, since the force increases without the distance changing, and $\dfrac{dR}{dr}$ is then infinite.
+
+**(37)** We shall presently see from what follows how useful the consideration of this stiffness may be in questions relating to the distribution of work.
+
+Let us conceive several springs placed end to end in a straight line so as to form a system capable of compression. Suppose that
+
+#### [Page 46](paper.pdf#page=58)
+
+opposite forces $P$ and $P'$ are applied to the two extremities of this system, and that a compression of the springs results. Let us further admit that these forces $P$ and $P'$ increase so slowly that the motion takes place without sensible velocities, so that we may neglect the living forces. Let us denote by $R$, $R'$, $R''$, etc., the forces of the springs, which will vary either with the degree of compression or with the time, but will be sensibly equal for the different springs, and let us represent by $dr$, $dr'$, $dr''$, etc., the elements of compression of these springs. As we suppose the velocities small enough for us to neglect the variation of the sum of the living forces, the work due to the forces at the extremities will be equal to that absorbed by the compressions of the springs, so that we shall have
+
+$$
+\int P\,ds+\int P'\,ds'
+=\int R\,dr+\int R'\,dr'+\int R''\,dr''+\text{etc.},
+$$
+
+if the forces $P$ and $P'$ each produce driving work, and
+
+$$
+\int P\,ds-\int P'\,ds'
+=\int R\,dr+\int R'\,dr'+\int R''\,dr''+\text{etc.},
+$$
+
+if the force $P'$ produces resistant work, that is to say, if the point upon which it acts moves in the direction contrary to that of the force.
+
+It is useful in many cases to know how the total work produced by the forces at the extremities has been distributed among the different springs when the compression takes place thus slowly. It is therefore the values of the integrals $\int R\,dr$, $\int R'\,dr'$ that we must compare with one another. On this supposition of slow motions, we have sensibly at every instant
+
+$$
+R=R'=R''=\text{etc.}
+$$
+
+The integrals $\int R\,dr$, $\int R'\,dr'$, taken throughout the extent of the compression, may be transformed into
+
+$$
+\int\left(R\frac{dr}{dR}\right)dR,\qquad
+\int\left(R'\frac{dr'}{dR'}\right)dR'.
+$$
+
+Now in integrating here with respect to $R$ and $R'$, the limits will be the same in the two integrals, since at every instant we have $R=R'$. These two integrals would therefore be equal if we also had at every instant $\dfrac{dr}{dR}=\dfrac{dr'}{dR'}$. The first will be greater than the second if we have $\dfrac{dr}{dR}>\dfrac{dr'}{dR'}$, or $\dfrac{dR}{dr}<\dfrac{dR'}{dr'}$, that is to say, if the stiffness of the first reaction $R$
+
+#### [Page 47](paper.pdf#page=59)
+
+has constantly been less than that of the second $R'$. Thus, *when several reactions or several springs, placed end to end in a straight line, are compressed slowly enough for the forces to be equal at every instant, the springs which are least stiff throughout the compression absorb the most work.*
+
+If certain springs or certain reactions of this system are not elastic, that is to say, cannot restore all the work absorbed, the stiffer these reactions are, the less work will be lost. It is understood that this applies to extensions as well as to compressions.
+
+**(38)** This influence of stiffness upon the work absorbed by the reactions extends to all cases in which, from any cause whatever, equality is maintained between the forces acting at every instant to compress or extend different springs, or to alter the interval between two points between which there is repulsion or attraction. If, for example, we conceive that a fluid confined in a vessel presses upon pistons of equal surfaces which resist by the reactions of certain springs, and suppose that, by slowly forcing the fluid into the vessel, we cause the pistons to yield with a motion slow enough for us to admit equality of pressure as in the case of equilibrium, it will happen that the least stiff springs will absorb the most work. If, for example, the springs are formed by gases compressed in tubes, then, as the shorter the tubes the greater will be the stiffness, it follows that the longest tubes will absorb the most work.
+
+**(39)** If the forces acting at the same time upon different springs, instead of being equal at every instant, were to bear constant ratios to one another, the work absorbed would then depend upon two elements, these ratios and the stiffness. In fact, if at every instant we have
+
+$$
+aR=R',\quad a'R=R'',\quad\text{etc.},
+$$
+
+we shall have between the quantities of work the relations
+
+$$
+\int R'\,dr'=a^2\int R\,\frac{dr'}{dR'}\,dR,\qquad
+\int R''\,dr''=a'^{\,2}\int R\,\frac{dr''}{dR''}\,dR,\quad
+\text{etc.},
+$$
+
+the integrals being taken between the same limits with respect to the
+
+#### [Page 48](paper.pdf#page=60)
+
+variable $R$. Thus these quantities will vary from one spring to another proportionally to the squares of the ratios $a$, $a'$, etc., and will decrease as the stiffnesses $\dfrac{dR'}{dr'}$, $\dfrac{dR''}{dr''}$ increase. This is what would happen if, in the example of the pistons driven into tubes by a fluid forced into a vessel, the surfaces of these pistons were different.
+
+We sometimes have occasion to consider stiffness in the displacement of a single point in space accompanied by a force, instead of in the approach or separation of two points. Calling $ds$ the small arc described by the moving point and $P$ the component of the force in the direction of $ds$, what we shall call stiffness in this case will be $\dfrac{dP}{ds}$. If we construct a curve of which $s$ is the abscissa and $P$ the ordinate, the tangent of its inclination will be the stiffness, while the area under this curve will be the work due to the force.
+
+**(40)** If different forces act upon different moving points, the quantities of work produced in equal times will be $\int P\,ds$, $\int P'\,ds'$, etc., or $\int P\,\dfrac{ds}{dt}\,dt$, $\int P'\,\dfrac{ds'}{dt'}\,dt$, etc. If we suppose the intensities of the forces $P$ and $P'$ equal at every instant, we shall have $P=P'$ for the same value of the time. The limits of the integrals being the same, the greatest quantities of work will correspond to those of the moving points for which the velocities $\dfrac{ds}{dt}$, $\dfrac{ds'}{dt}$ have constantly been greatest. We conclude from this that if forces acting upon different masses perfectly free have been constantly equal in the direction of the motion, and these masses have had no initial velocities, the greatest quantities of work will correspond to the smallest masses. For then, by reason of the equality of the forces, we have at every instant $m\dfrac{ds}{dt}=m'\dfrac{ds'}{dt}=\text{etc.}$, and consequently $mv=m'v'=\text{etc.}$, since the initial velocities are zero. It follows that the greatest velocities correspond to the smallest masses. We conclude further that if a spring or any reaction whatever acts on one side upon a free body, and on the other upon a mass which, besides its inertia, offers a resistance, such, for example, as would arise from friction, then, as the velocity of this mass will at every
+
+#### [Page 49](paper.pdf#page=61)
+
+instant be less than if it were free, the work which it receives will be smaller still in comparison with that transmitted to the free mass pushed by the other extremity of the spring.
+
+It follows from these remarks that in a cannon, where the expansion of the gas produces equal forces against the projectile and against the piece, the latter being free, the greater the mass of the piece the greater is the work received by the ball. Thus, although what are called the quantities of motion, that is to say, the products of the masses by the velocities, are equal on either side, the quantities of work produced, which are here measured by the living forces, are not equal for the projectile and for the piece (\*). When the latter is supported in such a manner as to encounter a resistance to its recoil in addition to its inertia, this circumstance increases the work received by the ball and consequently its velocity.
+
+**(41)** We shall now give the measure of the work produced by a gas or a vapor contained in an envelope of any form whatever with movable walls, on the supposition that the extension of the envelope is sufficiently slow for the pressure which it sustains to be sensibly equal at all points. The results will present an analogy with those we have found for reactions or springs.
+
+Let us conceive a volume $v$, bounded by any surface whatever, to be filled with vapor at a certain tension, and suppose that this volume can expand and even change its place while fresh vapor enters it. Let us denote by $da$ an element of the enveloping surface at any instant, and by $h$ the height of a column of water which would produce upon a base $da$ the pressure sustained by this same element through the action of the vapor. This pressure will be $\pi h\,da$, denoting by $\pi$ the weight of the unit of volume of water. This force $\pi h\,da$ will act at the center of gravity of the surface $da$, and in the direction of the normal. If we represent by $dr$ the small length intercepted on this normal between the envelope considered at a certain instant and the envelope considered at the following instant, the element of work produced by the pressure $\pi h\,da$
+
+*Note* (\*) Petit made this remark in a note on machines inserted in the Treatise of Lantz and Bétancourt.
+
+#### [Page 50](paper.pdf#page=62)
+
+during an infinitely small time will be $\pi h\,da\,dr$, this element having the plus sign when the displacement $dr$ takes place from within outwards, and the minus sign in the contrary case. The total work produced in this same infinitely small time by all the pressures exerted upon the envelope will be the integral of $\pi h\,da\,dr$ extended over the whole envelope. As we admit that the height $h$, which constitutes the intensity of the pressure upon a given surface, is the same for all points of the envelope at a given instant, this work has for its expression
+
+$$
+\pi h\int da\,dr,
+$$
+
+the integral extending to three dimensions. If we conceive normals surrounding the element $da$, the portion of volume comprised between the two consecutive envelopes and the nearly cylindrical surface formed by these normals will have for its expression, at the limit, the product $da\,dr$. Thus $\int da\,dr$ will be the element of increase of the total volume $v$. We shall therefore have
+
+$$
+\int da\,dr=dv,
+$$
+
+the element $da\,dr$ being taken negatively when the displacement $dr$ takes place from without inwards, in the direction contrary to the pressure. But we know that the signs had to be taken in the same manner for the element of work. Thus, denoting this work by $T$, we have always, whatever the sign,
+
+$$
+dT=\pi h\,dv,\quad\text{whence}\quad T=\pi\int h\,dv,
+$$
+
+a result which shows that the total work produced upon the different elements of the walls by the expansion of the gas depends neither upon the form of the envelope nor upon its motion in space. It results solely from the manner in which the pressure varies with the volume and from the values of this volume at the beginning and end of the motion. The height $h$ may be constant or may vary with $v$. In either case the driving work produced will depend only upon the relation between $h$ and $v$, and upon the first and last values of $v$. The height $h$ might depend upon other elements besides $v$, for example upon the temperature of the vapor. Should this temperature vary, the principle would remain unaltered, only we could not then obtain the integral $\pi\int h\,dv$ without knowing how $h$ varies while $v$ itself varies.
+
+This remark is analogous to that which we made respecting
+
+#### [Page 51](paper.pdf#page=63)
+
+the work produced by the reaction between two points. We saw that it too was independent of the particular motion of the points, and resulted solely from the change in the distance between the points and from the manner in which the force varied with this distance.
+
+If $h$ is constant, we have, denoting by $v$ and $v_0$ the first and last values of $v$,
+
+$$
+T=\pi h\int dv=\pi h(v-v_0),
+$$
+
+that is to say, the work produced by the vapor is then equal to that required to raise to a height $h$ a weight of water of a volume equal to the increase in that of the vapor. If $h$ were a height of pressure in mercury, $\pi(v-v_0)$ would then be the weight of a volume of mercury equal to this same increase $v-v_0$.
+
+**(42)** As an absolute vacuum never exists behind the walls of the vessel which contains the vapor, it follows that we must reckon the pressure only according to the difference of the pressures exerted in opposite directions. If we denote by $h_1$ the column of water which represents the pressure of the condenser, we shall have for the work actually produced by the vapor
+
+$$
+\pi\int(h-h_1)\,dv.
+$$
+
+Suppose different gases or different vapors confined in different extensible envelopes whose walls are in contact, for example, two vapors at different tensions confined in two cylinders and between two movable pistons, one of which serves to separate the two vapors, as in Woolf’s engine. The total work produced by the two vapors upon the two movable pistons will be obtained by taking account of all the forces and all the displacements which result from the expansion of these gases. Now, from what we have just seen, all that is due to the forces produced by one of these vapors depends solely upon the increase in its volume, independently of its particular motion. It follows that on combining the quantities of work due to all the forces produced by these two vapors we shall likewise have a result independent of the particular motion of the walls. It will depend only upon the increase of each volume. If one of the gases has an elastic force $h$ and a volume $v$, and the other an elastic force $h'$ and a volume $v'$, the total work will be
+
+#### [Page 52](paper.pdf#page=64)
+
+$$
+\pi\int h\,dv+\pi\int h'\,dv'.
+$$
+
+If there is in the condenser a pressure $h_1$ which acts constantly upon the outer walls of the total volume, that is to say, in the present case, upon the outer piston, we must subtract the resistant work
+
+$$
+\int h_1(dv+dv'),
+$$
+
+since $dv+dv'$ is the differential of the total volume. There remains after this subtraction
+
+$$
+\pi\int(h-h_1)\,dv+\pi\int(h'-h_1)\,dv'.
+$$
+
+That is to say, the driving work actually produced upon the pistons is the same as if the pressure of the condenser had acted directly upon the walls of each of the partial volumes $v$ and $v'$.
+
+**(43)** We shall now apply these formulas to the calculation of the work which might be produced by vapor formed at different temperatures, employing in its formation the whole of the heat developed by the combustion of one kilogram of coal (\*).
+
+We shall divide this work into two parts, that which is produced by the vapor during its formation, and that which is produced by the expansion of this same vapor, supposing that during this expansion it neither gains nor loses any further quantity of heat.
+
+The work produced by the formation of the vapor will be
+
+$$
+\int\pi(h-h_1)\,dv,
+$$
+
+$h$ and $h_1$ being, as before, the heights of the columns of water which produce the pressures of the vapor in the cylinder and in the condenser. If we denote by $v_0$ the final volume occupied by this vapor, and suppose it to be formed at a constant pressure denoted by $h_0$, this work will become
+
+*Note* (\*) In the *Annales des Mines* for the year 1824 there is a memoir by M. Combe in which he has given the calculation of the work that may be obtained with a determinate quantity of heat when it is employed in forming vapor. He has, however, followed a method different from the one we give here. Nevertheless, it is to the reading of this memoir that we owe the idea of this inquiry.
+
+#### [Page 53](paper.pdf#page=65)
+
+$$
+\pi(h_0-h_1)v_0,
+$$
+
+or, taking here as our unit the weight $\pi$ of a cubic meter of water, which is 1000 kilograms, in order to have the work expressed in dynamodes (\*),
+
+$$
+h_0v_0\left(1-\frac{h_1}{h_0}\right).
+$$
+
+To reduce this formula to numbers, on the supposition that we employ all the heat produced by the combustion of one kilogram of coal, we should have to know $1^\circ$. this quantity of heat, $2^\circ$. the mass or weight of vapor that may be formed at a determinate temperature with a given quantity of heat, $3^\circ$. the volume, or, what amounts to the same thing, the density of this same vapor, $4^\circ$. finally, the relation between the temperatures and the elastic forces of vapors in the state of saturation. With the exception of this last law, we have at present no very precise knowledge of these physical data. We can therefore give here only approximate results, such as may, as far as possible, serve for lower and upper limits.
+
+According to the experiments of Messrs. Clément and Desormes, all the heat disengaged by the combustion of one kilogram of coal would be measured by that which would raise the temperature of 7000 liters of water one degree. M. Despretz says in his *Traité de Physique* that this quantity should be carried beyond the 7914 liters which charcoal yields according to his experiments.
+
+It has hitherto been pretty generally admitted that the total quantity of heat necessary to convert into vapor a given weight of water taken at zero of temperature is sensibly constant, whatever be the pressure at which this vapor is formed. The experiments of Messrs. Clément and Desormes would give this result. Southern is said to have found that the quantity of heat increased by that required to raise the temperature of the water vaporized, so that the latent heat alone, employed in converting the water into vapor, would be constant. Up to 8 atmospheres, the limit of the pressures to which we shall extend our calculations, the excess of heat given by the second law amounts only to about one ninth, a difference almost negligible
+
+*Note* (\*) What we have called a *dynamode* is the work which results from a force of 1000 kilograms exerted upon a point which travels one meter in the direction of this force.
+
+#### [Page 54](paper.pdf#page=66)
+
+at the degree of approximation attainable here. We may therefore admit the supposition that the total heat remains constant. On this hypothesis, to compare the quantities of work for the same consumption of heat or of fuel, abstracting from the losses of caloric, it suffices to compare them with the weight of vapor formed, knowing once for all what quantity of heat is required to convert into vapor one kilogram of water taken at zero of temperature. Taking the mean of the various experiments, this quantity would be that required to raise the temperature of 650 liters of water one degree. Thus the heat disengaged by the combustion of one kilogram of coal would form a weight of vapor which might be reckoned at from $10^{\mathrm{k}}{,}76$ to $12^{\mathrm{k}}{,}15$. In order to have results easily modified according to what may be learned respecting the weight of water that can be vaporized in steam engines, allowance being made for losses of heat, we shall calculate the work for 10 kilograms. This number may be regarded as the *minimum* yield of the entire quantity of heat disengaged by the combustion of one kilogram of coal.
+
+Physicists do not agree as to the volume occupied by one kilogram or one liter of water converted into vapor at different temperatures. Most of them admit that the law of the dilatation of gases may be applied here, that is to say, that these volumes are in the inverse ratio of the pressures, and that, under the same pressure, they increase, moreover, by $0{,}00375$ for each degree of temperature. Southern maintains that they are simply in the inverse ratio of the pressures, without regard to the temperatures. It would appear quite natural, indeed, that the density at the point of saturation should be greater than it would be according to the law of the dilatation of gases (\*). We shall give the results furnished by each of these two hypotheses.
+
+One kilogram of water vaporized at $100^\circ$ centigrade occupying a volume of $1^{\mathrm{m}}{,}70$, and the vapor exerting a pressure due to a height of water of $10^{\mathrm{m}}{,}32$, the volume $v_0$ for 10 kilograms of vapor at any temperature and pressure $\theta_0$ and $h_0$ will be such that, according to Southern’s law, we shall have $h_0v_0=175{,}44$, and according to the law of the dilatation of gases, $h_0v_0=127{,}59\,(1+0{,}00375\theta_0)$. Substituting in the expression for the work produced by the formation of the vapor, we shall obtain
+
+*Note* (\*) This is the opinion to which M. Dulong has been led by special experiments, as he was good enough to tell me in giving me some explanations respecting the present state of this question.
+
+#### [Page 55](paper.pdf#page=67)
+
+according to Southern’s law, $\displaystyle 175{,}44\left(1-\frac{h_1}{h^{0}}\right)$,
+
+according to the law of the dilatation of gases, $\displaystyle 127{,}59\,(1+00375\theta_0)\left(1-\frac{h_1}{h_0}\right)$.
+
+If we take as given the pressure $h_1$ behind the piston or in the condenser, and take the ratio $\dfrac{h_0}{h_1}$ from the table of elastic forces given by M. Dulong as the most exact we have up to the present time, we shall find the quantities of work due to the formation of 10 kilograms of vapor. The total quantity of heat employed for this purpose being supposed constant, these results will give immediately the comparison of the quantities of work with one and the same quantity of heat. They are entered in the table to be found at the end of this article.
+
+Let us now seek the additional work which might be obtained in theory if, before condensation, the vapor were allowed to expand to the pressure $h_1$ which prevails in the condenser. We shall afterwards suppose that it expands only to a pressure greater than $h_1$.
+
+For this purpose let us resume the formula which gives the work, however the elastic force may vary with the volume. Taking the weight $\pi$ of one cubic meter of water as unit, it is
+
+$$
+\int(h-h_1)\,dv.
+$$
+
+Here the limits of the integral must correspond to the beginning and the end of the expansion of the vapor, that is to say, the first will be the volume $v_0$ corresponding to the pressure $h_0$ of formation, and the second the volume $v_1$ corresponding to the pressure $h_1$ in the condenser. Thus this expression becomes
+
+$$
+\int_{v_0}^{v_1}h\,dv-h_1(v_1-v_0).
+$$
+
+If now we wish to comprise the whole work in a single formula, we shall add to this last work that which is due to the formation of the volume $v_0$ of vapor, namely $v_0(h_0-h_1)$. We shall thus have
+
+$$
+\int_{v_0}^{v_1}h\,dv-h_1v_1+h_0v_0.
+$$
+
+By the formula for integration by parts, this expression reduces to
+
+#### [Page 56](paper.pdf#page=68)
+
+$$
+\int_{h_1}^{h_0}v\,dh.
+$$
+
+Such, independently of any hypothesis, is the formula which gives the total work due to the formation and expansion of the vapor when the expansion is carried as far as possible, that is to say, until the pressure is reduced to that of the condenser.
+
+If the expansion were carried only so far that the volume and the pressure had taken values $h'$ and $v'$ corresponding to a pressure greater than that of condensation, as happens in a steam engine because the volume $v'$ is limited by the stroke of the piston, we should easily find that the work reduces to
+
+$$
+\int_{v_0}^{v'}h\,dv+v_0h_0\left(1-\frac{v'h_1}{v_0h_0}\right).
+$$
+
+As we are concerned here only with a theoretical *maximum*, we shall suppose the expansion carried to the pressure $h_1$ of the condenser, and shall apply only the first of these formulas.
+
+Starting from the law of densities which supposes a dilatation analogous to that of gases, and leaving the coefficient $\alpha$ which represents the dilatation for each degree arbitrary, we shall thus include in the same formula the other hypothesis, which supposes there is no dilatation due to temperature. For in that case we need only put $\alpha=0$. If we compare the variables $v$, $h$ and $\theta$ with the values they have for the same weight of 10 kilograms of vapor formed at $100^\circ$, we shall have
+
+$$
+v=175{,}44\,\frac{(1+\alpha\theta)}{h(1+100\alpha)}.
+$$
+
+The total work due to the formation and expansion of the vapor down to the pressure of the condenser having for its expression $\displaystyle\int_{h_1}^{h_0}v\,dh$, we shall put for $v$ the preceding value, and shall have
+
+$$
+\frac{175{,}44}{(1+100\alpha)}\int_{h_1}^{h_0}
+(1+\alpha\theta)\frac{dh}{h}.
+$$
+
+To complete the calculation it will only remain to substitute under the integral sign for $h$ its value in terms of $\theta$, or for $\theta$ its value in terms of $h$.
+
+To arrive at this relation we shall observe that, since it is a question of a theoretical *maximum*, we must suppose that the vapor
+
+#### [Page 57](paper.pdf#page=69)
+
+communicates none of its heat to the surrounding bodies during its expansion. In truth this cannot be rigorously the case in reality, but the results furnished by this hypothesis will at least give the limit which we may approach the more nearly in practice, the better the machines are contrived to avoid losses of heat. Admitting then that these losses are null, it follows that the quantity of heat contained in the weight of vapor which undergoes expansion will remain the same. But since we admit that the total quantity of heat contained in the same mass of vapor at saturation remains the same, whatever its density, it follows conversely that if a given weight of vapor expands without losing heat, this vapor will remain in the state of saturation. Its temperature will therefore fall during the dilatation, in such a manner that at each instant the relation between the elastic force and this temperature will be that given by Dalton’s table. If we admitted Southern’s law, which supposes that a given weight of vapor at saturation requires a little more heat at a greater pressure and density, then, as the expansion took place, this excess of heat would raise the temperature, and consequently the pressure, for each state of the volume, to a higher point than for vapor at saturation. We should therefore obtain more work than on the supposition that the total heat remains constant. Thus in adopting this latter law we shall have results more likely to fall short than to be in excess.
+
+To express the relation given by experiment between the temperatures and the elastic forces at saturation, we shall employ a formula of interpolation which appears to be at once the simplest and the most nearly exact throughout the whole range of the experiments, namely
+
+$$
+h=(a+b\theta)^\mu,
+$$
+
+which may also be written thus
+
+$$
+\frac{h}{h_0}=\left\{\frac{1+\beta\theta}{1+\beta\theta_0}\right\}^{\mu}
+\quad (*),
+$$
+
+*Note* (\*) This expression is the one which M. Dulong has long employed. I had obtained it on my part by observing that, since in the formula $\displaystyle\frac{h}{h_0}= \left\{\frac{1+0{,}00375\,\theta}{1+0{,}00375\,\theta_0}\right\}^{\mu}$, which M. Poisson established by theoretical considerations, the exponent $\mu$ could not remain constant over a great range, it was worth
+
+#### [Page 58](paper.pdf#page=70)
+
+$h_0$ and $\theta_0$ being values of $h$ and $\theta$ for which we wish the formula to be satisfied.
+
+The constants $\beta$ and $\mu$ will be very easily determined by choosing in the table of which we have spoken above three points for which the pressures $h_0$, $h_1$ and $h_2$, corresponding to the temperatures $\theta_0$, $\theta_1$ and $\theta_2$, are in geometrical progression. Thus for the range which we have occasion to consider in steam engines we have taken $\theta_0=40^\circ$, $\theta_1=92^\circ$, and $\theta_2=173^\circ$, which gives
+
+$$
+\beta=0{,}01878\qquad\text{and}\qquad\mu=5{,}355.
+$$
+
+With these numbers the value of $h$ generally agrees to within one hundredth with the pressures given by experiment (\*).
+
+For brevity in writing we shall retain the letters $\beta$ and $\mu$ in the expression for $h$. Substituting this expression in that which gives the work, we shall have
+
+$$
+\frac{175{,}44}{1+100\alpha}\int\mu
+\frac{(1+\alpha\theta)\beta\,d\theta}{(1+\beta\theta)},
+$$
+
+or
+
+$$
+\frac{175{,}44}{1+100\alpha}\left[
+\mu\alpha\int d\theta+
+\mu\left(1-\frac{\alpha}{\beta}\right)
+\int\frac{d\theta}{\frac{1}{\beta}+\theta}\right].
+$$
+
+Integrating from the temperature $\theta_0$ of formation to the temperature $\theta_1$ of condensation, we find
+
+$$
+\frac{175{,}44}{1+100\alpha}\left[
+\mu\alpha(\theta_0-\theta_1)+
+\mu\left(1-\frac{\alpha}{\beta}\right)\log
+\left(\frac{\frac{1}{\beta}+\theta_0}{\frac{1}{\beta}+\theta_1}\right)
+\right].
+$$
+
+This formula will serve for any value we may wish to assign to the coefficient of dilatation $\alpha$. It suffices that we may admit it to remain constant at all degrees of temperature. If we take it equal to zero in order to have the work according to Southern’s law, we shall have, on reducing to numbers and changing the Napierian logarithms into the logarithms of the tables,
+
+$$
+2163{,}25\log\left(\frac{53{,}24+\theta_0}{53{,}24+\theta_1}\right),
+\quad\text{or again}\quad 403{,}97\log\left(\frac{h_0}{h_1}\right).
+$$
+
+*Note continued* trying whether, by changing the coefficient of $\theta$ and of $\theta_0$, we might not satisfy a greater range of the experiments without altering this exponent.
+
+*Note* (\*) This value gives at $224^\circ$ a pressure of $23{,}93$ atmospheres. From what M. Dulong has told me, it appears from the experiments he made with the commission of the Academy of Sciences that at this temperature the pressure is 24 atmospheres.
+
+#### [Page 59](paper.pdf#page=71)
+
+If we take $\alpha=0{,}00375$, as most physicists do, we shall have, still employing the logarithms of the tables,
+
+$$
+2{,}562(\theta_0-\theta_1)+1259{,}20\log
+\left(\frac{53{,}24+\theta_0}{53{,}24+\theta_1}\right).
+$$
+
+Here are the results of these formulas and of those which give the work when expansion is not employed. The former suppose the expansion carried to the pressure of the condenser, which we have here taken to correspond to $40^\circ$.
+
+Quantities of dynamical work for 10 kilograms of vapor, supposing there is neither loss of heat nor friction, and that condensation takes place at $40^\circ$. The unit of work is here the dynamode, or 1000 kilograms raised to a height of $1^{\mathrm{m}}{,}00$.
+
+| Temperature of formation | Pressure in atmospheres | Without employing expansion (Law of the dilatation of gases $\alpha=0{,}00375$) | Without employing expansion (Southern’s law $\alpha=0$) | Employing expansion (Law of the dilatation of gases $\alpha=0{,}00375$) | Employing expansion (Southern’s law $\alpha=0$) |
+| --- | --- | --- | --- | --- | --- |
+| $100^\circ$ | 1 | $163^d$ | $163^d$ | $425^d$ | $466^d$ |
+| $122^\circ$ | 2 | 179 | 169 | 555 | 593 |
+| $135^\circ$ | 3 | 188 | 171 | 628 | 660 |
+| $145^\circ{,}2$ | 4 | 193 | 172 | 682 | 710 |
+| $154^\circ$ | 5 | 199 | 173 | 729 | 750 |
+| $161^\circ{,}5$ | 6 | 202 | 173 | 767 | 784 |
+| $168^\circ$ | 7 | 205 | 174 | 800 | 812 |
+| $173^\circ$ | 8 | 208 | 174 | 825 | 832 |
+
+**(44)** We shall now take up another very useful question presented by the theory of work, namely, to find the work which a current of fluid can communicate to a body moving in that current. This question is, in other words, the same as that of the resistance of fluids, or of the force which they exert against a body they encounter in their motion.
+
+This problem is too complicated to admit of a general solution. It has hitherto been considered only for the case in which, the motion of the body being uniform and that of the fluid having become permanent with respect to the body, we may conceive this motion to take place about the body in filaments of constant form. Even then we have the solution of this question only in a few particular cases,
+
+#### [Page 60](paper.pdf#page=72)
+
+and by making hypotheses which are not entirely exact. Nevertheless, as we arrive at results which agree tolerably well with those furnished by experiment, it is of interest to see how theory may thus account for them (\*).
+
+To this end we shall first suppose a fluid obliged to follow a small canal of constant and infinitely small section and of any curvature whatever, varying, however, so little that we may admit that the particles of this fluid, left to themselves, retain sensibly constant velocities in moving without friction in this canal, which we suppose to be solid. Let us examine to what actions the canal will be subjected in virtue of the pressures which the centrifugal force of the fluid will produce upon each of its elements. For this purpose let us seek, on the one hand, the sums of the components of these forces in the directions of three coordinate axes, and on the other, the sums of their moments.
+
+Let $r$ be the radius of curvature at any point of the curve formed by the canal. Denoting by $s$ the arc of this curve, this radius will be equal to unity divided by $\sqrt{\left(\frac{d^2x}{ds^2}\right)^2+ \left(\frac{d^2y}{ds^2}\right)^2+\left(\frac{d^2z}{ds^2}\right)^2}$. Let $\pi$ be the weight of the unit of volume of the fluid, $u$ its velocity in the canal, and $a$ the section of the latter. The centrifugal force for an element of fluid contained in the very small length $ds$ will be $\pi\,\dfrac{au^2}{gr}\,ds$. The cosines of the angles which this force makes with the axes are, as we know,
+
+$$
+r\,\frac{d^2x}{ds^2},\quad r\,\frac{d^2y}{ds^2},\quad
+r\,\frac{d^2z}{ds^2}.
+$$
+
+Hence the components along the three axes of the centrifugal force for one element will be
+
+$$
+\pi a\,\frac{u^2}{g}\,\frac{d^2x}{ds^2}\,ds,\quad
+\pi a\,\frac{u^2}{g}\,\frac{d^2y}{ds^2}\,ds,\quad
+\pi a\,\frac{u^2}{g}\,\frac{d^2z}{ds^2}\,ds.
+$$
+
+Integrating these components with respect to $s$ throughout the extent of the curve, and denoting by $\alpha_0,\beta_0,\gamma_0$ and $\alpha_1,\beta_1,\gamma_1$ the angles which the directions of the extreme elements make with the axes, we shall have
+
+$$
+\pi\,\frac{au^2}{g}(\cos\alpha_1-\cos\alpha_0),\quad
+\pi\,\frac{au^2}{g}(\cos\beta_1-\cos\beta_0),\quad
+\pi\,\frac{au^2}{g}(\cos\gamma_1-\cos\gamma_0).
+$$
+
+These sums no longer depend upon the form of the canal, but solely
+
+*Note* (\*) The whole theory of this article and the following one is analogous to that which Lagrange gave in the *Recueil de Turin* for the year 1784, on the supposition that the filaments were bent into arcs of circles.
+
+#### [Page 61](paper.pdf#page=73)
+
+upon the directions of its extreme elements. We shall see that it is the same with the moments.
+
+For an element of the canal the moments estimated in the coordinate planes are
+
+$$
+\begin{gathered}
+\pi\,\frac{au^2}{g}\left(\frac{d^2x}{ds^2}y-\frac{d^2y}{ds^2}x\right),
+\quad
+\pi\,\frac{au^2}{g}\left(\frac{d^2y}{ds^2}z-\frac{d^2z}{ds^2}y\right),
+\\
+\pi\,\frac{au^2}{g}\left(\frac{d^2z}{ds^2}x-\frac{d^2x}{ds^2}z\right).
+\end{gathered}
+$$
+
+To have the sum of the moments, we must integrate these expressions with respect to $s$. Now it happens that the integrals are obtained independently of the form of the canal, because the expression $\dfrac{d^2x}{ds^2}y-\dfrac{d^2y}{ds^2}x$ is the exact differential of $\dfrac{dx}{ds}y-\dfrac{dy}{ds}x$. We shall therefore have, on integrating between the limits whose coordinates are $x_0,y_0,z_0$ and $x_1,y_1,z_1$,
+
+$$
+\begin{gathered}
+\pi\,\frac{au^2}{g}
+(y_1\cos\alpha_1-x_1\cos\beta_1-y_0\cos\alpha_0+x_0\cos\beta_0),\\
+\pi\,\frac{au^2}{g}
+(z_1\cos\beta_1-y_1\cos\gamma_1-z_0\cos\beta_0+y_0\cos\gamma_0),\\
+\pi\,\frac{au^2}{g}
+(x_1\cos\gamma_1-z_1\cos\alpha_1-x_0\cos\gamma_0+z_0\cos\alpha_0).
+\end{gathered}
+$$
+
+These expressions, like the preceding ones, depend only upon the position of the extreme points.
+
+Taken together, these last six formulas show that all the centrifugal forces due to the motion of the fluid in the canal may be replaced by two forces equal to $\pi\,\dfrac{au^2}{g}$, applied tangentially to the canal at its two extremities and directed from without inwards. These two forces would in fact have precisely the same components and the same moments as all those which are due to the motion of the fluid. Each of them, having for its expression $\pi\,\dfrac{au^2}{g}$, will be equal to the weight of a cylinder of fluid having for its base the section $a$ of the canal, and for its height $\dfrac{u^2}{g}$, or twice the height due to the velocity $u$.
+
+If we wish to estimate the pressure borne by the canal in the direction of its first element, calling $\alpha$ the angle of deviation which the last element makes with the first, we easily find that this
+
+#### [Page 62](paper.pdf#page=74)
+
+force is $\pi\,\dfrac{au^2}{g}\,(1-\cos\alpha)$. It becomes $2\pi\,\dfrac{au^2}{g}$ when we have $\cos\alpha=-1$, that is to say, when the fluid issues from the canal in a direction opposite to that which it had on entering it.
+
+**(45)** Let us now conceive a vein of an incompressible fluid moving horizontally, which encounters with a velocity $u$ a vertical plane inclined at any angle whatever to the direction of this vein, and extending beyond it on all sides so as to oblige all the filaments to become parallel to its surface. We may abstract from the weight of the fluid, which here has no sensible influence either upon the velocities or upon the pressure against the vertical plane.
+
+Let us suppose that the motion has become permanent, that is to say, that we may admit that the fluid molecules which pass through one and the same place have the same velocity, describe the same curve, and move as if they followed a solid canal. We shall also admit that throughout the curved portion of these canals or filaments the velocity remains sensibly the same, so that the sections of the filaments will be constant throughout this extent. These hypotheses agree tolerably well with what we observe in the motion of a fluid which encounters a fixed body. In fact, if we examine small light atoms carried along by the current, we see them describe curves of constant form at the same place, and we observe that the velocities do not vary sensibly throughout the extent of these curves, so that the particles move as if they slid without friction in small canals of invariable form.
+
+To find by the aid of these data the pressure borne by the plane, we may employ two different considerations. The one may not appear sufficiently rigorous, but has the advantage of being simpler. The other is more in conformity with the principles of Dynamics, and for this reason we shall give it also, although it is somewhat longer. Let us begin with the first.
+
+Let us conceive infinitely small rigid canals in which the curved portions of each fluid filament would be obliged to move, and suppose these canals, having no thickness, to be laid one upon another. We shall thereby change nothing in the motion of the particles of the fluid. If we regard it as sufficiently evident that neither shall we change in any way the pressure which the motion will produce against the plane, we
+
+#### [Page 63](paper.pdf#page=75)
+
+can easily find this pressure. In fact, these solid tubes will press upon the plane with a force which will be the component, normal to the plane, of the resultant of the pressures to which the tubes are subjected. Now, in virtue of what we have seen in the preceding article, each canal may be regarded as acted upon solely by two forces applied tangentially at its extremities. One of these extremities being parallel to the plane, the forces which it introduces will not enter into the sum of the components normal to the plane. We shall therefore have to take account only of the forces applied at the beginning of the curvature of each filament. These will all be in the direction of the fluid vein, and as each has for its expression $\pi\,\dfrac{au^2}{g}$, $a$ being the section of a filament, and $\pi$ the weight of the unit of volume of the fluid, their sum will be $\pi\,\dfrac{Au^2}{g}$, $A$ being the total section of the vein. Denoting by $\alpha$ the angle which the fluid current makes with the plane, the component normal to this plane will have for its expression $\pi\,\dfrac{Au^2}{g}\sin\alpha$. Such, then, will be the value of the pressure which it bears.
+
+If in what we have just said one is unwilling to admit that the supposition of solid canals makes no change in the pressures upon the plane, here is another mode of considering the question which leads to the same consequences.
+
+As is done in all treatises on Hydrodynamics in finding the motion of fluids, we shall consider the systems of forces of which we have spoken (Article 7), namely, the given forces, which would be the weights of the fluid particles when these must be taken into account, the forces of connection, which are the pressures produced during the motion, and finally the total forces, which are the resultants of these two kinds of forces.
+
+Let us still suppose that we have no occasion to consider the weight of the fluid, as we may do when the motion of the current is horizontal and the plane vertical. In this case the given forces may be regarded as null, and the fluid particles, left to themselves, are acted upon by no forces except those resulting from the pressures produced during the motion, both within and without. Among the latter must be reckoned the reaction produced by the plane. The total forces, that is to say, the forces which, applied
+
+#### [Page 64](paper.pdf#page=76)
+
+to each element, produce without the aid of the pressures the motion which takes place, are here the forces which would retain each element upon the curve it describes. The velocities being supposed constant, these forces are normal to the curves and directly opposed to the centrifugal forces. As they must be, for each element, the resultants of the pressures which act upon it, since we abstract from gravity, there ought to be equilibrium in the fluid if, leaving the pressures as they exist during the motion, and supposing the particles to have no acquired velocities, we were to apply to them forces opposite and equal to the total forces, that is to say, to subject them to the centrifugal forces themselves. If we now suppose that, in this state of equilibrium, we solidify the fluid, leaving it independent of the plane, this solidification will make no change in the actual pressure borne by the plane. Now according to the rules of Statics this pressure, in the state of equilibrium, must be the sum of the components perpendicular to the plane, first of all the centrifugal forces which we suppose to act upon the fluid now become solid, and in addition of the pressures upon that part of the outer surface of the fluid which does not touch the plane. Now these latter pressures may be supposed equal to the atmospheric pressure, which is ordinarily counterbalanced by the same pressure acting behind the plane. We may therefore leave them out of account, and there remains only the resultant of the centrifugal forces to be calculated. For this purpose we may first compound all those which act upon one and the same filament. We shall thus find, as before, two tangential forces at its extremities, the one in the direction of the fluid vein, the other parallel to the plane. Finally, combining all these forces, we shall obtain for the resultant perpendicular to the plane the expression $\pi\,\dfrac{Au^2}{g}\sin\alpha$, $A$ being still the section of the current before its deviation, $\pi$ the weight of the unit of volume of the fluid, and $\alpha$ the angle which the current makes with the plane.
+
+This result applies, as we have said, only to a plane which extends beyond the fluid vein, because all the filaments must become parallel to its surface.
+
+For the case in which the plane is perpendicular to the current, the experiments of Dubinat and Morosi give, to within about one eighth,
+
+#### [Page 65](paper.pdf#page=77)
+
+what is furnished by the formula $\pi\,\dfrac{Au^2}{g}$. On this subject one may consult the *Mécanique* of M. Christian, vol. 1, p. 260 and following. I know of no experiments which can serve as a verification when the angle $\alpha$ is not a right angle, for all those we have on oblique shocks were made under circumstances different from those we have admitted. Either the current was wider than the plane, or it was not free to escape along this plane, or again the plane formed part of a triangular prow, or finally the experiments were not freed from the influence of the weight of the fluid, nor from that of friction against the surfaces when these become large in comparison with the section of the vein.
+
+We might apply the preceding method to find the pressure produced against the concavity of a hemisphere of greater diameter than the fluid vein which strikes it. Each filament then deviating through two right angles in order to issue from the hemisphere, we should find that the pressure in the direction of the vein is $2\pi A\,\dfrac{u^2}{g}$, that is to say, twice that which takes place against a plane perpendicular to the current. This is in fact confirmed by other experiments of Morosi.
+
+When the motions do not take place horizontally, and we cannot neglect the effect of the weight of the fluid, all the preceding results would have to be modified, first because the velocity is no longer constant in the filaments, and secondly because their section is no longer constant either. But as in questions of this kind applicable to machines the particles of the fluid ordinarily rise or fall very little throughout the curves of deviation of the filaments, gravity does not sensibly modify the velocity, nor consequently the centrifugal force which results from it. Hence we shall commit no great error in calculating the pressure upon the plane from a mean velocity taken among those which prevail throughout the curvature.
+
+In the case in which the plane is no longer vertical, the weight of the fluid further increases the pressure which the plane bears. But we must observe that this weight begins to have an influence only in that part of the fluid where the motion undergoes a change from what it would have been in the absence of the plane. This we should readily see
+
+#### [Page 66](paper.pdf#page=78)
+
+by considering the equilibrium between the pressures or forces of connection, the weights or given forces, and the forces opposed to those which produce the motions that take place. Thus when a fluid vein falls vertically upon a horizontal plane, once the motion has become permanent, the pressure upon the plane may be calculated with sufficient approximation for practice, first by taking for the velocity in the curved filaments that which the current has acquired on reaching the plane, and then by adding the weight of all the fluid which moves upon this plane and which has not the acceleration of velocity that gravity would produce.
+
+**(46)** Let us now return to the case in which we need not take account of the weight of the fluid, and suppose a plane surface immersed in an indefinite current. Whereas we previously supposed the plane to extend beyond the current, here the current extends a considerable distance beyond the plane on all sides. In this case we no longer know precisely either how far the filaments which deviate in consequence of the presence of the plane extend, or how they deviate. We observe on the one hand that those which pass near the edge of the surface no longer take a direction parallel to it, and on the other that filaments already at some distance from this edge still undergo deviation. Thus we can no longer find exactly the pressure produced upon the plane. If, however, we admitted that the portion of the current which deviates is limited to a cylinder circumscribed about the plane surface, and that the filaments deviate in such a manner as to become parallel to the plane, and if we could further suppose that the pressures in the fluid upon the outer envelope of these filaments may be neglected as equal to that which prevails behind the plane, then, $B$ denoting the area of this plane and $\alpha$ the angle which it makes with the direction of the velocity of the current, the pressure produced normally to the plane would be $\pi B\,\dfrac{u^2}{g}\sin^2\alpha$. For in the formula which we have previously found it would suffice to replace $A$ by $B\sin\alpha$. We know too little of the extent to which these suppositions ought to be admitted to allow us to employ this formula with any confidence except in cases in which it might be verified by observation.
+
+According to the experiments of d’Alembert, Condorcet and Bossut on the pressure produced against a plane surface moving in water, this formula would give twice the pressure observed for small
+
+#### [Page 67](paper.pdf#page=79)
+
+velocities of less than $1^{\mathrm{m}}{,}30$ per second, and for small surfaces of from one to two square feet, inclined to the current at an angle comprised between $90^\circ$ and $60^\circ$. But as, according to these same experiments, the greater the velocities the more the pressures exceed half of what the formula gives, we may presume that it becomes more nearly exact for velocities of some magnitude, when the angle $\alpha$ remains between $90^\circ$ and $60^\circ$. We may also believe that the magnitude of the surfaces would not be without influence upon the accuracy of this formula, as Borda has observed in the case of wind. It would be desirable to repeat the experiments for currents of water with larger surfaces and more considerable velocities. Fortunately, however, in the case in which the plane cannot extend beyond the current owing to the great extent of the latter, there is less occasion to treat by calculation the questions relating to the means of economizing work. We then scarcely concern ourselves with them except in regard to windmills. As for surfaces inclined at less than a right angle, we likewise know of no direct experiments made upon a sufficiently large scale and with sufficient precaution to warrant any judgment in advance upon the formula $\pi B\dfrac{u^2}{g}\sin^2\alpha$. There is, however, a circumstance which might give us some confidence in it. We shall see further on that for winds traveling from 2 to 9 meters in $1''$, and acting upon surfaces of 20 square meters inclined to these currents, if we apply this formula together with another which we shall give for the diminution of pressure behind the sail, we arrive at results agreeing more nearly with experiment than might have been expected. For small surfaces and small velocities, and for small values of the angle $\alpha$, we can no longer employ it. Thus it must be altogether rejected for elements of surface, and cannot be employed to determine the form of the solid which receives the least pressure in the direction of the current.
+
+**(47)** To pass from the pressure borne by a solid canal or by a plane when at rest to the analogous pressures when they have a uniform rectilinear motion, we shall observe that the pressures due to the centrifugal forces, and even to the weight of the fluid, if there be occasion to take it into account, will be in no way altered if we communicate to the whole system of the current and the canal or plane one and the same uniform motion which cancels that which the canal or the
+
+#### [Page 68](paper.pdf#page=80)
+
+plane had. But then, the canal or plane being brought back to rest, we shall return to the preceding case, and shall have the pressures by means of the velocity of the current endowed with this new motion, that is to say, by means of the relative velocity of the current with respect to the canal or plane.
+
+It will now be easy to find the work transmitted either to the canal or to the plane in the unit of time in virtue of the pressure which they bear. It will suffice to take the component of this pressure in the direction of their velocity and to multiply this component by the rectilinear space which they describe in the unit of time.
+
+Thus let us conceive a current having a section $A$ and a velocity $u$, entering in its entirety into a solid canal which has itself a velocity $v$ in the same direction, and which is so disposed that, its entrance being directed in the direction of the current, its outlet makes an angle $\alpha$ with this first direction of entrance. Still proceeding upon the hypothesis that the velocities in the fluid filaments relative to the canal remain sensibly constant, the pressure which will be produced upon this canal in the direction of its velocity $v$ will be
+
+$$
+\pi A\left(\frac{u-v}{g}\right)^2(1-\cos\alpha).
+$$
+
+To have the work which the canal receives in the unit of time it will suffice to multiply this pressure by the space $v$ described during this unit of time, which will give
+
+$$
+\pi A\left(\frac{u-v}{g}\right)^2 v(1-\cos\alpha).
+$$
+
+More often than the work received by the canal in the unit of time, we require that which is produced once for all by the passage of a quantity of liquid whose weight is $P$ and consequently whose volume is $\dfrac{P}{\pi}$. It is then clear that instead of multiplying the pressure by the velocity $v$, or the space described in the unit of time, we should have to multiply it by the space which the canal would describe during the time taken by this volume $\dfrac{P}{\pi}$ to pass through it. This time is equal to the length $\dfrac{P}{\pi A}$ divided by the velocity of entrance into the canal, which is $(u-v)$. It is therefore $\dfrac{P}{\pi A(u-v)}$. The path described by the canal is consequently $\dfrac{Pv}{\pi A(u-v)}$, and the work transmitted thus becomes
+
+#### [Page 69](paper.pdf#page=81)
+
+$$
+\frac{2Pv(u-v)}{2g}\,(1-\cos\alpha).
+$$
+
+If the current, instead of entering a canal, came freely against a plane inclined at an angle $\alpha$ to this current and having also a velocity $v$ in the same direction as that of the current, then, to obtain the work transmitted to this plane in the unit of time, we shall first calculate the pressure normal to the plane, which is $\pi A\,\dfrac{(u-v)^2}{g}\sin\alpha$ when we may neglect the effect of gravity. We shall take the component of this force in the direction of the velocity, which will give $\pi A\,\dfrac{(u-v)^2}{g}\sin^2\alpha$. We shall then multiply this component by the space described in the unit of time, that is to say, by $v$. We shall thus find for the work transmitted to the movable plane
+
+$$
+\pi A\,\frac{(u-v)^2v}{g}\sin^2\alpha.
+$$
+
+If we wish to have the work during the time which a weight $P$ of fluid takes to flow against the plane, instead of during one second, we shall put, as before, in place of the velocity $v$ the path which this plane describes during that time, that is to say, $\dfrac{Pv}{\pi A(u-v)}$. We shall thus have
+
+$$
+\frac{(u-v)v}{g}\sin^2\alpha.
+$$
+
+If we compare the expressions for the work transmitted by one and the same current, on the one hand to a movable canal and on the other to a movable plane extending beyond this current, we shall see that so long as the angle $\alpha$ does not exceed $90^\circ$, it is the second which has the advantage. But when the canal obliges the filaments to bend through more than a right angle, it is always the canal which receives more work than the plane.
+
+The whole of the preceding theory is doubtless quite incomplete. As it supposes the velocities to remain constant in the filaments, it could be rigorously applicable only in so far as these filaments had a constant curvature and remained in layers of equal pressures, which cannot take place, especially at the beginning of the deviation and at the center of the vein. Nevertheless, as some experiments agree very nearly with the preceding results, we may regard the hypotheses which have furnished them as sufficiently exact for practice.
+
+#### [Page 70](paper.pdf#page=82)
+
+It would be desirable, nevertheless, in order to judge of them with greater certainty, that further exact experiments should be made, taking care not to depart from the arrangements which each formula supposes.
+
+We shall return further on, at the end of the third chapter, to two other questions presented by the inquiry into the work transmitted by a fluid current. The one is to obtain the work transmitted to a movable vessel into which a fluid vein enters, the other to find what a movable plane receives by the action of a current of air, taking account of the diminution of pressure behind the plane. The considerations necessary for solving these problems being founded upon the application of the principle of the transmission of work to the motion of fluids, of which we shall speak only in the following chapter, we could not set them forth in this one, where we have proposed merely to give the calculation of the work when the forces are known or may be found directly.
+
+**(48)** We shall now occupy ourselves with the resistant work produced by the forces which arise from friction.
+
+We shall first remark that in estimating this work one might commit an error against which it is well to be forewarned. We shall see this by an example.
+
+The forces produced by the friction of a fixed plane against the surface of a cylinder which turns about its axis are transferred successively to all the points of the contour of this cylinder. After an element of work $P\,ds$ has been produced at one point, another element is produced at the neighboring point, and so on. Thus, besides the velocity proper to the material point at which the force $P$ is applied, there is also, since this point is not the same at every instant, a displacement in space of the place which it occupies. Now we must leave this displacement out of the estimate of the work and introduce only the actual velocity of the material point, since it is this velocity which we take for the virtual velocity. The transfer of the force from one point of the body to a neighboring point contributes nothing to the work as it has been defined and as it must be introduced into the equation of living forces. Thus, in calculating the work due to friction, we must abstract from the change of position of the force with respect to the body, and take the integral $\int P\,ds$, regarding the element $ds$ as relating solely to the path described in space by the material points
+
+#### [Page 71](paper.pdf#page=83)
+
+of the body to which the force is applied. If, then, as we have just said, we conceive of a cylinder turning upon its axis and rubbing against a fixed plane tangent to it, the friction against this fixed plane will produce a force $P$ tangent to the cylinder and perpendicular to its generating line. And although the geometrical point in space at which this force $P$ is applied remains constantly in the same place, it does not follow that the resistant work due to friction is zero. To calculate this work $\int P\,ds$, we must take for $ds$ the elements of the path traversed by the points of the surface of the cylinder to which the force $P$ is successively applied, and add together these elements $P\,ds$ produced at different points of the body. In order more readily to conceive of this sum, we may suppose that the force does not change its point of application on the circumference of the cylinder, and follow this point in its motion. In fact, the point of the circumference to which it will then be applied will always describe the same element of path as the successive points to which the friction is actually transferred. We may therefore take $\int P\,ds$ for the work due to a force equal to the friction, applied tangentially to the circumference at a material point carried along with it. Thus, if the friction is constant, this work will be the product of this force by the path described by a point of the surface of the cylinder.
+
+**(49)** Let us now consider the work due to the forces produced by friction in gearing in general, that is to say, in the contact of two cylinders whose bases are of any form whatever, turning about two parallel axes. The whole question will reduce to considering the contact in plane sections perpendicular to the axes. The direction of the friction will be that of the line joining the positions of the two material points which have just been in contact and are beginning to separate, that is to say, that of the common tangent to the two contours. Friction will produce two equal and opposite forces, one applied to the first of the rubbing bodies and the other to the second. We must calculate the work due to each of these forces. If we denote by $\delta$ and $\delta'$ the angles which the velocities of the respective rubbing points make with the direction of the friction each sustains, by $F$ the intensity of this friction, and by $ds$ and $ds'$ the elements of the paths described by the material points which rub against one another, the total work due to the two forces of friction will be
+
+$$
+\int F\cos\delta\,ds + \int F\cos\delta'\,ds',
+$$
+
+#### [Page 72](paper.pdf#page=84)
+
+or
+
+$$
+\int F\bigl(\cos\delta\,ds + \cos\delta'\,ds'\bigr).
+$$
+
+To transform this expression, let us first observe that the distance separating the two material points which come into contact diminishes before contact, becomes zero at the instant of contact, and afterwards increases. From its being zero at the instant of contact it does not follow that its differential with respect to time is likewise zero. This differential has in general a finite value, since the distance has increased at the following instant. If we denote by $d\sigma$ this differential of the distance of the points in contact, we shall have $d\sigma=\cos\delta\,ds+\cos\delta'\,ds'$. In fact, if the angles $\delta$ and $\delta'$ were referred to directions opposite to those of the friction, the factor $\cos\delta\,ds+\cos\delta'\,ds'$ would be the differential $d\sigma$, with respect to time, of the distance separating the two points, as we established in Article (34). Thus, since the angles $\delta$ and $\delta'$ are referred to the very directions of the forces of friction, this factor $\cos\delta\,ds+\cos\delta'\,ds'$ is of the opposite sign to this differential. We shall therefore have for the work due to the two forces of friction
+
+$$
+-\int F\,d\sigma,
+$$
+
+the minus sign indicating that this work is always resistant.
+
+If we call $a$ and $a'$ the arcs described on the respective contours by the geometrical point at which contact takes place, it is easy to see that the differential $d\sigma$ of the distance between the two material points which have just come into contact, or what may be called the velocity of their separation, will be $da-da'$ at the very instant of contact. To convince ourselves of this, we need only observe that we shall make no change in the velocity $d\sigma$ by supposing one of the cylinders at rest and the other rolling and sliding about it as it does when both are in motion. The material point of the stationary cylinder at which contact takes place will then have no velocity, so that the velocity $d\sigma$ of separation of the rubbing points will be the new absolute velocity which the point of the movable cylinder will have at the instant of contact. But from what is known of the velocities of a body rolling upon another, this last point would have no velocity if the two contours merely rolled upon one another. Thus, when the contours slide one upon the other, the only velocity left to it will be that of this sliding, which is nothing
+
+#### [Page 73](paper.pdf#page=85)
+
+else than the difference between the increments of the arcs $a$ and $a'$, that is to say, $da-da'$. Thus we have $d\sigma=da-da'$. This differential $da-da'$ is also what may be called the velocity of sliding of the two contours.
+
+We may therefore state generally that *the resistant work due to the friction of two cylinders has for its measure the intensity of the friction integrated with respect to the arc of sliding*. As in practice we may most often suppose the friction constant, at least for a certain time, the resistant work due to it then becomes the product of this friction by the arc of sliding of the two contours, that is to say, by the difference of the arcs traversed on the respective contours by the point of contact.
+
+When this point of contact does not change its position on one of the contours, the arc of sliding becomes the arc traversed by this same point on the other contour.
+
+If, for example, we conceive of a cam raising a heavy horizontal crosspiece vertically, this cam, by reason of the form of its contour, which is ordinarily constructed as the involute of a circle, will always touch the crosspiece at the same point of the latter. The friction, depending little upon the velocity and principally upon the weight, which we may suppose constant, will be sensibly constant. The work lost by the friction of the cam against the horizontal crosspiece will therefore be the product of this friction by the arc of sliding, which in this case is the portion of the contour of the cam that has rubbed against the crosspiece.
+
+If the bodies rub against one another at several points at once, it is clear that we must extend the integral $\int F\,(da-da')$ to all the rubbing points. And since in practice the velocity of sliding is most often the same for the several rubbing points, it will suffice to take the sum of the forces due to friction and to integrate this force with respect to the arc of sliding, or, if the friction is constant, to take the product of this force by the whole arc of sliding.
+
+**(50)** In order to give an interesting application of the preceding results, we shall make a remark which may also be useful in other cases in determining the work. Systems of forces which are equivalent in a machine, in the sense understood in Statics, produce entirely equal quantities of work upon this machine in motion, so that we may, in calculating the
+
+#### [Page 74](paper.pdf#page=86)
+
+work, replace one system of forces by another which is equivalent to it with the aid of the machine.
+
+One readily perceives the truth of this proposition on recalling that two equivalent systems of forces are such that, on reversing the direction of all the forces of one of these systems, it will balance the other with the aid of the machine. Applying the principle of virtual velocities to this equilibrium, we conclude that two equivalent systems give rise to equal sums of elementary virtual work. If for the virtual velocities we take the infinitely small paths actually described during the motion, as we did in order to obtain the general equation of living forces, the elements of virtual work become elements of actual work. Thus two systems, equivalent by virtue of a machine, give rise at each instant to elements of work which, when taken over all the forces of each system, yield equal sums.
+
+If we denote by $P$ the components of the first forces in the directions of the paths described, by $Q$ the corresponding components of the other equivalent forces, and by $s$ and $e$ the elements of the paths described by the points to which these two systems of forces are applied, we shall have, by virtue of the equivalence,
+
+$$
+\Sigma P\,ds=\Sigma Q\,de,
+$$
+
+the sign $\Sigma$ indicating the collection of the terms analogous to $P\,ds$ and $Q\,de$ for all the forces composing each system. Since this equation holds at every instant so long as the systems remain equivalent, it follows that we may integrate both members with respect to time. We have therefore also
+
+$$
+\Sigma\!\int P\,ds=\Sigma\!\int Q\,de.
+$$
+
+This equation expresses that *the quantities of work due to equivalent forces are equal*.
+
+It follows from this proposition that in calculating work we may replace a force by its components, or these by their resultants. When the forces are applied to a solid body we may transfer their points of application along their lines of action. In a body turning about an axis we may replace a force by another having the same moment with respect to the axis.
+
+#### [Page 75](paper.pdf#page=87)
+
+If $X$, $Y$, $Z$ denote the components along three fixed axes of the force which, applied to one of the points of the machine, produces a work $\int P\,ds$, and if $x$, $y$, $z$ are the coordinates of this point, we shall have, by virtue of the preceding proposition,
+
+$$
+\int P\,ds=\int X\,dx+\int Y\,dy+\int Z\,dz.
+$$
+
+In fact, $\int X\,dx$, $\int Y\,dy$, $\int Z\,dz$ are the quantities of work due to the forces $X$, $Y$, $Z$, and these form a system equivalent to the force which produces the work $\int P\,ds$. We shall have occasion further on thus to replace the work $\int P\,ds$ by its equal $\int (X\,dx+Y\,dy+Z\,dz)$.
+
+**(51)** A useful application of the preceding proposition, as well as of that concerning the work due to friction, is found in calculating the resistant work produced by a stationary collar or brake rubbing against a revolving shaft or cylinder. M. de Prony employed such a brake to measure the resistant work which he wished to add to that due to the useful effect in a steam engine.
+
+The brake being supposed at rest, the forces to which it is subjected by friction can give rise to no work, since the points of the brake upon which these forces act have no velocity. Thus the resistant work due to friction upon the moving shaft is alone equal to the resistant work which this friction must introduce into the equation of living forces when the brake and the shaft are included in the machine. This work has for its measure $\Sigma\!\int F\,d\sigma$, $F$ being a force equal to the friction at a certain point of the circumference of the revolving shaft, $\sigma$ the arc of sliding, which here is the arc actually described in space by this point of the circumference of the cylinder, and the sign $\Sigma$ indicating the sum of all the like integrals for all the points of the rubbing surface. Now we may replace all the forces $F$ due to friction by a single force equivalent to them. By applying it to a suitable point connected with the shaft and turning with it, we shall obtain the work $\Sigma\!\int F\,d\sigma$. For the magnitude of this force we may take a weight $P$ which, applied to the brake, maintains it in equilibrium about the shaft while the latter turns and produces the friction we wish to measure. For this weight, balancing all the forces due to friction against the brake, will be equivalent to the whole of the equal and opposite forces of friction
+
+#### [Page 76](paper.pdf#page=88)
+
+which act against the shaft, provided we suppose it applied to a point turning with this shaft. To obtain the resistant work due to the friction which the brake produces against the machine, it will therefore suffice to calculate that which would be due to this force equivalent to the friction, that is to say, to form the product of the weight $P$ by the arc which would be described by a point carried along with the shaft and placed at the same distance from the axis as this weight.
+
+**(52)** Having examined the means of calculating work in various cases of use in practice, we shall in like manner offer some considerations which will facilitate the calculation of the sum of the living forces, that is to say, of the sum of the products of the masses of the several bodies in motion by half the squares of their velocities. It will be remembered that this quantity also enters into the statements of the principles concerning the transmission of work.
+
+Motions of translation and of rotation about fixed axes being those most commonly produced in machines, we shall first examine what the sum of the living forces becomes in these motions.
+
+When all the velocities are equal, the sum of the living forces evidently reduces to the product of the total mass by half the square of the common velocity. Thus, $P$ being the total weight of the material points in motion, and $v$ the common velocity, the sum of the living forces in the motion of translation is
+
+$$
+\frac{Pv^2}{2g}.
+$$
+
+When the motion of a solid body takes place about an axis, as is the case with nearly all the bodies which move in machines, the velocities are proportional to the distances of the moving points from the axis. Denoting by $\omega$ the angular velocity common to all the points, that is to say, the velocity of a point situated at unit distance from the axis, and by $r$ the distances from the axis, any velocity is represented by $\omega r$. Substituting this value in the sum of the living forces $\Sigma\frac{pv^2}{2g}$, and observing that $r$ and $p$ alone change in passing from one point to another, we find that this sum becomes
+
+$$
+\frac{\omega^2}{2}\,\Sigma\frac{pr^2}{g}.
+$$
+
+#### [Page 77](paper.pdf#page=89)
+
+The quantity $\Sigma\frac{pr^2}{g}$, which is the sum of the products of the masses by the squares of their distances from the axis, is called *the moment of inertia*. In all treatises on Mechanics one finds the calculation of this moment of inertia for a series of material points forming a continuous solid body of any form whatever. This quantity having been calculated for a given axis, we obtain, by multiplying it by half the square of the angular velocity, the sum of the living forces in the motion of rotation about this axis.
+
+We may observe that the moment of inertia is a coefficient which appears in the expression of the living force due to the motion of rotation in the same manner as the mass in the living force due to the motion of translation. The one multiplies half the square of the angular velocity, the other half the square of the velocity of translation. This analogy might have led to calling the quantity $\Sigma\frac{pv^2}{g}$ the *mass or inertia of rotation*. The expression *moment of inertia* has been substituted for it.
+
+It is well to remember for practical purposes that the sum of the living forces in the motion of rotation of a solid homogeneous cylinder turning about its axis is the same as would be given by a single material point having half the weight of the cylinder and placed at its surface, and that in the case of a thin bar turning about one of its extremities it is sensibly the same as would be given by a single material point placed at the other extremity and having a weight equal to one third that of the bar.
+
+**(53)** Let us now consider any motion whatever of material points, whether they form part of the same solid body or not, and inquire how the sum of the living forces depends upon the motion common to them and the center of gravity, and upon the relative motion with respect to axes passing through this center.
+
+If we know the velocity of the geometrical point which at each instant is the center of gravity of any collection of material points, and if we also know the velocities of these several points taken relatively to three axes of fixed directions passing through this moving center of gravity, which for brevity are called the velocities relative to this center, we shall be able very readily to express the sum of the living forces by means of these two kinds of velocities.
+
+To show this, let us denote by $\xi$, $\eta$, $\zeta$ the variable coordinates
+
+#### [Page 78](paper.pdf#page=90)
+
+of the center of gravity with respect to fixed axes, by $x$, $y$, $z$ the coordinates of any one of the points in motion with respect to the same axes, and by $x'$, $y'$, $z'$ the coordinates of the same point with respect to axes parallel to the first but having the moving center of gravity for their origin. We shall have for each point
+
+$$
+\begin{aligned}
+ x&=\xi+x',\\
+ y&=\eta+y',\\
+ z&=\zeta+z',
+\end{aligned}
+$$
+
+whence, differentiating with respect to time,
+
+$$
+\begin{aligned}
+ \frac{dx}{dt}&=\frac{d\xi}{dt}+\frac{dx'}{dt}\\
+ \frac{dy}{dt}&=\frac{d\eta}{dt}+\frac{dy'}{dt}\\
+ \frac{dz}{dt}&=\frac{d\zeta}{dt}+\frac{dz'}{dt}.
+\end{aligned}
+$$
+
+If $p$ denotes the weight of any one of the masses we are considering, and $v$ its velocity, the sum of the living forces will be expressed by
+
+$$
+\Sigma\frac{pv^2}{2g},\qquad\text{or by}\qquad
+ \Sigma\frac{p}{2g}\left(\frac{dx^2}{dt^2}+\frac{dy^2}{dt^2}+
+ \frac{dz^2}{dt^2}\right).
+$$
+
+Substituting the preceding values for the quantities $\dfrac{dx}{dt}$, $\dfrac{dy}{dt}$, $\dfrac{dz}{dt}$, this sum of the living forces becomes
+
+$$
+\Sigma\frac{p}{2g}\left\{
+ \left(\frac{d\xi}{dt}+\frac{dx'}{dt}\right)^2+
+ \left(\frac{d\eta}{dt}+\frac{dy'}{dt}\right)^2+
+ \left(\frac{d\zeta}{dt}+\frac{dz'}{dt}\right)^2\right\}.
+$$
+
+Expanding this expression, and observing that $x'$, $y'$, $z'$ and $p$ are the only quantities which vary in passing from one point of the system to another, we obtain, denoting by $P$ the sum of the weights taken over all the points whose motion we are considering,
+
+$$
+\begin{aligned}
+ &\frac{P}{2g}\left(\frac{d\xi^2}{dt^2}+\frac{d\eta^2}{dt^2}
+       +\frac{d\zeta^2}{dt^2}\right)
+ +\Sigma\frac{p}{2g}\left(\frac{dx'^2}{dt^2}+\frac{dy'^2}{dt^2}
+       +\frac{dz'^2}{dt^2}\right)\\
+ &\quad+2\frac{d\xi}{dt}\Sigma\frac{p}{2g}\frac{dx'}{dt}
+       +2\frac{d\eta}{dt}\Sigma\frac{p}{2g}\frac{dy'}{dt}
+       +2\frac{d\zeta}{dt}\Sigma\frac{p}{2g}\frac{dz'}{dt}.
+\end{aligned}
+$$
+
+Now, since the point which serves as origin for the coordinates $x'$, $y'$, $z'$ is the center of gravity of all the weights, we have at every instant
+
+#### [Page 79](paper.pdf#page=91)
+
+$$
+\Sigma px'=0,\qquad \Sigma py'=0,\qquad \Sigma pz'=0,
+$$
+
+whence, differentiating with respect to time, we conclude that
+
+$$
+\Sigma p\frac{dx'}{dt}=0,\qquad
+ \Sigma p\frac{dy'}{dt}=0,\qquad
+ \Sigma p\frac{dz'}{dt}=0.
+$$
+
+These equations cause three terms of the above expression to vanish, so that it reduces to
+
+$$
+\frac{P}{2g}\left(\frac{d\xi^2}{dt^2}+\frac{d\eta^2}{dt^2}
+      +\frac{d\zeta^2}{dt^2}\right)
+ +\Sigma\frac{p}{2g}\left(\frac{dx'^2}{dt^2}+\frac{dy'^2}{dt^2}
+      +\frac{dz'^2}{dt^2}\right).
+$$
+
+The first term is the sum of the living forces which the points would have if they all had the same velocity as the center of gravity. The second term is the sum of the living forces which these points would have if they had no other velocities than those relative to the center of gravity, that is to say, those which would remain to them if we made abstraction of the motion common to them and this center. Thus, *the sum of the living forces in any motion whatever always resolves itself into two parts, of which one is the sum of the living forces which the total weight would have if placed at the center of gravity, and the other is the sum of the living forces which would be found by giving to each point only its velocity relative to this center, that is to say, by referring its motion to movable axes passing through the center of gravity and remaining parallel to themselves.*
+
+To give an example of the application of this theorem, let us suppose that we have to calculate the sum of the living forces in the motion of a cylinder rolling upon a horizontal plane. If $p$ is the weight of the cylinder and $v$ the velocity of translation of its axis, the velocity of rotation with respect to the center of gravity will be equal to $v$ for the points at the surface. The sum of the living forces, calculated for the relative velocities alone, will therefore be $\dfrac{pv^2}{4g}$, for we know that in this calculation we may suppose half the total weight transferred to the surface. The living force for the weights transferred to the center of gravity is $\dfrac{pv^2}{2g}$. Thus the total living force will be $\dfrac{3pv^2}{4g}$.
+
+It follows from the preceding theorem that, in the case where the total sum
+
+#### [Page 80](paper.pdf#page=92)
+
+of the living forces is to remain the same, if the velocities referred to axes passing through the center of gravity come to increase, the velocity of the center of gravity must diminish, or if these relative velocities diminish, that of the center of gravity will increase.
+
+If, from any cause whatever, the velocities relative to the center of gravity come to be extinguished in an assemblage of points in motion, and the velocity of the center of gravity does not change, the sum of the living forces will have diminished by the whole of that which was due to the relative velocities.
+
+In the case of the shock of two free bodies which unite into one, as we know from the established principles of rational Mechanics that the center of gravity preserves its velocity, we conclude that at the instant when the velocities relative to this center are extinguished, the total living force will have diminished by the whole of that which was due to these relative velocities.
+
+**(54)** In evaluating the variation of the sum of the living forces for the permanent motions of fluids, we may introduce a simplification analogous to that which we gave for the calculation of the work of heavy bodies in the case where certain bodies come to take the place occupied by others. This we shall now show.
+
+We call *permanent motions* those which take place in such a manner that the different material points which pass through the same place in space acquire the same velocity in the same direction on arriving there. Such in certain cases would be the motion presented by the flow of water, whether in a river or in a vessel.
+
+Let us conceive, then, to fix our ideas, that water issues from a basin through an opening to flow into a horizontal canal, and that a spring, bringing fresh water to the surface of the basin, maintains the level constant so that the motion is permanent. To apply the equation of living forces to a certain mass of water, this mass must be composed at the first and at the last instant of the same particles. If, for example, at the first instant we consider a volume of water still entirely contained in the basin, we must examine where the volume formed by these same particles of water is at the last instant, in order to take the sum of the living forces of these same particles and to subtract from it the sum of the living forces which they had
+
+#### [Page 81](paper.pdf#page=93)
+
+at the first instant. But it is clear that the whole volume common to the two spaces occupied by the water at the first and at the last instant being occupied by particles having the same velocities and the same masses, the living force of these particles will cancel in the subtraction. It therefore suffices to take the sum of the living forces of the particles which have left the space originally occupied, and to subtract from it the sum of the living forces of those which occupied the portion of this same space that has been left by other particles. Thus in this case we must take the sum of the living forces possessed by the fluid which has flowed out of the vessel during the time under consideration, and subtract from it the living force which was possessed by a portion of fluid occupying a horizontal layer at the upper part of the basin and having a volume equal to that which has flowed out.
+
+**(55)** We shall now examine how the general equation of living forces is to be interpreted when the whole system of bodies to which we wish to apply it partakes of a uniform motion which is altogether obligatory, and no account is taken of this motion, as happens at the surface of the earth, where we make abstraction of its own motion, or as would happen in the case of a machine placed on a boat having a uniform velocity which would not be sensibly altered by the machine.
+
+The general equation of living forces is deduced from the equivalence between the given forces and the total forces, the latter being, as we have said, those which would produce upon each point, without the aid of the connections, the motions which actually take place. This equivalence is expressed by means of the principle of virtual velocities.
+
+We have said that when the conditions to which the material points forming a machine are subject depend upon time, we can no longer take the actual velocities for the virtual velocities. The latter must then result from the supposition that time does not vary in the conditions of connection. Thus, when these conditions oblige the fixed points of the machine to advance necessarily with a uniform motion in a certain direction, we must take for virtual velocities those which would result from the supposition that these fixed points ceased to move and again became really stationary. If, then, we suppose an observer carried along with the machine and unable to perceive its motion of translation, the
+
+#### [Page 82](paper.pdf#page=94)
+
+actual velocities for this observer may be taken for the virtual velocities.
+
+Let us denote by $x$, $y$, $z$ the coordinates of any material point of the machine referred to axes fixed in space, and by $\xi$, $\eta$, $\zeta$ the coordinates of the same point for axes which partake of the common motion that must necessarily take place. These coordinates will be those of the positions of the points for an observer who takes no account of the common motion. Let us denote by $ds$, $ds'$, etc., the elements of the arcs described in the relative motion by the points to which the given forces, whether driving or resistant, are applied. Let us continue to represent by $P$ and $P'$ these two kinds of forces resolved along the elements $ds$ and $ds'$. If $p$ denotes the weight of any material point of the system, the components along the axes of the total forces, that is to say, of those which, without the aid of the connections, would produce the motions which take place, will be $\dfrac{p\,d^2x}{g\,dt^2}$, $\dfrac{p\,d^2y}{g\,dt^2}$, $\dfrac{p\,d^2z}{g\,dt^2}$. To express one of the conditions of equivalence between the given forces and the total forces, we may employ as virtual velocities, in the general principle of Statics, the relative velocities $ds$, $ds'$, etc., as well as those whose projections upon the axes are $d\xi$, $d\eta$, $d\zeta$. To form the quantities of elementary virtual work of the total forces, we may substitute for the total force the three components $\dfrac{p}{g}\dfrac{d^2x}{dt^2}$, $\dfrac{p}{g}\dfrac{d^2y}{dt^2}$, $\dfrac{p}{g}\dfrac{d^2z}{dt^2}$, and since the corresponding virtual velocities have for their projections upon the axes $d\xi$, $d\eta$, $d\zeta$, the elementary virtual work of one of these total forces will become
+
+$$
+\frac{p}{g}\frac{d^2x}{dt^2}\,d\xi
+ +\frac{p}{g}\frac{d^2y}{dt^2}\,d\eta
+ +\frac{p}{g}\frac{d^2z}{dt^2}\,d\zeta.
+$$
+
+Thus one of the equations furnished by the equivalence between the given forces and the total forces will be
+
+$$
+\Sigma P\,ds-\Sigma P'\,ds'=
+ \Sigma\frac{p}{g}\left(\frac{d^2x}{dt^2}\,d\xi
+ +\frac{d^2y}{dt^2}\,d\eta+\frac{d^2z}{dt^2}\,d\zeta\right).
+$$
+
+The motion common to the whole machine may be supposed parallel to the axis of $x$. Since it is uniform, we have $x=at+\xi$ and $y=\eta$, $z=\zeta$. We conclude that $\dfrac{d^2x}{dt^2}=\dfrac{d^2\xi}{dt^2}$, $\dfrac{d^2y}{dt^2}=\dfrac{d^2\eta}{dt^2}$, $\dfrac{d^2z}{dt^2}=\dfrac{d^2\zeta}{dt^2}$. Substituting in the above equation, we find
+
+#### [Page 83](paper.pdf#page=95)
+
+$$
+\Sigma P\,ds-\Sigma P'\,ds'=
+ \Sigma\frac{p}{g}\left(\frac{d^2\xi}{dt^2}\,d\xi
+ +\frac{d^2\eta}{dt^2}\,d\eta+\frac{d^2\zeta}{dt^2}\,d\zeta\right).
+$$
+
+But, denoting by $v$ any one of the velocities in the relative motion, we have
+
+$$
+v^2=\frac{d\xi^2}{dt^2}+\frac{d\eta^2}{dt^2}+\frac{d\zeta^2}{dt^2},
+ \quad\text{whence}\quad
+ v\,dv=\frac{d^2\xi}{dt^2}\,d\xi
+       +\frac{d^2\eta}{dt^2}\,d\eta+\frac{d^2\zeta}{dt^2}\,d\zeta,
+$$
+
+and consequently
+
+$$
+\Sigma P\,ds-\Sigma P'\,ds'=\Sigma\frac{pv}{g}\,dv.
+$$
+
+Integrating this equation with respect to time, and representing by $v_0$ the value of the velocity $v$ at the first instant, we shall find
+
+$$
+\Sigma\!\int P\,ds-\Sigma\!\int P'\,ds'
+ =\Sigma\frac{pv^2}{2g}-\Sigma\frac{pv_0^2}{2g}.
+$$
+
+This equation for the relative motion is entirely similar to the equation of living forces which we have already established for absolute motion in space. It therefore proves the proposition that *when all the fixed points of a machine are carried along with a uniform rectilinear motion in space, the principles concerning the transmission of work still hold for the relative motion alone*. Thus, for example, since at the surface of the earth the motion of all the points invariably fixed to it may be regarded as necessarily uniform, we may say that the principle of the transmission of work holds without our having to consider the earth’s own motion. It would be the same on board a ship having a sensibly uniform motion. We may apply the equation of living forces to a machine placed on board without taking account of the motion of the ship.
+
+**(56)** We may apply this same principle to the motion of a material point upon a curve or in an infinitely narrow canal to which we give an altogether obligatory rectilinear and uniform motion. The principles deduced from the equation of living forces will still hold when we make abstraction of the motion of the canal. Thus, when there is no sensible friction in this canal and there are no other forces than gravity, the point entering it with a certain relative velocity will rise in it to the height due to this velocity, and when it descends
+
+#### [Page 84](paper.pdf#page=96)
+
+again, it will acquire the same velocities on passing again through the same relative heights. If the canal lies wholly in a horizontal plane, the point will everywhere preserve its relative velocity.
+
+**(57)** Starting from the preceding remark, we find again the expression which we gave from other considerations in Article (47) for the work transmitted by a current of fluid flowing in a movable canal. We suppose, however, that this canal is horizontal, in order that we may neglect the effect of the weight of the fluid, or else that it is of so small an extent that the relative velocities in it may undergo no sensible alteration from gravity (\*).
+
+Let us retain the same notation as in Article (47), that is, let us denote by $u$ the velocity of the current, by $v$ that of the canal, which is directed along the same line, and by $\alpha$ the angle which the final direction of the canal makes with the first, this being the direction of the velocities $u$ and $v$.
+
+Let us first conceive of a single particle entering the canal with an absolute velocity $v$ and with a relative velocity $u-v$, which it must preserve on issuing in a direction making an angle $\alpha$ with that of the motion of the canal. This particle will then have in addition the velocity $v$ of the canal which carries it along in its motion. It will therefore have finally a velocity which, in the horizontal direction parallel to the motion of the canal, will be $v+(u-v)\cos\alpha$. If we denote by $\beta$ and $\gamma$ the angles which the last element of the canal makes with two other fixed axes perpendicular to the direction of the velocity $v$ of the canal, the square of the velocity of the particle on leaving the canal will be
+
+$$
+[v+(u-v)\cos\alpha]^2+(u-v)^2\cos^2\beta+(u-v)^2\cos^2\gamma,
+$$
+
+or, again,
+
+$$
+v^2+(u-v)^2+2(u-v)v\cos\alpha.
+$$
+
+Denoting the weight of this particle by $p$, and observing that on entering the canal it had the velocity $u$, we shall find that the living force which it has lost is
+
+$$
+\frac{p}{2g}\bigl[u^2-v^2-(u-v)^2-2(u-v)v\cos\alpha\bigr],
+$$
+
+*Note* (\*) What follows was suggested to me by a remark of M. Poncelet in his *Memoir on Wheels with Curved Paddles*.
+
+#### [Page 85](paper.pdf#page=97)
+
+or, on reducing,
+
+$$
+\frac{pv(u-v)}{g}\,(1-\cos\alpha).
+$$
+
+Let us now observe that although to oblige the particle to remain upon the moving canal is to establish a connection depending upon time, we may nevertheless rid ourselves of this connection and return to the application of the principle of the transmission of work to the true absolute motion in space. In fact, the condition which constrains the particle to remain upon the canal is equivalent to the action of a certain force acting upon this particle in a direction always normal to the canal. If we replace the canal by this force, the principle of the transmission of work is then applicable to the absolute motion, since there is no longer any connection depending upon time and the particle again becomes a free material point. We may therefore affirm that the resistant work produced by this normal force upon the moving point is equal to the diminution of its living force. Thus the above expression is the value of the resistant work produced by the canal upon the moving particle. Since the pressure which the latter exerts upon the canal is equal and opposite to that which the canal exerts upon it, the driving work received by the canal will be equal to the resistant work produced upon the particle, that is to say, to
+
+$$
+p\,\frac{v(u-v)}{g}\,(1-\cos\alpha).
+$$
+
+If we wish to obtain the work transmitted, no longer by a single particle of water, but by all those which a current having the velocity $u$ in the same direction as $v$ causes to enter the canal, still on the supposition that the latter is sensibly horizontal, it will suffice to replace the weight $p$ by that of all the fluid which enters this canal. Denoting this weight by $P$, we have therefore for this work the expression
+
+$$
+P\,\frac{v(u-v)}{g}\,(1-\cos\alpha).
+$$
+
+If, in place of the work transmitted by a weight $P$ of fluid, we wished to obtain that produced by the current in the unit of time, denoting by $a$ the section of the canal and by $\pi$ the weight of the unit of volume of the liquid, we should replace $P$ by the weight of what enters in the unit
+
+#### [Page 86](paper.pdf#page=98)
+
+of time, that is to say, by $\pi a(u-v)$, and the work then becomes
+
+$$
+\pi a\,\frac{v(u-v)^2}{g}\,(1-\cos\alpha).\;(*)
+$$
+
+These two expressions are similar to those which we found previously for the same case (Article 47).
+
+The expression for the work transmitted to the canal by a single particle would extend to the case where the canal is not horizontal, provided that the particle, after descending again, whether by the same branch or by a second, issues at the same relative level at which it entered, so as to regain on leaving the canal the same relative velocity $u-v$. But we must take great care to observe that in this case we can no longer pass with the same generality from the work produced by a particle to that transmitted by a current. In the first place, we must for this purpose suppose that the fluid rises by one branch and descends by another, or at least that the canal is wide enough for an ascending and a descending current to be established in it without impeding one another. Moreover, as the velocities diminish in proportion as the fluid rises, the canal must be wide enough at the top to allow the liquid column to widen in consequence of these diminutions of velocity. Otherwise the current would be impeded on entering the canal and could not begin to rise with the relative velocity $u-v$. Now these conditions cannot in reality be fulfilled when the current is made to rise and descend again in one and the same canal, where the ascending motion is impeded by the descending motion. They can scarcely apply except to the case in which we admit separately and at intervals
+
+*Note* (\*) It is easy to deduce from the expression for this work the total pressure to which the canal, considered as a solid body, is subjected in the direction of its motion. In fact, if $P$ is this force, the work transmitted in the unit of time is $Pv$, since $P$ is estimated in the direction of $v$. We have therefore
+
+$$
+Pv=\pi a\,\frac{v(u-v)^2}{g}\,(1-\cos\alpha),
+$$
+
+whence, removing the common factor $v$,
+
+$$
+P=\pi a\,\frac{(u-v)^2}{g}\,(1-\cos\alpha),
+$$
+
+an expression similar to that which we found in Article (47).
+
+#### [Page 87](paper.pdf#page=99)
+
+very small masses of liquid which rise and descend freely, or else to the case of a continuous current when the canal has a descending branch and is sufficiently widened in its highest part for the velocities there to diminish without preventing the fluid from acquiring on entering the velocity $u-v$, as if each particle were isolated.
+
+**(58)** We shall return once more to the extension which may be given to the equation of living forces, by showing that this equation also holds in a system free to move in space in all directions, when we consider only the relative motion with respect to axes of constant directions passing through the center of gravity. We give this proposition chiefly to complete the theory, for we shall have no need to employ it as a principle in this work. Thus, if one seeks only what is most immediately applicable to practice, one need not dwell upon what concludes this chapter.
+
+Let us suppose that we consider a free system, that is to say, a system such that the movable points have connections only with one another, having none with fixed bodies, so that any point of the system taken at pleasure may always move in all directions. This case presents itself, for example, in a steam engine placed on a boat when we include the boat in the system. It is clear, in fact, that the engine and the boat together form a system of points free to move in all directions.
+
+Let us denote by $X$, $Y$, $Z$ the components along the axes of the driving and resistant forces applied to the different points of the system, and by $x$, $y$, $z$ the coordinates of these points with respect to axes fixed in space. Since the quantities of elementary work $P\,ds$, $P'\,ds'$, driving and resistant, may be comprised in the expression $X\,dx+X\,dy+Z\,dz$, the equation of living forces may be written thus,
+
+$$
+\Sigma\!\int (X\,dx+Y\,dy+Z\,dz)
+ =\Sigma\frac{pv^2}{2g}-\Sigma\frac{pv_0^2}{2g}.
+$$
+
+To transform this equation, let us represent by $\xi$, $\eta$, $\zeta$ the coordinates of the center of gravity, and by $x'$, $y'$, $z'$ the coordinates of the points of the system with respect to three axes parallel to the fixed axes and passing through this center of gravity. We shall have
+
+$$
+x=\xi+x',\qquad y=\eta+y',\qquad z=\zeta+z',
+$$
+
+#### [Page 88](paper.pdf#page=100)
+
+and consequently
+
+$$
+dx=d\xi+dx',\qquad dy=d\eta+dy',\qquad dz=d\zeta+dz'.
+$$
+
+Let us denote by $V$ the velocity of the center of gravity and by $v'$ the velocity of any point with respect to the movable axes carried along with this center, and by $V_0$ and $v'_0$ these velocities at the first instant. By virtue of what we have proved (Article 53) concerning the expression for the total living force in terms of the velocities of the center of gravity and the velocities relative to this center, we shall have, denoting by $P$ the total sum of the weights $p$,
+
+$$
+\Sigma\frac{pv^2}{2g}=\frac{PV^2}{2g}-\Sigma\frac{pv'^2}{2g}.
+$$
+
+Substituting in the equation of living forces this value of $\Sigma\dfrac{pv^2}{2g}$, and one quite similar for $\Sigma\dfrac{pv_0^2}{2g}$, and also substituting the values of $dx$, $dy$, $dz$, we shall find
+
+$$
+\begin{aligned}
+ &\Sigma\!\int\bigl[X(d\xi+dx')+Y(d\eta+dy')+Z(d\zeta+dz')\bigr]\\
+ &\qquad=\frac{PV^2}{2g}-\frac{PV_0^2}{2g}
+   +\Sigma\frac{pv'^2}{2g}-\Sigma\frac{p{v'_0}^2}{2g}.
+\end{aligned}
+$$
+
+Since the differentials $d\xi$, $d\eta$, $d\zeta$ are the same in all the terms of the sum indicated by the sign $\Sigma$, we may write this equation in the following manner,
+
+$$
+\begin{aligned}
+ &\int(\Sigma X)\,d\xi+\int(\Sigma Y)\,d\eta+\int(\Sigma Z)\,d\zeta\\
+ &\qquad+\Sigma\!\int X\,dx'+\Sigma\!\int Y\,dy'+\Sigma\!\int Z\,dz'\\
+ &\qquad=\frac{PV^2}{2g}-\frac{PV_0^2}{2g}
+   +\Sigma\frac{pv'^2}{2g}-\Sigma\frac{p{v'_0}^2}{2g}.
+\end{aligned}
+$$
+
+It is shown in all treatises on Mechanics that for a free system such as that with which we are concerned, the geometrical point at which the center of gravity of all the bodies forming part of the system is situated moves like a material point which should have for its weight the total weight $P$ of the system and be acted upon by the resultant of all the forces producing the motion, supposing them transferred to this point parallel to themselves. Here the components of this resultant in the directions of the fixed axes will be $\Sigma X$, $\Sigma Y$, $\Sigma Z$. Now, in the motion of a free material point, the work due to all the forces, both driving and resistant, is equal to the increase of the living force. The work
+
+#### [Page 89](paper.pdf#page=101)
+
+due to the forces $\Sigma X$, $\Sigma Y$, $\Sigma Z$ applied to the fictitious material point which would have $P$ for its weight must therefore be equal to the increase of the living force of this point, that is to say, to $\dfrac{PV^2}{2g}-\dfrac{PV_0^2}{2g}$. Now this work is equal to $\int(\Sigma X)\,d\xi+\int(\Sigma Y)\,d\eta+\int(\Sigma Z)\,d\zeta$, since $d\xi$, $d\eta$, $d\zeta$ are the projections of the elementary arc described by the center of gravity. Thus we have
+
+$$
+\int(\Sigma X)\,d\xi+\int(\Sigma Y)\,d\eta+\int(\Sigma Z)\,d\zeta
+ =\frac{PV^2}{2g}-\frac{PV_0^2}{2g}.
+$$
+
+Subtracting this equation from that of living forces, as we have just written it above, there will remain
+
+$$
+\Sigma\!\int(X\,dx'+Y\,dy'+Z\,dz')
+ =\Sigma\frac{pv'^2}{2g}-\Sigma\frac{p{v'_0}^2}{2g}.
+$$
+
+This equation for the relative motion is entirely similar to the general equation of living forces for the absolute motion. In fact, $\int(X\,dx'+Y\,dy'+Z\,dz')$ is the driving and resistant work which would be produced by the forces whose components are $X$, $Y$, $Z$, if the points to which they are applied had for their coordinates in space $x'$, $y'$, $z'$, that is to say, it is the work for an observer who should take no account of the motion of translation of the center of gravity. On the other hand, $\Sigma\dfrac{pv'^2}{2g}-\Sigma\dfrac{p{v'_0}^2}{2g}$ expresses the variation of the sum of the living forces, evaluating it only for the velocities relative to the axes passing through the center of gravity. Thus, *the principles deduced from the equation of living forces still hold for a system moving freely in space, when the velocities and the paths described are evaluated by an observer who takes no account of the motion of translation of the center of gravity, but only of the motion of the points of the system with respect to three axes of constant directions carried along with this center* (\*).
+
+Applying this theorem to a machine on a boat, we conclude that an observer placed on this boat, who should take account only of the velocities relative to axes of constant direction passing through the center of gravity of the boat, may apply to the motions he observes the principles which we have deduced from the equation
+
+*Note* (\*) This proposition is to be found in Lagrange’s *Mécanique analytique*.
+
+#### [Page 90](paper.pdf#page=102)
+
+of living forces. It will suffice for him to take account of all the forces which produce the motion of the boat and of the machine.
+
+If motions capable of shaking a portion of the surface of the earth were to occur at that surface, we might apply to this disturbance the principles deduced from the equation of living forces, having regard only to the diurnal motion of the earth and taking no account of the annual motion.
+
+#### [Page 91](paper.pdf#page=103)
+
+## Chapter Three
+
+**How Solid Bodies are to be considered when subjected to forces capable of altering their forms, and how the principle of the transmission of work is to be understood when account is taken of these changes of form. Considerations on the Transmission of Vibrations and on Shock in general. Questions presented by the Distribution of Work in Shock. What influences those circumstances of the motion which are ordinarily attributed to elasticity. Losses of Work made manifest by Vibrations. General ideas on Machines considered in their true nature. Means of calculating a limit to the losses of work in the shock of systems of rotation and of translation. Consideration of the Statics of shocks and of Carnot’s Theorem. How the principle of the transmission of Work extends to the motion of liquids. Application to the flow of water through a small orifice. On the Work transmitted to a movable vessel into which a fluid vein enters. How the principle of the transmission of Work extends to the motion of elastic fluids. Application to the flow of gases. Work required by Blowing Machines. On the Work produced by the wind upon a movable plane.**
+
+**(59)** When we established the principles of the transmission of work, we considered the motion of an assemblage of material points subject to certain geometrical connections which we supposed perfectly unalterable, and it was to this rational conception alone that the equation of living forces applied. We shall now examine by what considerations we may extend these same principles to machines, taking account of the mechanical constitution of bodies.
+
+The geometrical connections of the various material points in motion which compose a machine are realized by the inextensibility or the incompressibility of certain solid bodies employed in it
+
+#### [Page 92](paper.pdf#page=104)
+
+to render distances invariable. Although, strictly speaking, there is no solid body which does not change its form a little when the forces to which it is subjected cease to retain either the same intensities, or the same points of application, or, finally, the same directions with respect to this body, yet so long as the changes do not exceed certain limits, those which result from them in the forms of the bodies may be neglected without sensible error in the evaluation of the work. But this supposition is confined entirely to cases in which we know *a priori* what forces will act upon the bodies. When nothing assigns limits to these forces, we can no longer be certain that we shall not commit a sensible error in the equation of living forces by neglecting the changes of form of the bodies, however little perceptible they may be.
+
+**(60)** To develop these various considerations somewhat, let us first recall what experience has led us to admit concerning the mechanical constitution of the bodies which we call *solid*.
+
+We conceive a solid body as formed of material points which, being placed at certain distances from one another, cannot approach or recede from one another without giving rise to considerable forces tending to bring these points back to their first distance, so that changes of form can be effected only by exerting great pressures or tractions upon the bodies. However great these forces may be, and whatever changes may result from them in the distances of the points from one another, it is always possible to increase these changes still further by exerting greater efforts. The material points can never be considered to have reached the limit of their approach, nor, so long as the body is not broken, can these same points be considered to have reached the limit of their separation. But for each kind of body there is a certain degree of change of form from which there result separations that occasion rupture.
+
+For most solid bodies, and especially for those employed in machines, the forces developed by changes in the distances of the particles of the bodies increase so rapidly with these changes that a force which is not very great can produce no sensible change in the respective positions of the material points of one of these bodies. Yet, as we observe that
+
+#### [Page 93](paper.pdf#page=105)
+
+these changes are actually produced by sufficient forces, and that they diminish as the forces diminish, we cannot help admitting continuity in this respect, and supposing that the forces necessary to produce changes in the distances of the material points composing a solid body vary by insensible degrees with these changes, but in an exceedingly rapid manner.
+
+Experience and analogy lead us to admit that the forces arising between the particles of solid bodies when their natural forms are altered may be likened to mutual attractions or repulsions, that is to say, to what we have previously called reactions. Thus, when two material points very near one another recede from or approach one another, there result two equal forces acting in opposite senses upon the two points, in the direction of the line which joins them.
+
+When, in one part of the solid body, the separations have reached a certain limit, the very considerable force which tended to bring the points together ceases or diminishes very rapidly, and rupture takes place in the body. The attractive force reappears only when the material points are restored to the proper distance, which in general can be done only by means that might be called *chemical*.
+
+It is always possible to disturb the particles of solid bodies so little that we may observe that, in returning to their primitive form, as often as these bodies pass again through the same form, they reproduce the same force externally. Hence it is very natural to conclude that the internal actions which have reproduced the same forces externally have also passed again through the same intensities. Within the limits in which this constancy may be observed, and in which these internal actions tending to restore material points very near one another to their primitive distance thus remain sensibly the same when the changes of distance are the same, that is to say, within the limits in which these forces are functions of these changes of distance, we shall say that there is elasticity. But we must not confound this internal elasticity with what is called *elasticity* in some treatises on Mechanics. We shall bring out the difference later. It suffices for the moment to define that which we are considering. In what we shall say, the elasticity of a body will be the
+
+#### [Page 94](paper.pdf#page=106)
+
+property of producing, when it changes its form, mutual attractions or repulsions between infinitely near points, which actions resume the same values when the distances again become the same. In this sense all bodies which we call *solid* are elastic so long as neighboring points have not been separated to such a degree that all action between them has ceased, or when the mutual actions have not been allowed to operate long enough to grow weaker, as happens with certain bent bodies which do not always offer the same resistance on resuming the same form. But as this difference in the forces due to the same changes of distance generally arises only very slowly, it may most commonly be neglected in practice.
+
+In bodies called *soft*, according to ordinary language, the limits of disturbance within which elasticity may be observed are very narrow. At the least deformation the neighboring particles separate to such a degree that partial ruptures are produced. Other particles then come into one another’s presence. They exert upon one another a new action which belongs to another order of solidity and which keeps the parts together in a mass. We seldom have occasion, in machines, to consider such a physical constitution.
+
+**(61)** In order to take account of the nature of solid bodies in the principles deduced from the equation of living forces, we shall first remark that in a machine in motion one of two things happens. Either we may neglect the changes of form of the bodies produced by changes in the pressures to which they are subjected, and then the material points which compose them are in the case of a rational machine whose geometrical connections are in no way altered, or we cannot neglect these changes of form. In this latter case we shall no longer consider each body as forming an unalterable geometrical connection, but shall regard it as an assemblage of material points connected with one another, not by the invariability of certain distances, but by forces of attraction or repulsion which will enter into the number of the driving and resistant forces that must figure in the calculation of the quantities of work. The motion of each point will then be produced solely by forces, without the aid of any geometrical connection. Now, upon either of these two suppositions
+
+#### [Page 95](paper.pdf#page=107)
+
+we may equally well establish the equation of living forces. In the first case the quantities of work to be introduced into the first member of this equation are calculated as for a rational machine with geometrical connections, account being taken, however, of the forces due to friction. In the second case we must add to these quantities of work those which are due to the compressions or extensions produced in the innermost parts of the solid bodies, and we must also modify the sum of the living forces on account of the relative motions which the material particles of each body may assume with respect to one another. Doubtless a rigorous estimate of these quantities cannot be made *a priori*, at least in the present state of our knowledge. It is only by well-conceived experiments or by some indirect methods that we arrive at an approximation. We shall not enter for the moment into the examination of this difficulty. It suffices at first to show clearly wherein we must seek the exactness of the equation of living forces in all cases, and to prevent conclusions being drawn from it which might mislead us in practice.
+
+**(62)** The quantities of work which must enter into the equation of living forces on account of the alterations of form of bodies resulting from the reciprocal actions of the particles upon one another will be independent of the motion of these bodies, as was demonstrated in Article (34). They will result solely from the approaches and separations which have taken place. We should have to integrate throughout the whole extent of each body the small quantities of work due to each of these changes of distance, from particle to particle. We cannot perform this calculation, but it is always very useful to know that this total quantity depends only upon the change of form and upon the forces of reaction which this change has produced throughout the body, and not upon its own motion. As in many cases in which the deformation has not been too rapid we may admit that these forces develop in the same manner with the same degrees of change of form externally, it follows that we may form an idea of this quantity of work by conceiving that we have produced upon the body at rest, by means of external pressures, the changes of form which took place in the whole or in certain parts of the body during its motion. If we effect this change of form with insensible velocities, the quantity of driving work necessary to produce these external deformations
+
+#### [Page 96](paper.pdf#page=108)
+
+will be equal to the sum of the quantities of resistant work due to the internal alterations. It will therefore serve to estimate this latter sum.
+
+If, for example, a piece of metal forming part of a machine and carried along in its motion has been compressed or extended during this motion, the quantity of resistant work due to this change of form will be equal to that which it would have been necessary to employ to compress or extend in the same manner this same body supported upon fixed points.
+
+**(63)** When the pressures which act upon the external points of the bodies forming part of a machine do not vary very rapidly, and when the changes of form which these changes of pressure produce in the bodies are scarcely sensible, we may then regard them as perfectly solid, and neglect the modifications of work and of living forces which it would be necessary to introduce into the equation of living forces on account of these changes of form. It would be the province of analysis to establish this proposition. It appears to present considerable difficulties, because it is connected with the theory of vibrations in the interior of bodies. But as we observe that, in the circumstances in question, all the consequences at which we arrive by thus forming a rational conception of solid bodies agree with experience, we have in this alone a kind of proof with which we may be content for practical purposes.
+
+Whenever we cannot assign limits to the forces which act upon a body, we have no assurance that we may neglect the work and the modification of living force which result from the alterations produced within it, even though the changes of form should be very small. In fact, a very small compression produced by very great forces may give rise to a quantity of work which is not very small. In like manner, the difference between the living force of an assemblage of points, when we suppose them to form a perfectly solid body, and the living force of the same points when set in vibration may become considerable, although the body is but very little deformed. It suffices that the deformation be produced by very great forces which rapidly modify the velocities. This is what happens in the shocks of solid bodies, even when they do not produce very great changes of form. We shall enter upon some details on this subject which will show how shock is to be considered.
+
+**(64)** When two bodies meet, or when, even though they are already in contact, it happens that one of them modifies the efforts which it exerted upon
+
+#### [Page 97](paper.pdf#page=109)
+
+the other, there is an alteration of form. It is to this change of action between two bodies, when it becomes sufficiently marked, that the idea of shock is most commonly attached. It would be rather difficult to find a very precise meaning for this word in the use made of it. For if we would have shock consist in the meeting of two bodies, we shall find meetings without the sensible vibrations which seem also to enter into the idea of shock. If we would have there be a shock whenever there is a vibration in a body, then we shall find shock in a more or less marked degree even without a meeting, and when the bodies have not ceased to touch one another. To adapt this denomination of shock better to the use made of it in machines, it would perhaps be more suitable to say that there is a shock when, one body acting upon another, the work or the living forces due to the alterations of form cannot be neglected. But as there is always some inconvenience in changing the ordinary meaning of words when it is not absolutely necessary, we shall conform to usage, which has more particularly sanctioned the denomination of shock for the meeting of two bodies.
+
+We have already said that bodies have the faculty of always admitting of compression, that is to say, that however hard they may be, we can still bring their particles nearer together, either by pressure or by cooling. We must therefore admit that the material particles which compose them never, strictly speaking, touch one another. What we conceive for one and the same body we must conceive also for different bodies, so that in shock we must picture to ourselves the nearest particles of the two bodies as always separated, and as unable to approach one another to a certain degree without repulsive forces arising between them. It is these very considerable forces, and those which they in turn give rise to within each body, that are brought into play in shock to modify the velocities in a very short time, as the impenetrability of matter requires.
+
+**(65)** Let us examine how these great pressures, produced very rapidly, alter the velocities of the different points of a body and propagate compressions or extensions within it.
+
+Let us first take a very simple case. Let us conceive merely a series of material particles very close together and connected with one another by springs or mutual reactions between two contiguous particles. This system will be the nearest rational conception of a solid bar which could be compressed or extended only in the direction of its length and
+
+#### [Page 98](paper.pdf#page=110)
+
+in which only one dimension would have to be considered. This is what is ordinarily called a *linear body* or *material line*. We shall suppose all the points of this bar to possess at first the same velocities in the direction of its length, or else velocities equal to zero, and we shall conceive it to be struck at one of its extremities. The analytical solution of the problem of the alteration which takes place in this linear body has already occupied geometers for the cases in which we may suppose the forces developed by the reactions to be proportional to the changes in the distances of the points, a supposition always very near the truth when the disturbances of the particles are very small in comparison with their distance apart. This hypothesis amounts to admitting that the stiffness, as we have defined it, is constant throughout the range of the disturbances.
+
+Lagrange, in the Memoirs of the Academy of Turin, has resolved a question very nearly approaching this one. His analysis can give the motion of a bar whose extremities are fixed and which is at first set in vibration in any manner whatever between its extremities. We may apply it with some modifications to the shock of a perfectly free bar, either in motion or at rest. We find in this case that the compression produced at one extremity of the bar is not transmitted instantaneously to the other extremity. A certain time is required for this compression to have reached the same degree there. This time depends upon two elements, the density of the matter and the stiffness of the springs, taking the latter for the state in which they are in the bar before the shock. The velocity of transmission of the compressions is proportional to the square root of the ratio of the stiffness to the density. The sense of this result agrees with what we may foresee, for the greater the stiffness, the less will the particles have to be displaced with respect to one another to give rise to a certain force, and the less time will be required to produce this displacement. We perceive also that the greater the mass of the particles subjected to the force of the spring, the less rapidly the disturbance takes place. It is therefore easy to remember in what sense the influence of stiffness and density makes itself felt upon the rapidity of the communication of motion in a series of material particles.
+
+The force which acts at the extremity of the bar in the case of ordinary shocks does not act long. It promptly attains its maximum, then it decreases and afterwards ceases to act. The compressions of the several
+
+#### [Page 99](paper.pdf#page=111)
+
+contiguous springs will also attain in turn a maximum which will be transmitted to the extremity of the bar at the end of a certain time. The known analysis of the problem of the communication of motion in the series of points which we are considering shows that, to a certain degree of approximation, so long as the disturbances are scarcely sensible, the velocity of communication of the compression does not depend upon the manner in which the first spring has been compressed. This compression may have been effected more promptly and with a greater force without its being communicated any more rapidly on that account. The velocity of this communication never depends upon anything but the nature of the springs and the mass of the points, that is to say, upon the mechanical constitution of the matter composing the linear body.
+
+If we construct above the material line a curve having for its ordinate the degree of compression at each point of the line, this variable curve will first spring up at the point struck, rising there so long as the compression goes on increasing, and at the same time extending along the bar in such a manner that its leading point advances with a velocity which will be that of the transmission of motion. As this velocity is always the same in the same body, the curve will be the more inclined the less time the first compression produced by the shock has taken to increase. When this first compression decreases, the curve will sink at the origin, and its highest point will begin to advance in the body, still with the velocity of transmission.
+
+Whatever the form of the curve, there will be, from the beginning of the shock, a longer or shorter interval during which its ordinate, that is to say, the compression, will be greatest at the first point struck and will go on decreasing as we advance along the bar. In fact, so long as the particles set in vibration receive increments or decrements of velocity in the same sense as the first one which is struck, each of these particles must be subjected to a force directed also in the same sense as the first. And as this force is that which results from the excess of compression of one spring over the next, this excess must remain in the same sense, and thus the compressions must go on decreasing as we advance in the body. We cannot in general foresee how long this state of things will subsist, but it is nevertheless quite
+
+#### [Page 100](paper.pdf#page=112)
+
+useful to know that it obtains for a longer or shorter time at the beginning of the shock.
+
+If instead of producing a shock upon the bar, that is to say, of acting upon it with a great force increasing very rapidly, we were to produce upon its extremity a force increasing rather slowly, the transmission being still as rapid, there would be less difference between the various states of compression, so that if the extremity of the bar pushes another body, we may suppose without sensible error that it will do so with a force equal to that applied to its other extremity. But we must not lose sight of the fact that this equality at the same instant between the forces produced at the two extremities is a final state of stability which supposes a certain permanence in the action of the driving force. As soon as the latter changes rapidly, the other is far from following it instantaneously in its changes. It is for this reason that in questions of motion, when shocks occur, we must not always apply the statical principle that a force acting upon a solid body may be transferred to any point whatever of its line of action.
+
+If we designate by $\int P\,ds$ the work due to the driving force applied at one extremity of the bar, by $\int P'\,ds'$ that due to the resistant force applied at the other extremity, if we represent by $V$ the velocity of the center of gravity of the bar, by $v$ the relative velocities of its different points with respect to this center, by $p$ the weights of the several points, and finally by $\Sigma\int R\,dr$ the sum of the quantities of resistant work due to the approaches or separations of the points with respect to one another from the beginning of their vibration, we shall have, by virtue of the equation of living forces,
+
+$$
+\int P\,ds=\int P'\,ds'+\Sigma\!\int R\,dr
+ +\frac{V^2}{2g}\,\Sigma p+\Sigma\frac{pv^2}{2g}.
+$$
+
+The term $\Sigma\int R\,dr$ being essentially positive, as we remarked in Article (35), it follows that the driving work $\int P\,ds$ would be equal to the resistant work $\int P'\,ds'$, which also measures that which may be transmitted, only if we had $V=0$, $v=0$, and $\Sigma\int R\,dr$ were zero, that is to say, only if the body were elastic and had returned to its primitive state, without any velocity, either common or relative.
+
+This explains how, when very long bars are employed
+
+#### [Page 101](paper.pdf#page=113)
+
+to transmit a small quantity of work, a great part of it is lost when vibrations have been produced which persist in them.
+
+**(66)** Although in machines we have not to consider the shock of two isolated bodies, that is to say, of bodies which are not in contact with many others, it will nevertheless be of some use to say a word on this phenomenon, in order that it may be viewed in its true light.
+
+Let us suppose, then, that two spherical bodies having only motions of translation along the same line come into collision. Let us designate by $P$ and $P'$ the weights of these bodies, by $V_0$ and $V'_0$ the velocities of their centers of gravity before the shock, and by $V$ and $V'$ the same velocities after the shock, by $v$ and $v'$ the velocities of the different points composing them with respect to axes of constant directions passing through their centers of gravity, velocities which will be zero before the shock has produced any vibration. Let us represent by $\Sigma\int R\,dr$, $\Sigma\int R'\,dr'$ the quantities of work due to the compressions or extensions which take place in these bodies. After the shock, if vibration still takes place, the living force which existed before the shock must be divided between the resistant work absorbed by the compressions or extensions and the sum of the living forces remaining to the different points of the two bodies. By virtue of the theorem which we demonstrated in Article (53), this remaining living force is itself composed of two parts, that which we should have by concentrating the masses of each body at its center of gravity, and that which we should obtain by taking account only of the velocities relative to these centers of gravity. Thus we shall always have the equation
+
+$$
+\frac{PV_0^2}{2g}+\frac{P'{V'_0}^2}{2g}
+ =\frac{PV^2}{2g}+\frac{P'V'^2}{2g}
+ +\Sigma\frac{pv^2}{2g}+\Sigma\frac{p'v'^2}{2g}
+ +\Sigma\!\int R\,dr+\Sigma\!\int R'\,dr'.
+$$
+
+As reactions cannot develop a driving work which exceeds the resistant work they at first produced, the quantities $\Sigma\int R\,dr$, $\Sigma\int R'\,dr'$, entered as resistant work in this equation, are essentially positive. The same is true of the terms $\Sigma\dfrac{pv^2}{2g}$ and $\Sigma\dfrac{p'v'^2}{2g}$. Thus we can have the equality
+
+$$
+\frac{PV_0^2}{2g}+\frac{P'{V'_0}^2}{2g}
+ =\frac{PV^2}{2g}+\frac{P'V'^2}{2g},
+$$
+
+only when there are no longer either compressions, or extensions, or velocities
+
+#### [Page 102](paper.pdf#page=114)
+
+relative to one another in the bodies. We know by the principles of Mechanics that, once the bodies have separated, the velocities $V$ and $V'$ of the centers of gravity can no longer vary. Hence, if at the moment of separation there still exists some vibration, there can never again be equality between the quantities $\dfrac{Pv_0^2+P'{v'_0}^2}{2g}$ and $\dfrac{Pv^2+P'v'^2}{2g}$. That is to say, taking only the velocities of the centers of gravity to evaluate the sum of the living forces, we shall find it smaller after the shock than before it, although each body is nevertheless composed of material particles between which there are perfectly elastic reactions. Thus the circumstance ordinarily presented as a consequence of elasticity is conditional upon there being no vibration whatever left in the bodies at their separation. Experience, on the one hand, shows that this is not what ordinarily happens. On the other hand, calculation establishes that even for the simplest forms vibrations may remain after the shock.
+
+M. Cauchy, member of the Academy of Sciences, has been so good as to treat, at my request, the problem of the shock of two cylindrical bars of very small diameter, taking account of the lateral dilatation which accompanies compression. Here are the results which he has found, always supposing the disturbances very small in comparison with the distance between the points.
+
+When two bars of the same nature moving in a straight line in the direction of their lengths advance to meet one another with equal velocities, if these bars have the same length, there is no vibration left at the moment of separation. The centers of gravity then resume velocities equal and opposite to those which they had before the shock. But if these bars are no longer equal in length, or are no longer of the same nature, then at the moment of separation there still remains, either in one of the bars or in both, a vibration which absorbs a certain portion of the living force that existed before the shock, so that after the shock we no longer find this living force on taking account only of the velocities of the centers of gravity. For two bars of the same nature, but one of which should be twice the length of the other, the vibrations which persist after the shock absorb, according to M. Cauchy, three quarters of the living force.
+
+Although, in the shock of the ivory balls used in billiards,
+
+#### [Page 103](paper.pdf#page=115)
+
+we observe to a fair degree of approximation the conservation of living force in the velocities of the centers of gravity when the motions of rotation are scarcely sensible, yet there is reason to believe that the vibrations have not ceased quite so completely at their separation as in two equal and very slender bars. Thus, for spheres of greater extent and of a nature less favorable to the rapid communication of compressions, the portion of living force transformed into vibration becoming more sensible, we should no longer observe so close an approximation to the conservation of living forces in the velocities of the centers of gravity.
+
+**(67)** Hitherto the elasticity of a ball has most commonly been defined by saying that it is perfectly elastic when, after striking a fixed or movable plane perpendicularly, it resumes in the contrary sense a velocity relative to this plane equal to the relative velocity with which it came to strike it, or again by saying that two balls are perfectly elastic when the velocity which each loses or gains by the effect of their shock becomes double what it would be if there were no elasticity. These definitions have the inconvenience of attributing to bodies the property of always producing certain phenomena of motion which nevertheless depend quite as much upon the circumstances of the shock and the dimensions of the bodies as upon the nature of their mechanical constitution. It is therefore much more suitable to define elasticity as we have done in Article (60). In this manner it remains a constant property of the constitution of certain bodies, which produces in shock various circumstances of which we can always give an account. To suppose that after the shock of two bodies endowed with perfect elasticity in their molecular reactions each resumes in the contrary sense a relative velocity equal to that of the shock is to admit a determinate distribution of the living force which, most often, is not that which takes place. Elasticity, as we have defined it, implies only the possibility of finding again after the shock, as much in living force as in compressions or extensions, all the work which we had before. But it determines nothing as to the distribution of this work, which may be divided in an infinity of different ways.
+
+For example, if a perfectly elastic ball falls against a horizontal plane bounding a solid body likewise perfectly elastic, it will not on that account rise again to the height from which
+
+#### [Page 104](paper.pdf#page=116)
+
+it fell, because, on the one hand, its parts may still be in vibration at the moment it quits the plane, and because, on the other hand, the plane and the ground which supports it will certainly be so, and will thus absorb a portion of the living force possessed by the striking body.
+
+Two circumstances, however, may favor the height to which the ball rises again after striking the plane, and thus contribute to giving the results supposed in the definition of elasticity as it has hitherto been given. We saw in Article (37) that when there were no sensible velocities in the compression of several springs in a straight line, the work or the living force was absorbed in greater quantity by the least stiff springs. Although we do not yet know by calculation what may happen in the shock of a ball against a plane surface of the ground when these two bodies are of different natures, we nevertheless conceive that stiffness must have an influence in this more complicated phenomenon as in that of the slow compression of different linear bodies. It is to be believed that of the two portions of living force employed after the shock, the one in the ball and the other in the plane, the latter will be smaller when the plane has greater stiffness. On the other hand, the more rapidly the motion is transmitted in the ball, that is to say, the greater the stiffness of the matter in comparison with its density, or again the smaller the extent of the ball, the less vibration should remain in it when it quits the plane. We conceive, therefore, that the circumstances of the shock may be such that the ball rises higher without either the body or the plane having on that account a more perfect elasticity in its constituent parts.
+
+In the game of billiards, if a ball were made to strike a wooden rail without a cushion, however elastic this wood might be, the ball on quitting the rail would not resume the velocity of translation which it had before the shock. This would be due to the vibration of the rail absorbing too great a portion of the living force. But if between the wooden rail and the ball we interpose a spring much less stiff than the wood and the ball, it will absorb in being compressed the greater part of the living force, diminishing that which would be transmitted to the wood of the rail and that which would set the ball in vibration. This spring will then restore almost all the living force which it has absorbed, and as the wood resists displacement, that is to say, has a great absolute stiffness,
+
+#### [Page 105](paper.pdf#page=117)
+
+while the ball recedes freely, the latter will recover almost the whole of the living force by itself, just as in a cannon the ball takes almost the whole living force of the compressed gas.
+
+It is thus that the comparative stiffness of the bodies which strike one another influences the results of the shock quite as much as a more or less perfect elasticity in the molecular reactions.
+
+Some authors, thinking to approach the results of experience more closely, have admitted an imperfect elasticity capable of restoring a determinate portion of the relative velocity lost in the shock. But this supposition cannot furnish results approaching the true phenomenon more nearly. In fact, even if we knew that the molecular reactions can restore only a determinate portion of the work employed in the deformation, or if we had observed that the balls which strike one another can be sent back by a certain fixed plane with a velocity which should be half, for example, the velocity of the shock, we should be no farther advanced in finding the portions of their relative velocities which they will resume after having struck one another, since these portions will depend besides upon the ratios which exist between their stiffnesses and between their dimensions.
+
+**(68)** What we have just said here is only a sketch, intended to present shock from the point of view best fitted to embrace all the circumstances which applications present. The true mathematical theory, as regards the distribution of work in shock, still remains to be established. The question is analogous to that of the distribution of heat. It differs from it, however, in that for heat we set out from the differential law of its progress given by experiment, whereas here, as experiments do not appear practicable, we should be obliged to go farther back and deduce this law itself from preliminary considerations.
+
+Two very useful applications are connected with these researches upon the internal motion of bodies, the strength of structures and the economy of work in machines. As regards strength, it does not suffice to follow the work in its course. We must further seek one of its elements, namely, the extensions produced, in order to ascertain whether at certain points they do not attain the degree which produces rupture (\*).
+
+*Note* (\*) The distribution of pressures and extensions in the equilibrium of solid bodies
+
+#### [Page 106](paper.pdf#page=118)
+
+But in many cases in which there is no fear of rupture, it would still be very useful to know merely the course of the work in assemblages of bodies, in order to judge of the arrangements which favor or oppose the passage of work to this or that part of the bodies, and to recognize what influences its conservation in the form of motion common to the whole of certain bodies or of compression common to the whole of them.
+
+**(69)** The quantity which it would appear we ought to bring into view in these questions is the work at each point of the body set in vibration. Although we do not treat these questions here, we believe we ought to speak of this quantity, because it may be useful in stating various results of experiment. Here is how we may define the work at a point. When a body is set in vibration, there result compressions or extensions and velocities. If we calculate the living forces resulting from these velocities for a certain finite element of the body, and add to them the quantities of work necessary to produce the compressions or extensions which exist in this same element, we shall have a sum which will be the total work that would be necessary to put this element into the state of motion and of compression or extension in which it is. The same sum would likewise express the available work which may be transmitted by this element, supposing it elastic, before it has neither velocity nor compression nor extension left. We may compare this work with the volume of the element and shall have a certain ratio. Passing to the limit of smallness of the element, this ratio will become what we may call the work at the point to which the element has been reduced. This quantity will serve
+
+*Note continued* is a question which also remains to be treated in general. It likewise concerns the strength of structures, for we ought to aim at avoiding inequalities in this distribution. As soon as the extension at some point of a body has exceeded the limit of strength, rupture begins, and as it changes the conditions at the boundaries it occasions other inequalities of extension which often carry farther the rupture begun. It is not merely by increasing the dimensions of solid bodies and those of the sections along which we presume that rupture will take place that we give strength to a structure, it is also by avoiding inequalities in the extensions. This is often attained by the conditions at the boundaries, that is to say, by the form of the bodies, by the choice of the points at which the external forces are applied to them, and finally and above all by the homogeneity of the materials intended to sustain efforts.
+
+#### [Page 107](paper.pdf#page=119)
+
+as coefficient of the element of volume to give the work of this element. To deduce next, from the knowledge of this quantity, the total work which has been necessary to put a certain portion of the body into the state in which it is at a given instant, it will suffice to integrate this quantity precisely as we integrate the density to obtain the mass.
+
+**(70)** To give an idea of the kind of questions which these considerations present, let us suppose that a bell is struck by a clapper. The driving work communicated to the latter will be distributed after the shock between the bell and the clapper. It will then immediately extend, on the one hand to the surrounding air, and on the other to the supports of the bell, to spread afterwards into the interior of the earth. We may therefore ask what circumstances influence the conservation of the work in the bell, or its greater propagation in the air and in the supports of the bell. This kind of shock is also well fitted to make us perceive that the perfect elasticity of the bell and of the clapper cannot in this case present any of the circumstances attributed to it according to ordinary notions. Never can the living force of the clapper and of the bell, especially when evaluated without regard to the vibrations, remain the same, first because it does not alone constitute the work contained in these bodies, and next because the surrounding air and the supports continuing to receive a portion of this work, it can only go on diminishing. Thus we must not attribute the extinction of work in certain bodies solely to a defect of elasticity, but also to the contacts which they necessarily have with other bodies, to which the work is communicated over so great an extent that it soon becomes insensible.
+
+**(71)** Everything leads us to believe that the work lost by deformations exceeding the limits of elasticity in the bodies which ordinarily compose or surround a machine is never more than a trifle in comparison with that which is lost by communication. In fact, as these deformations must entail an alteration in the constitution of the bodies, this alteration would have to be without end to produce a continual loss. This is not what we observe, since the bodies we employ are neither deformed nor destroyed until after very long use.
+
+This remark applies above all to friction. How much work does it not cause to be lost before it has produced upon the materials of a
+
+#### [Page 108](paper.pdf#page=120)
+
+machine a wear which a workman might have effected with very little work! The greater part of the losses must therefore be due to a communication of vibration. This becomes very sensible in certain cases in which friction is accompanied by a noise or a sound which makes these vibrations manifest, while the bodies are not sensibly worn. Thus in stringed instruments the work absorbed by the friction of the bow produces very little wear, and almost the whole of it is transmitted in vibrations of the surrounding air. We conceive that vibrations are likewise produced in other cases, although by the arrangement of the bodies they become less sensible to the ear, either because the work is propagated more in the masses which support the rubbing bodies and much less in the surrounding air, or because the waves in the air are no longer of an order suitable for producing sound.
+
+In rolling friction the work absorbed, which in general is very little indeed, produces but few sensible vibrations also. We may nevertheless conceive that what it causes to be lost is due to the vibrations produced by the compressions which take place in those parts of the bodies where contact is successively made. To this there may sometimes be added a loss due to the crushing of the particles in contact, whether they form part of the very bodies which roll upon one another or whether they form merely a deposit upon their surfaces.
+
+**(72)** As soon as we can ascertain by observation that the ground surrounding a machine is set in vibration during the whole time the machine is in motion, we may conclude that there is continually a loss of work. For the ground being nowhere perfectly invariable, one part cannot be set in vibration without the vibrations extending promptly to the surrounding masses and being propagated from point to point into the interior of the earth. Vibrations can therefore persist with the same intensity in a limited space, however elastic it may be, only in so far as a source makes good what spreads into the surrounding bodies. It is in this respect with work as with heat. We cannot maintain in bodies a temperature higher than it would naturally have been, that is to say, than it is in the surrounding bodies, without a source restoring what is continually lost by indefinite propagation.
+
+These considerations might sometimes serve to judge approximately, when we have no other more exact means, whether in one
+
+#### [Page 109](paper.pdf#page=121)
+
+circumstance there is a greater loss of work than in another. For if we succeed in introducing a little precision into the observation of vibrations, it will suffice to compare them with those produced by quantities of work which are known, and to be able to judge whether they are stronger or weaker, in order to compare also the corresponding losses of work. In thus endeavoring to observe the vibrations transmitted to the same ground when different carriages roll over the pavement, I have found them to agree fairly well with the work of the horses, which is employed, one may say, in its entirety in producing these vibrations. Thus the carriage for which the work was greatest produced at the same distance vibrations more sensible to the eye. To observe them I made use of the waves formed on the surface of still water. They are very perceptible in houses near the place where the carriages pass, when one looks by reflection at distant objects under a very obtuse angle. I have also tried to compare in the same manner the work lost in vibrations communicated to the ground in the shock of a sheet of water against the floats of a large hydraulic wheel with that which results from the passage of a carriage over a pavement. As the carriage drawn at full load by one horse produced at the surface of the ground, four meters from the wheels, a vibration no stronger than that observed at the same distance from the supports of the hydraulic wheel, we might regard the losses by shock in this wheel as very nearly equal to the work produced by one horse.
+
+Although such observations may sometimes be of some use, we must nevertheless not place too much confidence in this means of estimating losses of work. In the first place it is difficult to judge vibrations by comparison. How can we say precisely, except in extreme cases, what distinguishes those corresponding to the greatest losses of work? Besides, to establish this comparison at different places, the ground must be composed in the same manner, and as we ascertain the vibration only at the surface, we must further have reason to think that in both cases the vertical and horizontal propagations remain in very nearly the same ratio. The relation between what we can observe in the vibrations and the work consumed in maintaining them depends upon too many different elements for us not to run the risk of being mistaken in concluding from the one to the other. If, for example, we wished to deduce from observation of the vibrations of the air the greater or less quantity of
+
+#### [Page 110](paper.pdf#page=122)
+
+work employed in producing them, we could draw no conclusion except within the same order of vibrations. Thus, although we are sure that when one and the same bell, consequently giving the same note, makes itself heard more loudly at the same distance, it has received more work to set it in vibration, we could no longer make a similar comparison for bells which should give different notes. This distinction has its analogies in the vibrations of the ground. There can in general be no means of comparing vibrations. Some may become insensible at the surface of the ground by being propagated almost vertically, others may be inappreciable to the eye or the ear and yet consume more work. If, therefore, we can affirm that there is a flow of work when the vibrations are sensible, we cannot assert that there is none whenever we observe no vibrations or they appear scarcely sensible.
+
+The only certain conclusions which we can always draw from considerations on the small motions of the ground are those which rest solely upon the principle of the transmission of work. It is these that we must not lose sight of. Thus we can always assert that if the bodies which compose and surround a machine, and which are intended not to change their form, remain in a state of stability with respect to the magnitudes, the positions and the directions of the forces which solicit them, there will be no work lost. We may also be certain that when we know within what limits the forces to which these bodies will be subjected will vary, then by making the bodies sufficiently stiff for the variations of force to be unable sensibly to set in vibration the points at which the forces are applied, we shall lose no appreciable quantity of work.
+
+In the first chapter we compared the transmission of work by means of machines to that of a fluid. Pursuing this analogy, when we take account of the vibrations of bodies, a machine, instead of conducting the work perfectly and bringing it in its entirety to the place where it is wanted, allows part of it to be lost in the surrounding bodies. We may compare it in this respect to a canal which allows a part of the liquid it is intended to conduct to pass through its walls. Many circumstances present themselves in which this comparison brings out clearly consequences which would not come so readily to mind without the notions which it furnishes. Thus we perceive at once that a steam
+
+#### [Page 111](paper.pdf#page=123)
+
+engine placed upon invariable ground would furnish more work for the useful effect than one placed upon a boat which it should cause to oscillate at every stroke of the piston. A clock which should set its supports in vibration by its oscillations would give less work to keep the escapement and the pendulum going during the whole unwinding of the spring than one whose supports should preserve their immobility.
+
+**(73)** Although it is already useful to be able thus to recognize that there is a loss of work in a machine, this does not suffice when we have to calculate its effect. We then require estimates, or at least limits, for these losses. The principles of rational Mechanics suffice to find these limits approximately in some simple shocks, which are very nearly the only ones we have to consider in practice. They are those of two systems of rotation against one another, as when a hammer is moved by cams, or of a system of rotation against a system of translation, as in the action of cams against stamps, or finally of two systems of translation, as in reciprocating motions.
+
+To find in these shocks a limit to the loss of work, we must seek that which would take place if there were no elasticity in the molecular reactions, or, what amounts to the same thing and is more conformable to reality, that which would result from the following supposition, namely, that at the moment when the vibrations, after having spread into the surrounding bodies, have become insensible in the striking bodies, and when we may then regard these bodies as having become invariable again in their parts, they are still touching one another, or that at least their velocities differ little from what they would be upon this hypothesis. Then, as these velocities in the two systems assume determinate relations and we can express them by means of one among them, a single equation suffices to find the motion, and consequently to find the loss of living force or of work. Here is how we obtain this equation by the aid of the principles which we have recalled (Articles 9 and 10).
+
+To fix our ideas, let us occupy ourselves at first solely with the shock of two systems of rotation, for example, of cams against a hammer. These two systems will each have their journals resting upon bearings.
+
+During the shock the bodies must be considered solely as
+
+#### [Page 112](paper.pdf#page=124)
+
+assemblages of free material points which will be subjected only to forces of mutual attraction or repulsion, including those which arise between the points in contact during the shock. Adding to these forces the pressures upon the journals, and establishing the equivalence between all these forces and those which we have called total, which here are merely the resultants of the former, we shall have the equations of motion. Each may be furnished by the principle of virtual velocities, and will consequently be of the form
+
+$$
+\Sigma m\left(\frac{d^2x}{dt^2}\,\delta x+
+ \frac{d^2y}{dt^2}\,\delta y+\frac{d^2z}{dt^2}\,\delta z\right)
+ =\Sigma(X\delta x+Y\delta y+Z\delta z),
+$$
+
+$x$, $y$, $z$ being the coordinates of the moving points, $X$, $Y$, $Z$ the projections of the forces upon the coordinate axes, and $\delta x$, $\delta y$, $\delta z$ the projections of the virtual velocities upon the same axes. We shall seek to deduce from this formula, by the choice of the virtual velocities, an equation into which the unknown forces $X$, $Y$, $Z$ developed by the shock do not enter.
+
+The points being free, the virtual velocities may be any velocities whatever. We may therefore take at each instant those which might be given to these points if the bodies were to resume a perfect solidity without ceasing to be in contact. These are what we might call the velocities of solidification and of juxtaposition of the two systems. Let us see first what becomes of the first member of the preceding equation on introducing into it this choice of virtual velocities.
+
+Designating by $\theta$ and $\theta'$ the angles described in the virtual motion by each of the two systems which have become invariable in form, by $x$, $y$, $z$ the coordinates of the points composing the first system, taking its axis of rotation for the axis of $z$, and similarly by $x'$, $y'$, $z'$ the coordinates of the points of the second system, referred also to its axis of rotation as the axis of $z'$, and finally by $r$ and $r'$ the distances of any point of each of the systems from its axis of rotation, we shall have
+
+$$
+\begin{aligned}
+ \text{For the 1st system}\quad &x=r\cos\theta,\quad &y=r\sin\theta,\\
+ \text{For the 2nd system}\quad &x'=r'\cos\theta',\quad &y'=r'\sin\theta'.
+\end{aligned}
+$$
+
+As the virtual velocities result from a motion for which the moving points are supposed to form two solid bodies, the radii $r$
+
+#### [Page 113](paper.pdf#page=125)
+
+and $r'$ will be constant, as will the ordinates $z$ and $z'$. We shall therefore have, for these virtual velocities,
+
+$$
+\begin{aligned}
+ \delta x&=-y\delta\theta,& \delta y&=x\delta\theta,& \delta z&=0,\\
+ \delta x'&=\phantom{-}y'\delta\theta',& \delta y'&=x'\delta\theta',& \delta z'&=0.
+\end{aligned}
+$$
+
+Substituting in the first member of the equation above, and placing in different terms what relates to each of the two systems, the hammer and the cams, we shall have
+
+$$
+\begin{aligned}
+ &\delta\theta\Sigma m\left(\frac{d^2y}{dt^2}\,x-\frac{d^2x}{dt^2}\,y\right)
+ +\delta\theta'\Sigma m'\left(\frac{d^2y'}{dt^2}\,x'-\frac{d^2x'}{dt^2}\,y'\right)\\
+ &\hspace{24mm}=\Sigma(X\delta x+Y\delta y+Z\delta z).
+\end{aligned}
+$$
+
+Here $x$, $y$, $z$, $x'$, $y'$, $z'$ still represent the coordinates of the material points of the two systems while the shock sets them in vibration.
+
+We shall see that the second member $\Sigma m(X\delta x+Y\delta y+Z\delta z)$ is zero at every instant if we neglect friction. It is composed of the elements of the virtual work of the forces at the contact, of those of the mutual actions, and of those of the pressures upon the journals. The elements of virtual work of the forces at the contact are zero. In fact, the projections of the virtual velocities upon the directions of these forces, which are normal to the surfaces in contact, are equal, since these projections are the normal velocities of the points in contact in two systems which we suppose solid and pushing one another. The forces of compression are equal and opposite. The elements of virtual work are therefore equal and of contrary signs, and consequently destroy one another. It is the same, and for entirely analogous reasons, with the elements of virtual work of the mutual attractions and repulsions. For the virtual velocities, being those of an assemblage supposed solid, must be equal for any two points whatever when projected upon the line which joins them, and as the forces acting upon neighboring points are equal and opposite, the elements of virtual work destroy one another. Finally, as for those of the pressures sustained by the journals, these again are zero. In fact, as we leave friction out of account, these pressures will be normal to the journals, and always perpendicular to the virtual velocities of the points at which they are applied, since these can only slide tangentially to the journals. Thus we have
+
+$$
+\delta\theta\Sigma m\left(\frac{d^2y}{dt^2}\,x-\frac{d^2x}{dt^2}\,y\right)
+ +\delta\theta'\Sigma m\left(\frac{d^2y'}{dt^2}\,x'-\frac{d^2x'}{dt^2}\,y'\right)=0.
+$$
+
+#### [Page 114](paper.pdf#page=126)
+
+We may eliminate the virtual angular velocities $\delta\theta$ and $\delta\theta'$ by remarking that, as the two systems must be in contact in the virtual motion we have chosen, the virtual velocities of the points which touch one another, projected upon the normal, must be equal. Now, if $r$ and $r'$ are the radii which go to the point of contact, the virtual velocities will be $r\,\dfrac{\delta\theta}{dt}$, $r'\,\dfrac{\delta\theta'}{dt}$, and if we designate by $p$ and $p'$ the perpendiculars let fall from the axes of rotation upon this normal, the cosines of the angles which the velocities make with this same normal will be $\dfrac{p}{r}$, $\dfrac{p'}{r'}$, so that we shall have
+
+$$
+p\delta\theta=p'\delta\theta'.
+$$
+
+Substituting in the preceding equation and suppressing the common factor $\delta\theta$, we shall find
+
+$$
+p'\Sigma m\left(\frac{d^2y}{dt^2}\,x-\frac{d^2x}{dt^2}\,y\right)
+ +p\Sigma m\left(\frac{d^2y'}{dt^2}\,x'-\frac{d^2x'}{dt^2}\,y'\right)=0.
+$$
+
+This equation holding throughout the duration of the shock, we may integrate it with respect to the time, beginning the integrals with the shock and ending them at the instant when we suppose the vibrations to have ceased and the systems to move like two solid bodies pushing one another. Let us remark that, as the bodies change their position little during this time, the perpendiculars $p$ and $p'$ will vary very little. We may therefore regard them as constants in the integration. Designating by $x_0$, $y_0$, $x'_0$, $y'_0$ the coordinates which relate to the beginning of the shock, and by $x_1$, $y_1$, $x'_1$, $y'_1$ those which relate to the end of the shock, we shall have, on integrating,
+
+$$
+\begin{aligned}
+ &p'\Sigma m\left(\frac{dy_1}{dt}\,x_1-\frac{dx_1}{dt}\,y_1\right)
+ +p\Sigma m\left(\frac{dy'_1}{dt}\,x'_1-\frac{dx'_1}{dt}\,y'_1\right)\\
+ &{}-p'\Sigma\left(\frac{dy_0}{dt}\,x_0-\frac{dx_0}{dt}\,y_0\right)
+ -p\Sigma m\left(\frac{dy'_0}{dt}\,x'_0-\frac{dx'_0}{dt}\,y'_0\right)=0.
+\end{aligned}
+$$
+
+Here $\dfrac{dy_1}{dt}$, $\dfrac{dy_0}{dt}$, etc., are actual velocities in the motion which takes place at the two extreme instants of the integration, that is to say, before and after the shock.
+
+This equation will give us the angular velocity of one of the systems after the shock when we have left in it only this one quantity as an
+
+#### [Page 115](paper.pdf#page=127)
+
+unknown. For this purpose we shall designate by $\theta_0$ and $\theta'_0$ the actual angles described by the systems of rotation before the shock, and by $\theta_1$ and $\theta'_1$ the analogous angles after the shock. We shall still represent by $r$ and $r'$ the distances of the points from the fixed axes, which do not change sensibly during the shock. We shall have, for the 1st system,
+
+$$
+x_0=r\cos\theta_0,\quad y_0=r\sin\theta_0,\quad
+ x_1=r\cos\theta_1,\quad y_1=r\sin\theta_1,
+$$
+
+and for the 2nd system, entirely similar relations.
+
+Moreover, as the velocities which enter into the equation of motion we have just obtained are taken before the shock and after the shock, when there are no vibrations, the radii $r$ will be constant when we differentiate to express these velocities, and we shall have, for the 1st system,
+
+$$
+\begin{aligned}
+ \frac{dx_0}{dt}&=-r\sin\theta\,\frac{d\theta_0}{dt},&
+ \frac{dy_0}{dt}&=r\cos\theta_0\,\frac{d\theta_0}{dt},\\
+ \frac{dx_1}{dt}&=-r\sin\theta_1\,\frac{d\theta_1}{dt},&
+ \frac{dy_1}{dt}&=r\cos\theta_1\,\frac{d\theta_1}{dt},
+\end{aligned}
+$$
+
+and for the second, entirely similar relations.
+
+Putting everything back into polar coordinates in the equation of motion, and remarking that the angular velocities $\dfrac{d\theta_0}{dt}$, $\dfrac{d\theta_1}{dt}$, $\dfrac{d\theta'_0}{dt}$, $\dfrac{d\theta'_1}{dt}$ are common to all the points of each of the two systems, we shall find
+
+$$
+p'\frac{d\theta_1}{dt}\,\Sigma mr^2+p\frac{d\theta'_1}{dt}\,\Sigma mr'^2
+ -p'\frac{d\theta_0}{dt}\,\Sigma mr^2-p\frac{d\theta'_0}{dt}\,\Sigma mr'^2=0.
+$$
+
+As in practice there is ordinarily one of the systems of rotation which has no motion before the shock, we shall suppose, for simplicity, that $\dfrac{d\theta'_0}{dt}=0$, which will reduce this equation to
+
+$$
+p'\frac{d\theta_1}{dt}\,\Sigma mr^2+p\frac{d\theta'_1}{dt}\,\Sigma mr'^2
+ -p'\frac{d\theta_0}{dt}\,\Sigma mr^2=0.
+$$
+
+Let us recollect that the actual angular velocities $\dfrac{d\theta_1}{dt}$, $\dfrac{d\theta'_1}{dt}$ relate to the instant when the systems push one another and have again become perfectly solid. The velocities of the points of contact must therefore be equal in the direction of the normal. Thus we have
+
+#### [Page 116](paper.pdf#page=128)
+
+$p\,\dfrac{d\theta_1}{dt}=p'\,\dfrac{d\theta'_1}{dt}$. Substituting in the equation above, and representing for brevity by $k$ and $k'$ the moments of inertia $\Sigma mr^2$ and $\Sigma mr'^2$ of the system which forms the cams and of that which forms the hammer, we shall have, on dividing throughout by $p'$,
+
+$$
+\frac{d\theta_1}{dt}\left\{k+\frac{p^2k'}{p'^2}\right\}
+ =k\frac{d\theta_0}{dt}.
+$$
+
+Such is the equation which gives the angular velocity $\dfrac{d\theta_1}{dt}$ of the shaft which carries the cams as a function of $\dfrac{d\theta_0}{dt}$, that is to say, of that which this shaft had before the shock. It supposes that the hammer is at rest at the instant when the shock begins. We might easily form an entirely analogous one for the case in which the latter should be in motion, but it has appeared to us useless to dwell upon this case, which is not the one required in applications.
+
+**(74)** To find now the loss of work or of living force sustained by the two systems, it suffices to subtract from that which they possessed before the shock that which they have retained after it. This loss will therefore be
+
+$$
+\frac{k}{2}\left(\frac{d\theta_0}{dt}\right)^2
+ -\frac{k}{2}\left(\frac{d\theta_1}{dt}\right)^2
+ -\frac{k'}{2}\left(\frac{d\theta'_1}{dt}\right)^2.
+$$
+
+Substituting for $\dfrac{d\theta'_1}{dt}$ the value $\dfrac{p\,d\theta_1}{p'\,dt}$, and for $\dfrac{d\theta_1}{dt}$ the expression drawn from the equation above, we find
+
+$$
+\frac{k}{2}\left(\frac{d\theta_0}{dt}\right)^2
+ \left\{\frac{\dfrac{p^2}{p'^2}\,k'}{k+\dfrac{p^2}{p'^2}\,k'}\right\}.
+$$
+
+Thus the work lost is to the work possessed before the shock by the shaft which carries the cams as $\dfrac{p^2}{p'^2}\,k'$ is to $k+\dfrac{p^2}{p'^2}\,k'$.
+
+It would be easy to repeat entirely analogous calculations for the case in which each of the systems which strike one another should be connected by gearing with other systems of rotation. If we designate by $k_1$ and $k_2$ the moments of inertia of two systems which drive the shaft carrying the cams, and by $\pi$, $p_1$, and $\pi_1$, $p_2$, the perpendiculars let fall from the axes of rotation upon the normals at the two new contacts, if we represent by $k''$
+
+#### [Page 117](paper.pdf#page=129)
+
+the moment of inertia of a system likewise connected with the hammer, by $\pi'$ and $p''$ the analogous perpendiculars for the new contact, we should find that to have the loss of work in the shock it suffices to replace in the preceding result $k$ and $k'$ by $k+\dfrac{\pi^2}{p_1^2}\,k_1+\dfrac{\pi_1^2\pi^2}{p_2^2p_1^2}\,k_2$ and by $k'+\dfrac{\pi'^2}{p''^2}\,k''$.
+
+If we conceive that the two assemblages of systems of rotation assume any motion whatever, the one driving the other, starting from the position in which they are at the moment of the shock, the coefficients by which half the square of the angular velocity of the system carrying the cams should be multiplied to give in this motion the living force of one of the assemblages, and the living force of both together, will be nothing else than the quantities which in the formula previously found must replace $\dfrac{p^2}{p'^2}\,k'$ and $k+\dfrac{p^2}{p'}\,k'$. Thus we may say, always upon the hypotheses we have made, that *in the shock of two assemblages of systems of rotation, one of which is at rest before the shock, if we conceive a fictitious motion of the two assemblages, supposing the one to drive the other, the work lost will be to the work possessed before the shock in the ratio of the fictitious living force of the assemblage at rest before the shock to the fictitious living force of the two assemblages.*
+
+If the fictitious living force relating to the assemblage in motion before the shock is very great in comparison with that of the other assemblage at first at rest, it is easy to see that *the loss of work will be sensibly equal to the fictitious living force which this second assemblage would have if it were driven by the other with the velocity which the latter has before the shock.*
+
+With a little attention it will readily be seen that there is no need to take up this theory again for cases in which one of the systems has only a motion of translation, as in the shock of cams against stamps, upon the hypothesis that we still neglect friction. In fact, we may liken a system of translation to a system of rotation whose axis is at an infinite distance and whose mass is infinitely removed from this axis.
+
+Finally, if we have two free systems having motions of translation, as in certain reciprocating motions, then the ratio of the fictitious living forces for any motion whatever
+
+#### [Page 118](paper.pdf#page=130)
+
+resulting from the contact becomes simply the ratio of the masses, and the same statements concerning the loss of living force hold for the shock of these systems.
+
+**(75)** There are two kinds of errors in the preceding results. The first arises either from our regarding the molecular reactions as destitute of elasticity, or from our supposing that the vibrations produced by this elasticity may be neglected in the evaluation of the velocities before the bodies have separated and while they are still pushing one another. The second results from our having taken no account of the friction upon the journals of the systems of rotation or upon the rods of the systems of translation, or of that which arises at the points of contact where the shock takes place. As the loss of work is found too great by the first supposition and too small by the other, there may be some compensation. It is to be believed, however, that the error arising from the friction neglected is much greater than the other, so that the preceding formulas would not yet give a limit to the loss of living force. Nevertheless, we ought to consider them as furnishing sufficient approximations for cases in which we shall be wanting in experiments to make known the losses of work in the shocks with which we are occupied.
+
+To be sure of having an upper limit to the work lost, we should have to take account of friction at every instant and of its influence upon the velocities after the shock. The question then becomes so complicated that we could make no use of the results which the theory would furnish. Fortunately, as we shall see, friction has little influence upon the loss of living force in the ordinary circumstances in which the journals have small diameters and the point of contact is not far from the plane passing through the two axes of rotation. This may be established as follows.
+
+If, in the equation furnished by the virtual velocities chosen as we have explained for two systems of rotation, we take account of friction, the second member will no longer be zero, because the elements of the virtual work of friction do not disappear like those of the other forces. To express their values, let us represent by $F$ and $F'$ the intensities of the friction upon the journals, and designate by $\varphi$ the equal and opposite forces of friction developed upon the two systems at the point of contact. Let us represent by $\rho$ and $\rho'$ the radii of the journals,
+
+#### [Page 119](paper.pdf#page=131)
+
+and by $q$ and $q'$ the perpendiculars let fall from the axes of rotation upon the tangent at the contact. It is easy to see that the elements of virtual work of friction will be $-F\rho\delta\theta$, $-F'\rho'\delta\theta'$, $\varphi q\delta\theta$, $-\varphi q'\delta\theta'$, the differentials or angular velocities $\delta\theta$ and $\delta\theta'$ relating to virtual motions for which we suppose the systems to push one another in the sense in which they do so after the shock. Substituting these values, together with the relation $\delta\theta'=\dfrac{p}{p'}\,\delta\theta$, then suppressing the common factor $d\theta$, and dividing throughout by $p'$, we find for the equation of motion
+
+$$
+\begin{aligned}
+ &\Sigma m\left(\frac{d^2y}{dt^2}\,x-\frac{dx}{dt^2}\,y\right)
+ +\frac{p}{p_1}\,\Sigma m\left(\frac{d^2y'}{dt^2}\,x'-\frac{d^2x'}{dt^2}\,y'\right)\\
+ &\qquad=-\rho F-\rho'\frac{p}{p'}\,F'+q\varphi-\frac{pq'}{p'}\,\varphi.
+\end{aligned}
+$$
+
+Integrating this equation and making the same suppositions as just now when we took no account of friction, we shall have
+
+$$
+\begin{aligned}
+ &\frac{d\theta_1}{dt}\left(k+k'\frac{p^2}{p'^2}\right)-k\frac{d\theta_0}{dt}\\
+ &\qquad=-\rho\int F\,dt-\frac{p}{p'}\,\rho'\int F'\,dt
+ -p\left(\frac{q'}{p'}-\frac{q}{p}\right)\int\varphi\,dt.
+\end{aligned}
+$$
+
+Here $\dfrac{d\theta_0}{dt}$ and $\dfrac{d\theta_1}{dt}$ relate to the actual velocities, the first before the shock and the second after the shock, at the instant when the bodies push one another. From this last equation we draw
+
+$$
+\frac{d\theta_1}{dt}=
+ \frac{k\,\dfrac{d\theta_0}{dt}-\rho\int F\,dt-\dfrac{p}{p'}\,\rho'\int F'\,dt
+ -p\left(\dfrac{q'}{p'}-\dfrac{q}{p}\right)\int\varphi\,dt}
+ {k+k'\dfrac{p^2}{p'^2}}.
+$$
+
+Substituting in the living force after the shock, which is
+
+$$
+\frac{k}{2}\left(\frac{d\theta_1}{dt}\right)^2
+ +\frac{k'}{2}\left(\frac{d\theta'}{dt}\right)^2,
+$$
+
+or
+
+$$
+\frac{1}{2}\left(\frac{d\theta_1}{dt}\right)^2
+ \left(k+k'\frac{p^2}{p^2}\right),
+$$
+
+it becomes
+
+$$
+\frac{\left[k\,\dfrac{d\theta_0}{dt}-\rho\int F\,dt
+ -\rho'\dfrac{p}{p'}\int F'\,dt
+ -p\left(\dfrac{q'}{p'}-\dfrac{q}{p}\right)\int\varphi\,dt\right]^2}
+ {2\left(k+\dfrac{k'p^2}{p'^2}\right)}.
+$$
+
+#### [Page 120](paper.pdf#page=132)
+
+With respect to friction against the journals, we find here in the first place what we knew already from what was said in the second chapter, namely, that it diminishes the living force after the shock, and consequently increases the loss. We see moreover that the smaller the radii $\rho$ and $\rho'$, the smaller will be this loss.
+
+With respect to friction at the contact, the formula above likewise confirms that it diminishes the living force after the shock. We should see, in fact, that the term $\left(\dfrac{q'}{p'}-\dfrac{q}{p}\right)\int\varphi\,dt$ must always be subtractive, because if the difference $\dfrac{q'}{p'}-\dfrac{q}{p}$ had been negative, the sliding at the contact would have taken place in the contrary sense, and we should have had to take the friction $\varphi$ in an opposite sense.
+
+The difference $\dfrac{q'}{p'}-\dfrac{q}{p}$ is nothing else than that of the tangents of the angles which the radii drawn to the point of contact make with the tangent at that point. As it would be zero if the two radii were in a straight line, it will be very small when the angle of these two radii is scarcely sensible, that is to say, when the contact of the bodies takes place not far from the plane passing through the axes. Thus in this case friction at the contact will not much diminish the living force after the shock.
+
+When one of the systems has a vertical motion of translation, the friction in the collar which holds it has more influence than the friction upon a journal, because the ratio $\dfrac{\rho'}{p'}$ ceases to be very small. It becomes the sine of the angle of the normal at the contact with the horizontal. As for the coefficient $p\left(\dfrac{q'}{p'}-\dfrac{q}{p}\right)$, it is always very small if the contact takes place not far from the horizontal plane passing through the axis of the system of rotation.
+
+**(76)** Although we may confine to what we have just said the only considerations on shock which admit of applications, it will nevertheless be of some use to give a few explanations concerning the statics of quantities of motion or of percussions, and particularly concerning Carnot’s Theorem, which we find cited in several works. What we shall say on this subject will have the advantage of showing in what manner this theorem must be understood, and of preventing false applications being made of it. However, as the
+
+#### [Page 121](paper.pdf#page=133)
+
+considerations upon which we are about to enter are less closely connected with what is of practical utility, the reader may, if he wishes, pass over them and proceed to Article (83).
+
+Let us first examine how, with the notions we have employed hitherto, we may return, to a certain degree of approximation, to the principle of d’Alembert applied to quantities of motion. This principle consists, as we know, in this, that these quantities before and after the shock have among themselves the same relations as forces which would be equivalent by the aid of the connections we suppose to exist after the shock, by virtue of the forms and juxtapositions of the striking bodies.
+
+We shall take up again the same considerations which we employed to treat the shock of cams against a hammer, taking account of the true nature of bodies.
+
+We shall still suppose that after having been set in vibration for a very short instant, the bodies which strike one another then assume motions in which these vibrations have ceased, and in which we may consider them as invariable in their forms.
+
+If we consider the motion during the time in which the vibration takes place, we must see in the striking bodies merely a collection of isolated material points subjected to forces of attraction and repulsion, either among themselves or with respect to points belonging to other bodies foreign to the system we are considering. Now, in such an assemblage we may take for virtual velocities those which would result from the complete invariability of form of the bodies during their motions, supposing moreover that at the points of contact the velocities normal to the surfaces which touch one another are equal. Let us still designate by $\delta x$, $\delta y$, $\delta z$ these virtual velocities in projection upon three coordinate axes, let us represent by $x$, $y$, $z$ the coordinates of any one of the moving points, by $P$ any one of the forces developed by the shock, and finally by $\cos\lambda\,\delta s$ the projection upon this force of the virtual velocity of the point at which it is applied. The forces $P$ being very great in comparison with those which exist before and after the shock, such as the weights of the particles, we may neglect these latter for the very short duration of the shock, so that in applying the principle of virtual velocities to the equivalence between these forces $P$ and those which we have called *total forces*, which have
+
+#### [Page 122](paper.pdf#page=134)
+
+for projections $m\,\dfrac{d^2x}{dt^2}$, $m\,\dfrac{d^2y}{dt^2}$, $m\,\dfrac{d^2z}{dt^2}$, we shall have
+
+$$
+\Sigma m\left(\frac{d^2x}{dt^2}\,\delta x+
+ \frac{d^2y}{dt^2}\,\delta y+\frac{d^2z}{dt^2}\,\delta z\right)
+ =\Sigma P\cos\lambda\,\delta s.
+$$
+
+The second member of this equation is the sum of what we have called the elements of virtual work for the forces developed by the shock. It is easy to see that this sum is constantly zero if we neglect friction during the shock. In fact, the forces $P$ may be divided into two kinds, the mutual reactions within each body, and the forces which arise at the contact of the moving bodies, either with one another or with fixed bodies. The former are composed of groups of two equal and opposite forces acting upon two points whose virtual velocities are taken upon the hypothesis that their distance remains invariable. As the projections of these velocities upon the direction of this distance are equal, and the forces are opposite, the elements of virtual work are equal and of contrary signs. They must therefore destroy one another in the preceding equation. It is the same with the analogous elements for the pressures at the contact, for the forces are normal if we neglect friction. They are equal and opposite upon the two bodies. The virtual velocities projected upon the normals having to be equal, the elements of virtual work will likewise destroy one another. Thus, neglecting during the shock the accelerating forces which subsist before and after it, and leaving friction at the contact out of account, we have
+
+$$
+\Sigma m\left(\frac{d^2x}{dt}\,\delta x+
+ \frac{d^2y}{dt}\,\delta y+\frac{d^2z}{dt}\,\delta z\right)=0.
+$$
+
+This equation holding at each instant of the vibration of the bodies which strike one another, we shall integrate it with respect to the time. But first we shall show that in this integration we may regard the virtual velocities as constant.
+
+To make the second member vanish, it suffices that the virtual velocities $\delta x$, $\delta y$, $\delta z$ correspond to the solidity and perfect contact of the bodies. Now, although the dispositions of the points have changed a little during the vibration, and although to obtain the virtual velocities $\delta x$, $\delta y$, $\delta z$ at every instant we solidify an assemblage for each of these variable dispositions, it is nevertheless possible to choose these
+
+#### [Page 123](paper.pdf#page=135)
+
+velocities in such a manner that they vary infinitely little from one instant to another during the shock. In fact, for any one of the points of an assemblage forming a solid system, the virtual velocities projected upon the axes depend only upon the distances of this point from three others chosen at pleasure in the system and upon the velocities of these latter. The vibration changing very little the positions of these three points to which we may refer the others, as well as the distances of the other points from these, we may always take virtual velocities very nearly the same in the different states of vibration. Consequently we may take all those which would be compatible with the state of connection of the bodies at the end of the shock when they push one another like perfectly solid bodies. We shall represent these virtual velocities by $\delta x_1$, $\delta y_1$, $\delta z_1$. The equation above will become
+
+$$
+\frac{d^2x}{dt^2}\,\delta x_1+\frac{d^2y}{dt^2}\,\delta y_1+
+ \frac{d^2z}{dt^2}\,\delta z_1=0.
+$$
+
+Let us designate by $\dfrac{dx_0}{dt}$, $\dfrac{dy_0}{dt}$, $\dfrac{dz_0}{dt}$ the actual velocities before the shock, and by $\dfrac{dx_1}{dt}$, $\dfrac{dy_1}{dt}$, $\dfrac{dz_1}{dt}$ the actual velocities after the shock. We shall have, on integrating this last equation for the duration of the shock, supposed sufficiently short for us to have been able to make the preceding hypotheses,
+
+$$
+\Sigma m\left\{\left(\frac{dx_1}{dt}-\frac{dx_0}{dt}\right)\delta x_1
+ +\left(\frac{dy_1}{dt}-\frac{dy_0}{dt}\right)\delta y_1
+ +\left(\frac{dz_1}{dt}-\frac{dz_0}{dt}\right)\delta z_1\right\}=0.
+$$
+
+This equation expresses that the quantities of motion lost or gained by the effect of the shock satisfy the same relations as forces which would be in equilibrium by the state of connection produced by the bodies after the shock when they push one another while remaining perfectly solid. Or, in other words, that by the aid of this state of connection there is equivalence between the quantities of motion after the shock, whose projections upon the axes are $m\,\dfrac{dx_1}{dt}$, $m\,\dfrac{dy_1}{dt}$, $m\,\dfrac{dz_1}{dt}$, and the quantities of motion before the shock, whose analogous projections are $m\,\dfrac{dx_0}{dt}$, $m\,\dfrac{dy_0}{dt}$, $m\,\dfrac{dz_0}{dt}$.
+
+If we designate by $v$ any one of the virtual velocities whose projections upon the axes we have just represented by $\delta x$, $\delta y$, $\delta z$,
+
+#### [Page 124](paper.pdf#page=136)
+
+by $w$ any one of the velocities lost or gained by the shock, whose projections upon the axes are $\dfrac{dx_1}{dt}-\dfrac{dx_0}{dt}$, $\dfrac{dy_1}{dt}-\dfrac{dy_0}{dt}$, $\dfrac{dz_1}{dt}-\dfrac{dz_0}{dt}$, and finally by $\widehat{vw}$ the angle of these two velocities, the preceding equation divided by $dt$ may then be written in the following manner,
+
+$$
+\Sigma mvw\cos(\widehat{vw})=0.
+$$
+
+**(77)** As we admit that there is a certain instant at the end of the shock for which we may regard the bodies as free from vibration, that is to say, as having become perfectly solid while touching one another, in such a manner that the velocities of the points which are in contact are equal when estimated along the common normals, it follows that the actual velocities at this instant may be taken without sensible error for the virtual velocities which enter into the formula above. Thus in the equation $\Sigma mvw\cos(\widehat{vw})=0$, we might, if we wished, regard the virtual velocities $v$ as equal to these actual velocities for the instant of the shock of which we have just spoken. This remark will furnish us farther on with Carnot’s theorem.
+
+**(78)** If we had not neglected friction at the contacts, it is easy to see that, representing one of these forces by $F$, and by $v'\cos\alpha'$ a virtual velocity after the shock for the point at which this friction acts, when projected upon the direction of this force $F$, that is to say, upon the common tangent at the point of contact, we should have had to put in the second member of the preceding equation a sum of terms of the form $v'\int F\cos\alpha\,dt$. It would be the same if we had wished to take account of shocks proceeding from external bodies which should not be comprised in the system to which the sums in the first member of this equation extend. Designating by $N$ any one of the forces produced by these shocks, and by $v''\cos\alpha''$ the projection upon this force of a virtual velocity after the shock for the point at which it is applied, we should have to put in the second member a sum of terms of the form $v''\int N\cos\alpha''\,dt$. If we admit that during the shock the forces $F$ and $N$ have changed very little in direction, as ordinarily happens, we may then regard $\cos\alpha'$, $\cos\alpha''$ as constants, and the preceding integrals become $v'\cos\alpha'\int F\,dt$, $v''\cos\alpha''\int N\,dt$, that is to say, they are the elements of virtual work of the quantities $\int F\,dt$, $\int N\,dt$. The equation of motion therefore becomes
+
+#### [Page 125](paper.pdf#page=137)
+
+$$
+\Sigma mvw\cos(\widehat{vw})-\Sigma v'\cos\alpha'\int F\,dt
+ -\Sigma v''\cos\alpha''\int N\,dt=0.
+$$
+
+The integrals $\int F\,dt$, $\int N\,dt$, which are sometimes called *forces of percussion*, are also called the *quantities of motion due to the shocks* which produce the forces $F$ and $N$. They would in fact become products of masses by velocities acquired if these forces were applied to entirely free points. It is by thus extending the meaning of the denomination of *quantity of motion* that we must understand the principle of d’Alembert. It is merely the interpretation of the preceding equation. We may state it by saying that there is equilibrium between the quantities of motion lost and gained in the shock of several bodies, provided we include the preceding integrals among these quantities of motion whenever we take account of friction, or wish to consider the shock of certain bodies whose velocities are not included among those which are lost or gained.
+
+If the angles $\alpha'$ and $\alpha''$ did not remain constant during the shock, then we could introduce into the statement only the quantities of motion due to the components, along three fixed axes, of the pressures $F$ and $N$. The directions of these forces must remain constant, or, what amounts to the same thing, the ratios between their three components must remain the same during the shock, in order that we may introduce the integrals $\int F\,dt$, $\int N\,dt$. Otherwise, $\cos\alpha'$, $\cos\alpha''$ varying with the time, we could not replace $v'\int\cos\alpha' F\,dt$ and $v''\int\cos\alpha'' N\,dt$ by $v'\cos\alpha'\int F\,dt$ and $v''\cos\alpha''\int N\,dt$. But designating by $X'$, $Y'$, $Z'$, $X''$, $Y''$, $Z''$ the components along the axes of these forces $F$ and $N$, and remarking that they are affected by constant factors in the equation of motion, we could always replace them by their integrals $\int X'\,dt$, $\int Y'\,dt$, $\int Z'\,dt$, etc.
+
+**(79)** The introduction of the integrals of the pressures with respect to time into the equations of the motions due to shocks, as we have just seen an example of it, constitutes the dynamics of percussions or of quantities of motion. We may follow a simpler course to arrive at relations between these integrals. It is founded upon a certain abstraction which, although little in keeping with the physical nature of things, nevertheless leads to easy methods of resolving questions of motion. We first establish a statics of percussions, which then leads readily to an analogous dynamics. Here, in brief, is how we arrive at this statics.
+
+#### [Page 126](paper.pdf#page=138)
+
+Whether we admit as a fact of experience, or deduce as a consequence of the nature of molecular reactions, that two small bodies which come into collision with equal and directly opposite quantities of motion no longer have any apparent motion at a certain instant of the shock, this transformation of the two motions common to all the particles of each body into insensible vibrations of short duration in their respective particles is regarded as an instantaneous equilibrium or an annihilation of motion. We say that the quantities of motion destroy one another, and these are two equal shocks. The quantity of motion communicated to each body, according to the known principles of Mechanics, is equal to the integral with respect to the time of the very considerable pressure which it receives from the other at the point of contact during the whole duration of the shock, that is to say, during the time the pressure acts. It is therefore between these integrals that there is equality in the case of the destruction of the motions of the centers of gravity. The intensity of a shock, thus introduced as a magnitude, is the quantity of motion which it can either destroy or communicate in the body struck, supposed free, and taking account only of the motion of translation of its center of gravity (\*).
+
+**(80)** If we admit that two simultaneous shocks upon one and the same sphere in directions making a certain angle are equivalent to a single one and produce the same effect, in the sense that the sphere will assume a motion which it might receive from a single shock, if we suppose, moreover, that the effect of a shock is the same for the destruction or the production of motion at whatever point of its direction it takes place upon the body which receives it, and if, finally, we extend to material points what takes place for spheres which strike one another, we establish the whole of statics with shocks or quantities of motion, as with forces or pressures. From this we pass next to the dynamics of shocks, by applying the principle of d’Alembert concerning the equilibrium or the destruction of the quantities of motion lost and gained.
+
+*Note* (\*) The old discussion concerning the measure of the forces of shock is quite naturally cleared up if we distinguish, on the one hand, the work or the living force which a body possesses, which measures the utility we may derive from its velocity, and on the other, its quantity of motion, or that which measures the velocity it can destroy by shock in a determinate body.
+
+#### [Page 127](paper.pdf#page=139)
+
+Although by using this dynamics with discernment, and knowing how to judge of what it furnishes, we may avail ourselves of it to resolve by approximation certain questions of motion, yet it happens so frequently that it is misused in application that it would perhaps be preferable not to make use of it at the beginning of the study of Mechanics.
+
+The fault of this theory is, first, to introduce as data quantities which in many cases are not really known, and next to give results which often teach us nothing useful in practice, if indeed they are not likely to lead us into error when we are off our guard. When in a shock against a system of rotation we find that a footstep bearing receives a shock measured by a certain quantity of motion, this means only that if this bearing were a free body of a determinate mass and incapable of being broken by the shock, its center of gravity would assume a determinate motion. But this consequence is far from giving any idea of what may be of interest as regards the strength of the machine. Two shocks equal in the statical sense we have just indicated may present very different physical phenomena. One produced with a great velocity may break the body upon which it acts, while another due to the action of a great mass with a small velocity may leave it intact even when repeated a great number of times.
+
+To make it felt how different are the effects of two shocks which are called equal in the statics of quantities of motion, let us recollect that in speaking of the shock upon a bar (Article 65) we remarked that at the beginning of the phenomenon the compressions were greatest near the point where it takes place, and that, as they are transmitted no more rapidly when it takes place with a great velocity and the force develops very rapidly, there is then, within a very small extent of the bar, a considerable difference between the compressions. An analogous circumstance must subsist in bodies which are not linear and are of any form whatever. In the first instants there must likewise be, as we recede from the point of contact of the bodies, a difference between the compressions or extensions all the greater as the shock has taken place with a greater velocity, so that if the extensions produce the rupture of one of
+
+#### [Page 128](paper.pdf#page=140)
+
+these bodies, it will take place before the motion can have been transmitted to a sensible distance, and this body, which will be broken near the point where the shock takes place, will receive scarcely any work in the rest of its extent. Experience confirms this remark. When the shock is produced with a great velocity, rupture takes place near the points struck without the work having spread sensibly. This rupture, once produced, cuts off all communication with the rest of the body, which thus receives only the very small portion of work that was there before, so that this part remains intact, or takes on but little motion if it is movable. Thus it is that cannonballs, when they still have a great velocity, make a hole in brittle bodies without damaging the rest. A bullet may pass through an open door without making it turn sensibly. Yet in other circumstances this door might receive the same quantity of motion and then assume, without breaking, a motion of rotation upon its hinges. We see, therefore, that as regards questions of the strength of machines, it is to know nothing to know merely the quantity of motion due to the force which should develop during a very short time at a certain point of a body.
+
+**(81)** Notwithstanding the little utility of the statics of shocks for all questions relating to the chances of destruction which certain shocks may present, it nevertheless leads by a shorter way to all that concerns the determination of the motions of bodies after their meeting, when we regard them as having again become perfectly solid and placed in juxtaposition against one another. Thus, in the shock of cams against a hammer, we might have arrived more promptly at the equation which served us to find the angular velocity of one of the systems after the shock, by establishing the equivalence between the quantities of motion or the percussions before and after the shock. If we did not make use of this method, it was in order to present considerations more conformable to the physical nature of bodies, and that we might perceive better upon what the exactness of the results rests.
+
+We might also make use of the statics of percussions to find the influence of friction upon the limit of the losses of living forces in the same shock of cams against a hammer. We might easily put this problem into an equation by referring to what is developed in the Mechanics of M. Poisson, but we are led to
+
+#### [Page 129](paper.pdf#page=141)
+
+results so complicated that no use can be made of them in practice. Besides, as they depend upon the ratios supposed known between friction and very great pressures for which we have no special experiments, we could not place much confidence in them (\*). When we have no results of observations upon the losses of work in the kind of shock we have to consider, we may in practice be content with the approximate limits which we have given in Article (75).
+
+If the theory of percussions can give limits to the losses of living forces in shock with a fair degree of approximation, it does not suffice for resolving questions of motion when account is taken of what is called, in some works, a *perfect* or *imperfect elasticity*. If we refer to what we have said of the influence of the nature of bodies upon the distribution of work, we shall perceive that we can place no confidence in this theory for practice, save in circumstances difficult to meet with. Moreover, questions concerning the economy of work due to elasticity in shock are not ordinarily of great utility. They almost always bear upon very small quantities which it is customary to include in the losses to which we seek to assign limits.
+
+**(82)** It remains for us to speak of Carnot’s theorem, which consists in this, that the loss of living force in shock is equal to the sum of the living forces which the velocities lost or gained would give if we supposed them possessed by the different material points of the system.
+
+This statement, which is merely a very simple consequence of the equation expressing the principle of d’Alembert concerning the equilibrium between the quantities of motion lost and gained, has no other advantage than to prove that there is a loss of living force at a certain instant of the shock, but it in no manner gives the measure of this loss, so that it teaches us nothing more than what we already know concerning shocks when we take account of the vibrations which they produce. If we dwell upon it here, it is rather for fear that false applications may be made of it and that its utility
+
+*Note* (\*) In the course on machines which M. Poncelet gives at the School of Metz, he gives a very ingenious approximate method for simplifying the equations of motion, taking account of friction, and for substituting functions of the first degree for radicals of the second degree, while still remaining within limits of exactness sufficient for practice.
+
+#### [Page 130](paper.pdf#page=142)
+
+may be mistaken. Here is how we establish this theorem.
+
+We suppose that material points or solid bodies of sensible dimensions are in motion and come into collision with one another, assuming at a certain instant of the shock velocities which satisfy certain geometrical connections required by the perfect solidity of the bodies and by uninterrupted contacts. These velocities are what we have called the *velocities after the shock*. We have seen that between the quantities of motion before and after the shock there was the relation furnished by the principle of d’Alembert, whether we deduce it, as we have done, from certain hypotheses upon the vibrations and velocities of the points in contact, when we wish to consider the bodies in their true physical nature, or whether we arrive at it directly by the statics of quantities of motion, for bodies supposed without elasticity.
+
+Let us designate by $u$ the velocity of any one of the material points about to strike one another, by $v$ that which this same point will suddenly assume after the shock, by $w$ the velocity which, combined with $v$, would reproduce the velocities $u$. Let us represent by $\widehat{vw}$ the angle which the directions of these two velocities make, and by $m$ the mass of this point taken at pleasure. As we have said in Article (77), we may take for virtual velocities in the equation furnished by the principle of d’Alembert the actual velocities here represented by $v$, so that we shall have
+
+$$
+\Sigma mwv\cos(\widehat{vw})=0,
+$$
+
+provided we take no account of friction in the shock, nor of percussions produced by moving bodies to which the sums indicated in this equation should not extend.
+
+Since the quantity of motion $mu$ is the resultant of $mv$ and $mw$, we have by the statics of percussions
+
+$$
+m^2u^2=m^2v^2+m^2w^2-2m^2vw\cos(\widehat{vw}),
+$$
+
+or, dividing by $2m$,
+
+$$
+m\frac{u^2}{2}=m\frac{v^2}{2}+m\frac{w^2}{2}+mvw\cos(\widehat{vw}).
+$$
+
+Collecting all the similar equations for all the points of the system, we have
+
+$$
+\Sigma m\frac{u^2}{2}=\Sigma m\frac{v^2}{2}+\Sigma m\frac{w^2}{2}
+ -\Sigma mvw\cos(\widehat{vw}).
+$$
+
+#### [Page 131](paper.pdf#page=143)
+
+Now the last term is zero by the equation supposed above. We therefore have
+
+$$
+\Sigma m\frac{u^2}{2}=\Sigma m\frac{v^2}{2}+\Sigma m\frac{w^2}{2}.
+$$
+
+This equation establishes that $\Sigma m\dfrac{v^2}{2}$, or the living force after the shock, is always smaller than $\Sigma m\dfrac{u^2}{2}$, or the living force before the shock, and that the difference is equal to $\Sigma m\dfrac{w^2}{2}$, that is to say, to the living force due to the velocities lost or gained by the shock.
+
+If we did not neglect friction at the contacts, and did not suppose that there was no shock produced by moving bodies not comprised among those to which the living forces before and after the shock apply, the preceding statement would require to be modified. In this case, instead of putting
+
+$$
+\Sigma mu^2=\Sigma mv^2+\Sigma mw^2,
+$$
+
+we should have to write
+
+$$
+\Sigma mu^2=\Sigma mv^2+\Sigma mw^2
+ +\Sigma v'\cos\alpha'\int F\,dt+\Sigma v''\cos\alpha''\int N\,dt,
+$$
+
+$F$ designating a force due to friction, $N$ an external percussion, $v'$ and $v''$ the velocities after the shock for the points at which the forces $F$ and $N$ are applied, and $\alpha'$ and $\alpha''$ the angles which the velocities make with the forces $F$ and $N$.
+
+This theorem is seldom useful for estimating the losses of living forces in shock, for it supposes that we know the velocities after the shock, or, to speak more exactly, those which the bodies have at the instant when they still touch one another and when the normal velocities at the points in contact are equal for two contiguous bodies. The difficulty therefore remains always the same, since we must first find these velocities after the shock. Now, once we have obtained them, it is as easy to calculate the loss of living force by subtracting that which exists after the shock from that which existed before, as to form the fictitious living force due to the velocities lost and gained in the shock.
+
+If, nevertheless, Carnot’s theorem is presented as serving to prove that there is a loss of living force or of work in the shock of bodies without elasticity, or in elastic bodies at the instant when we
+
+#### [Page 132](paper.pdf#page=144)
+
+suppose that we may make certain hypotheses concerning the velocities, we shall remark that in this it teaches nothing which we do not perceive much more evidently by the aid of the notions we have given. It is quite clear, in fact, that as the shock first alters the form of the bodies, there result separations or approaches of particles which give rise to forces in the contrary sense to these changes of distance. Thus a resistant work is produced which comes in deduction of that which the bodies possessed before the shock, that is to say, of the living forces expressed by means of the mean velocities of the masses. And this is so whether the deformations completely absorb this work, or whether, the elasticity of the bodies coming into play, it can be partially restored, either to produce vibrations or even to give sensible motions after the shock.
+
+In the case of the shock of two systems of translation without elasticity which unite by the shock, the consequences furnished by Carnot’s principle are obtained equally well by applying to this case the theorem which we gave (Article 53) upon the decomposition of the living force into two parts, one due to the velocity of the center of gravity and the other to the velocities relative to this center.
+
+**(83)** Having set forth what relates to the applications of the principle of the transmission of work when account is taken of the alteration of form undergone by solid bodies, it remains for us to show how the same principle may be applied also to incompressible fluids in the first place, and next to elastic fluids.
+
+We may regard an incompressible fluid as formed of a collection of solid material particles which slide upon one another with a friction almost insensible. The equation of living forces applying to an assemblage of solid bodies reacting upon one another, whatever their number, without our having to take account of the reactions otherwise than by the friction which they produce, it will be the same with an incompressible fluid. To apply to it the equation of living forces or the principles which we deduce from it, we shall not have to introduce into it the internal pressures which the fluid particles exert upon one another. It will suffice, in the case of a heavy fluid, for example, to include among the driving or resistant forces the weights of the particles and the pressures which push externally upon the movable parts of the envelope of the mass,
+
+#### [Page 133](paper.pdf#page=145)
+
+and then to add in the equation a negative term for the resistant work due to friction. In truth, this work will not in general be known, but at least we know by experience that it is rather small in certain cases, and we may reduce various experimental inquiries to that of this loss of work due to friction between the particles of fluid.
+
+Fluids reputed incompressible can be considered as a collection of small solid bodies which maintain certain volumes constant only in so far as the forces applied to them do not increase too rapidly to very considerable magnitudes. In the case of certain shocks the fluid which we call incompressible is nevertheless compressed, and we must then return to conceiving it as an assemblage of material points exerting mutual repulsions upon one another. These cases are rather rare, for by virtue of fluidity itself the meeting of a fluid with another body in motion does not ordinarily produce forces sufficiently great over a sufficiently large extent of the fluid for us ever to have occasion to take account of its compressibility. This would come into play only for shocks with velocities which we scarcely have occasion to consider, or for cases in which the liquid should be contained in a closed vessel whose walls exert enormous pressures. Thus in questions which ordinarily concern machines we may regard water as an incompressible fluid.
+
+**(84)** We shall apply these considerations to the permanent motion of water issuing from a vessel to flow through an orifice sufficiently small for us to regard all the fluid particles passing through it as having the same velocity. We shall suppose that on issuing from this orifice the vein has for a short distance the cylindrical form, and that thus all the velocities in it become parallel. It is the section in this cylindrical part that we shall call the *orifice*. To picture this supposition better to ourselves, we may conceive that, from the point of the vein where the velocities begin to be parallel, we cause it to enter a cylindrical canal whose section shall be precisely that of the vein at this point. We shall easily find again the known formula for the motion when the velocities no longer vary with the time and the flow has become what is called permanent.
+
+Let us establish the equation of living forces for a mass of water formed
+
+#### [Page 134](paper.pdf#page=146)
+
+of what is contained in the vessel and in the canal as far as the orifice, and let us follow this mass in its motion as a portion advances in the canal while another descends in the vessel. The driving forces are here the weight of the fluid and the pressure at the upper surface. The resistant forces are the pressure upon the surface which forms in the canal the end of the volume there considered, and in addition the forces of friction.
+
+Let us designate by $P$ the weight of the water which has flowed out during a very small time $\Delta t$, and by $h$ the vertical height between the center of gravity of the new volume of water which has advanced in the canal and the center of gravity of a slice of equal volume at the upper surface of the liquid in the vessel. As this latter volume has very little thickness, the height $h$ will be sensibly equal to the vertical distance between the upper surface of the fluid and the center of the vein which flows out. According to what we established in Article (33), the driving work due to the weight of all the fluid particles we consider will be expressed by $Ph$. Let us represent by $\pi_0$ the atmospheric pressure acting upon a unit of surface at the upper surface of the fluid, by $a_0$ its section, and by $u_0$ the sensibly constant velocities which obtain at this surface. The driving work due to this pressure will be $\pi_0 a_0 u_0\Delta t$. Let us designate by $\pi$ the pressure for a unit of surface which should be pressed as are the points of the slice terminating the volume considered in the issuing vein. Let us represent by $a$ the section of this vein where the particles move quite parallel to one another, and finally by $u$ the velocity which obtains in this vein. The resistant work due to the pressure $\pi$ during the same time $\Delta t$ will be $\pi au\Delta t$. If finally we designate by $T$ the resistant work due to friction, the total work will be $Ph+\pi_0 a_0 u_0\Delta t-\pi au\Delta t-T$. To calculate the increase of the living force, it will suffice, as we remarked in Article (54), to subtract from the living forces of the particles comprised in this volume which has newly advanced below, those of the particles which were in the volume abandoned at the top of the vessel. $P$ being the weight common to these two equal volumes of fluid, we have for the increase of the living force $P\,\dfrac{u^2}{2g}-P\,\dfrac{u_0^2}{2g}$. The principle of the transmission of work will therefore give
+
+$$
+Ph+\pi_0 a_0 u_0\Delta t-\pi au\Delta t-T
+ =P\left(\frac{u^2-u_0^2}{2g}\right).
+$$
+
+#### [Page 135](paper.pdf#page=147)
+
+We may simplify this equation by observing that, the canal of discharge being of little height, the pressure $\pi$ between the fluid particles, when we suppose the motion therein rectilinear and uniform, will differ very little from the atmospheric pressure $\pi_0$ exerted at the surface of the vessel. On the other hand, the volume of the whole mass of fluid under consideration remaining constant, the portion of this volume which advances below is equal to that which is left vacant above. We have therefore $a_0u_0\Delta t=au\Delta t$. Thus in the preceding equation the two terms $\pi_0a_0u_0\Delta t$ and $\pi au\Delta t$ destroy one another. If we further admit that there is no sensible friction, we shall find
+
+$$
+Ph=P\left(\frac{u^2-u_0^2}{2g}\right),
+$$
+
+or the known formula
+
+$$
+2gh=u^2-u_0^2.
+$$
+
+The preceding suppositions being far from exact, it is not surprising that observation does not altogether confirm this result.
+
+The differences may arise, 1°. from the circumstance that in these experiments the section of the vein is not measured at a point where all the filaments are parallel and where the pressure throughout this vein may be regarded as equal to that of the atmosphere, 2°. from our neglecting friction, whether in the vessel or in the canal, 3°. lastly, from our supposing all the velocities in the vein equal.
+
+When we wish to compare the results of experiment with those given by the formula, we measure the velocity $u$ by observing the volume of water discharged in the unit of time and dividing this volume by the section of the vein. If we denote this section by $a$ and represent by $u$ the velocity of a fluid filament whose section is $da$, the mean velocity deduced from observation, when the velocities are not the same for all the filaments of the issuing vein, will be $\displaystyle\int\frac{u\,da}{a}$. That which would give the living force to be introduced into the preceding formula is $\displaystyle\sqrt{\frac{\int pu^2}{P}}$, $P$ being the weight of the water discharged in the unit of time and $p$ the corresponding weight for an elementary filament of the vein. Now the weight $p$ of a fluid filament, all the parts of which have the velocity $u$, is proportional to the volume of this filament, that is to say, to $u\,da$, so that we may replace $p$ by $u\,da$ and $P$ by $\int u\,da$. The mean velocity
+
+#### [Page 136](paper.pdf#page=148)
+
+which preserves the exactness of the preceding equation is therefore $\displaystyle\sqrt{\frac{\int u^3\,da}{\int u\,da}}$. This expression differs in general from the mean velocity deduced from observation, namely $\displaystyle\int\frac{u\,da}{a}$ (\*).
+
+In spite of the causes of inaccuracy to which the formula $2gh=u^2-u_0^2$ must be subject, we know, however, that in the case of cylindrical mouthpieces, where we approach most nearly the preceding hypotheses, the value of $v$ deduced from observation of the discharge of water is about $0{,}82$ of that given by this formula.
+
+**(85)** We shall again apply the principle of the transmission of work, in the motion of liquids, to a question which will complete what we have said in Chapter II on the work which a fluid vein can transmit, and which will find an immediate application in the theory of hydraulic wheels.
+
+We are going to seek the work received by a movable vessel into which there enters a current or a fluid vein, the particles of which afterwards remain some instants in this vessel, the latter being supposed large enough to contain what the current supplies during a certain time.
+
+Let us first suppose that a fluid vein having a velocity $u$ enters a motionless vessel. Let us denote by $P$ the weight of the water which thus arrives in the vessel during the unit of time. The liquid, after retaining some motion in the vessel by whirling about for a few instants, will at length lose this motion altogether, and all the work possessed by the particles which entered during the unit of time, that is to say, the whole living force $P\,\dfrac{u^2}{2g}$, will be absorbed by the friction due to the motions of the water and by the vibrations which may be communicated to the vessel and its supports.
+
+Let us now conceive that the same fluid vein, all the
+
+*Note* (\*) Supposing the velocity to decrease from the center to the circumference of a circular vein according to the law of the ordinates of a parabola, we find that the velocity to be substituted for that furnished by the quantity of water discharged is represented by the hypotenuse of a right triangle, one of the sides of which is this latter velocity and the other half the difference between the velocity at the center and that at the circumference of the vein.
+
+#### [Page 137](paper.pdf#page=149)
+
+parts of which are still animated with a velocity $u$, arrives in a vessel which is no longer free to move, but which already possesses, in the same direction as $u$, a perfectly uniform and entirely prescribed velocity $v$. Let us examine what work the walls of the vessel will receive in the unit of time in consequence of the pressure which they will sustain from the fluid entering it. We shall abstract from gravity, so that at first we shall treat only of horizontal motion. If we wished afterwards to consider a vertical motion, it would be easy to take account of the weight of the fluid contained in the vessel.
+
+By virtue of the principle of the transmission of work, that which the vessel will receive in the unit of time will be equal to the living force of the water which enters it during this time, diminished by the living force remaining to the water in the vessel and by the work lost through friction and vibrations. Let us first seek to evaluate this loss. For this purpose we shall remark that it depends only upon the relative motions of the particles with respect to one another and to the vessel. It would certainly undergo no change if we gave the vessel and the fluid together any common motion whatever, for example, a velocity equal and opposite to that of the vessel. But the latter would then become motionless, and the water, arriving in it with a velocity $u-v$, would lose in the unit of time a quantity of work which would be $P\,\dfrac{(u-v)^2}{2g}$. This expression is therefore also the measure of what is lost by friction and vibrations if we do not give a common motion to the current and to the vessel, and leave the latter the velocity $v$ with which we supposed it animated.
+
+The living force of the water which enters the vessel during the unit of time with a velocity $u$ is $P\,\dfrac{u^2}{2g}$. The living force remaining to this water when it has no longer any relative motion in the vessel and all its particles have taken the velocity $v$ of the latter will have for its expression $P\,\dfrac{v^2}{2g}$. Lastly, the work lost in friction is equal to $P\,\dfrac{(u-v)^2}{2g}$. Thus the work transmitted to the walls of the vessel, still in the unit of time, having to be equal to the first quantity diminished by the sum of the two others, will have for its expression
+
+$$
+P\,\frac{u^2}{2g}-P\,\frac{v^2}{2g}-P\,\frac{(u-v)^2}{2g},
+$$
+
+or, on reducing,
+
+#### [Page 138](paper.pdf#page=150)
+
+$$
+P\,\frac{v(u-v)}{g}\quad\text{(*)}.
+$$
+
+Care must be taken to observe that the weight $P$ of the fluid which enters the vessel during the unit of time is not that which the orifice whence the vein issues would furnish in the same time. If $A$ is the section of this vein and $\pi$ the weight of a cubic meter of fluid, $P$ will be equal to $\pi A(u-v)$, whereas the weight issuing from the orifice would be $\pi Au$. Substituting its value for $P$, the work transmitted in the unit of time will be
+
+$$
+\pi A\,\frac{v(u-v)^2}{2g}.
+$$
+
+**(86)** If, instead of supposing a single vessel which recedes before the current and thus does not receive as much water as the latter supplies, we imagine that, after this first vessel has traversed a certain space, a second comes to take its place in front of it and goes over the same path, until a third comes in turn to place itself in front of the second, and so on, in such a manner, however, that each vessel does not quit the current before having received the portion which is before it and which can no longer enter the following vessel, then the vessels taken together will have received all the water supplied by the current in a given time. The total work transmitted to them will still have for its expression
+
+$$
+P\,\frac{v(u-v)}{g},
+$$
+
+but $P$ will here become a constant quantity. It will be the total weight $\pi Au$ of the water supplied in the unit of time by the orifice whence the vein issues, and no longer that of the water received by a single vessel receding before the current.
+
+This last expression is the one to be employed in the case of a sheet of water received by buckets or by close-fitting paddles in a hydraulic wheel. We shall therefore concern ourselves only with this expression, and if, to simplify our ideas, we speak of a single vessel, we must
+
+*Note* (\*) This result was given by Petit in his course on machines at the École Polytechnique, but he had founded it upon Carnot’s theorem, which one does not see how to apply to this case.
+
+#### [Page 139](paper.pdf#page=151)
+
+suppose that it presents itself to the current for the time necessary to allow the weight $P$, furnished in the unit of time, to enter it entirely.
+
+In these considerations we have just supposed that the water received in the vessel remains there long enough to lose all its relative motion through friction. But to pass to the case of the buckets of a wheel or of its paddles when closely fitted in a millrace, we must suppose that the water, after remaining a few instants in the vessel, issues from it through a very wide opening before losing all the relative or seething motion which would have been entirely extinguished by friction and vibrations had the water remained there longer. It is easy to see that the preceding results extend likewise to this case.
+
+Let us still suppose that we have to do with a limited quantity of water $P$, which enters the vessel, remains enclosed in it for a few instants, then issues by its own weight through a wide outlet which has just opened. However short a time the water may have been in the vessel, its center of gravity will have taken the velocity $v$ of this vessel. Each particle, whose weight we represent by $p$, still retains a certain velocity with respect to this vessel. We shall denote this velocity by $v'$, neglecting that portion of the velocity of issue which proceeds from the weight of the water, which we leave out of the calculations. The living force of the water on leaving the vessel, in virtue of what we have established in Article (53), will be composed, on the one hand, of the living force due to the velocity $v$ of the center of gravity, and on the other, of that due to the velocities relative to axes passing through this center, that is to say, to the velocities $v'$. It will therefore be
+
+$$
+P\,\frac{v^2}{2g}+\Sigma P\,\frac{v'^2}{2g}.
+$$
+
+If we apply the same considerations which we have just employed to find the work lost by friction and vibrations in the vessel before the water leaves it, we shall easily find that this work will no longer be $P\,\dfrac{(u-v)^2}{2g}$, as it would be if all the particles of water on leaving the vessel had lost their relative velocities in it, but that it will become
+
+$$
+P\,\frac{(u-v)^2}{2g}-\Sigma p\,\frac{v'^2}{2g}.
+$$
+
+#### [Page 140](paper.pdf#page=152)
+
+The work transmitted to the vessel in motion being equal to the living force of the water which enters it, diminished by the two expressions above, we see that the term $\Sigma p\,\dfrac{v'^2}{2g}$ due to the velocities of whirling and seething which still subsist in the water when it leaves the vessel disappears from the expression for this transmitted work. In fact, it occurs with the minus sign in the work lost through friction and vibrations and with the plus sign in that which proceeds from the living force of the water on leaving the vessel. We have therefore still for the work received by the vessel
+
+$$
+P\,\frac{u^2}{2g}-P\,\frac{v^2}{2g}-P\,\frac{(u-v)^2}{2g},
+$$
+
+or
+
+$$
+P\,\frac{v(u-v)}{g}.
+$$
+
+**(87)** We may also consider the case where the velocity $v$ of the vessel is not in the same direction as the velocity $u$ of the current. Let us first remark that if in this case we wish the water supplied by the current in the unit of time to be received by the vessel, we must suppose the opening sufficiently large, or rather we must conceive several such openings one above another, as happens with the buckets or the paddles of a hydraulic wheel which receives all the water supplied by a current.
+
+The loss of work through relative motions in the vessel will still in this case be equal to the total living force which the fluid would have if we brought the vessel back to rest. Now if we represent by $\alpha$ the angle of the two velocities of the current and of the vessel, this relative living force, resulting from the velocity $u$ and a velocity opposite to $v$, has for its value the product of $\dfrac{P}{2g}$ by the square of the resultant velocity. It will therefore be
+
+$$
+P\,\frac{u^2+v^2-2uv\cos\alpha}{2g}.
+$$
+
+Such is the expression for the loss due to friction, to vibrations and to the velocities of whirling which may be retained in the fluid when it leaves the vessel. The work transmitted will therefore be
+
+$$
+P\,\frac{u^2}{2g}-P\,\frac{v^2}{2g}
+ -P\,\frac{u^2+v^2-2uv\cos\alpha}{2g},
+$$
+
+#### [Page 141](paper.pdf#page=153)
+
+or
+
+$$
+P\,\frac{v(u\cos\alpha-v)}{g}.
+$$
+
+Thus the only change to be made in this case in the formula previously found is to substitute for the velocity $u$ of the current its component $u\cos\alpha$ in the direction of the velocity of the vessel.
+
+It is well to remark that this formula and the preceding ones involve no hypothesis as to the nature of the motion of the fluid in the vessel. They suit all the physical circumstances which may present themselves. In this respect they are more exact than those which we gave in Article (47) for the work transmitted to a movable canal or plane receiving the action of a fluid vein.
+
+**(88)** As a consequence of the preceding formulas, we may give the mean pressure which a movable vessel sustains in the direction of its motion when it receives a fluid vein. Let us first suppose that the velocity of the latter is in the same direction as that of the vessel. If we represent by $F$ the force which we seek, the work transmitted to the vessel in the unit of time will be $Fv$. But, on the other hand, this work has for its expression $Pv\,\dfrac{u-v}{g}$, denoting by $P$ the weight of the water received in the unit of time. Thus we have the equation
+
+$$
+Fv=P\,\frac{v(u-v)}{g},
+$$
+
+or
+
+$$
+F=P\,\frac{u-v}{g}.
+$$
+
+If we denote by $A$ the section of the fluid vein on its arrival in the vessel and by $\pi$ the weight of a cubic meter of this fluid, we shall have $P=\pi A(u-v)$, whence we conclude
+
+$$
+F=\pi A\,\frac{(u-v)^2}{g}.
+$$
+
+This formula holding however small the velocity $v$ may be, we may make $v=0$ in it, and we have for a vessel at rest
+
+$$
+F=\pi A\,\frac{u^2}{g},
+$$
+
+that is to say, the pressure is equal to the weight of a column of liquid
+
+#### [Page 142](paper.pdf#page=154)
+
+which would have for its base the section of the fluid vein and for its height double that which is due to the velocity of the fluid.
+
+In the case where the vessel is in motion, if instead of considering a single one we imagine a series of vessels, like the buckets or the paddles of a wheel, then for the whole of them the total weight $P$ of the water received in the unit of time will be $\pi Au$. We should therefore have for the mean pressure which we might conceive to be sustained by the solid body to which they were attached
+
+$$
+F=\pi Au\,\frac{u-v}{g}.
+$$
+
+This expression differs from that which we have just found for the pressure upon a single vessel, but we must observe that this latter pressure is only the hypothetical pressure which, applied to a point having the velocity $v$ of the paddles or buckets of a hydraulic wheel, would give the measure of the work transmitted by the whole fluid current.
+
+If the fluid vein had a direction different from that of the velocity of the vessel when the latter is movable, and the angle of these two velocities were represented by $\alpha$, we should easily find that the pressure upon a single vessel, in the direction of its motion, is
+
+$$
+F=\pi A\,\frac{(u\cos\alpha-v)^2}{g},
+$$
+
+and that for several vessels taken together, receiving all the water furnished by the vein in the unit of time, this pressure becomes
+
+$$
+F=\pi Au\,\frac{u\cos\alpha-v}{g}.
+$$
+
+**(89)** We shall now examine how the principle of the transmission of work may be applied to the motion of elastic fluids.
+
+We must consider these fluids as an assemblage of material particles which react upon one another by mutual repulsions. As there then exists no longer any connection of position between these particles, it will suffice to apply the principle of the transmission of work as we should do for free material points, taking account, however, of all the forces which are developed between them and of the work which results from the approach or separation of these
+
+#### [Page 143](paper.pdf#page=155)
+
+points, which introduces one term more than in the case of incompressible fluids. As these forces are mutual reactions, this work will not depend upon the proper motion of the particles, but only upon their approach or separation, that is to say, upon the pressure or the density at each point of the fluid. From this last remark we conclude that the driving or resistant work which is due to these reciprocal actions of the fluid particles during dilatation or compression will always be the same if the whole mass passes from one determinate density to another equally determinate, whatever motion it may otherwise have taken. We shall therefore have the expression for this work by calculating it for a very slow compression or dilatation, when the fluid is enclosed in an envelope which extends or contracts little by little. But then, according to the principle of the transmission of work, the gas, having acquired no living force, will transmit to the wall which envelops it, in the case of dilatation, all the work due to the intimate reactions between all its particles, or it will have absorbed, in the case of compression, a resistant work equal to that which this same envelope has received. Thus we shall obtain either the driving or the resistant work which is due to these molecular reactions through a change of state of the gas by employing the formula established in Article (41), namely $\pi\int p\,dv$, $\pi$ still representing the weight of a cubic meter of water, $p$ the height of the column of this liquid which would produce the pressure existing in the gas at each instant, and $dv$ the differential of the variable volume. We know that when the temperatures remain constant, as is ordinarily very nearly the case, the volumes vary in the inverse ratio of the densities, so that, denoting by $p_0$ and $v_0$ the first pressure and the initial volume, we have $pv=p_0v_0$, or $dv=-\dfrac{p_0v_0}{p^2}\,dp$. Substituting in the integral, it becomes
+
+$$
+\begin{aligned}
+ &\text{for dilatation} &&\pi p_0v_0\log\left(\frac{p_0}{p}\right),\\[3pt]
+ &\text{and for compression} \quad&&\pi p_0v_0\log\left(\frac{p}{p_0}\right).
+\end{aligned}
+$$
+
+Such will be the expressions for the driving or resistant work due to the dilatation or compression of a volume $v_0$ of a gas, all the points of which pass from the pressure $p_0$ to the pressure $p$.
+
+#### [Page 144](paper.pdf#page=156)
+
+It is easy to understand that if a mass of air, in changing its state, has not retained the same density at all its points, we may divide it into elements of volume sufficiently small for the density to be the same throughout the extent of each of them. The work produced or absorbed by each of these elements will then be given by the expression $\pi p_0v_0\log\left(\dfrac{p_0}{p}\right)$, or $\pi p_0v_0\log(p_0)-\pi p_0v_0\log(p)$. It will depend only on the first and last densities. To extend it to the whole mass it will suffice to form two integrals, each of the kind which we evaluate when we wish to obtain the mass of a body by means of its density, with this sole difference, that here the density will be replaced in the first integral by $\pi p_0\log(p_0)$ and in the second by $\pi p_0\log(p)$. If in the two states of the fluid mass, at the first and last instants under consideration, there are parts which may be resolved into elements equal two and two in volume and of the same density, the elements which they introduce into these integrals destroy one another two and two, and we shall have to extend the sums only to the other elements of volume for which the densities are not the same at the first and last instants. This therefore amounts to saying that in evaluating the driving or resistant work due to the change of state of a gas while it takes any motion whatever, we shall have no need to take account of certain parts of this gas in the first and last states when they can be resolved into the same number of elements equal in volume and density in the two states of the gas. Thus if a mass of air issues from a reservoir and we admit that between two determinate instants a portion of this reservoir is occupied by masses having equal densities in the same places, we shall not have to take account of this portion in calculating the work. It will suffice to suppose that the portion of the mass of air which occupied the space left vacant in the reservoir has itself passed from the density which it had there to the density of the gas which has issued from the reservoir. This simplification is analogous to that which we indicated in Article (54) for calculating the sum of the living forces.
+
+It is essential not to lose sight of the fact that the driving work due to the dilatation of a gas is received in its entirety by the external bodies only in so far as all the material particles of the fluid have undergone no change of velocity. Otherwise the living force which they would gain or
+
+#### [Page 145](paper.pdf#page=157)
+
+lose would cause the work transmitted to these bodies to vary by so much, but in the contrary sense. Likewise, in the case of the resistant work due to compression, to obtain that which is produced upon these external bodies we should have to add to or subtract from the above expression the living force which the fluid particles would gain or lose.
+
+**(90)** To give an example of the application of the principle of the transmission of work to an elastic fluid, let us suppose that we have to do with the motion of the air which issues from a reservoir whence it is expelled by the descent of a piston or by the motion of a movable wall of any form whatever. We shall make the same hypotheses respecting the orifice and the vein which issues from it as for the motion of water, that is to say, we shall suppose that throughout a certain extent of the issuing vein the velocities become parallel. It is the section at the beginning of this extent of the vein which we shall take for the orifice. We shall further suppose the motion permanent, that is to say, that the velocities and the pressures do not vary from one instant to another at the same place in the reservoir.
+
+Let us apply the principle of the transmission of work to a certain mass of air filling the reservoir and terminating at the orifice, and consider the motion during a short time.
+
+We must take account of the work produced by the pressure of the piston, of that due to the pressure acting upon the last slice of air which we consider in the issuing vein, of the work produced by the descent or ascent of the air, by the expansion of that which has issued from the reservoir, and lastly by friction.
+
+Let us represent by $p_0$ the height of the column of water which would produce the pressure of the air existing in the reservoir against the piston or the movable wall which expels the air. This pressure will be due to that of the atmosphere and to the force which acts besides upon this wall. Let us denote by $p$ the corresponding height which would produce the pressure or the density of the air passing into the vein, and by $P$ that which corresponds to the atmospheric pressure. Let us represent by $u_0$ the velocity of the piston, or that of the movable part of the envelope of any form whatever which bounds the mass of air under consideration in the reservoir. Let us denote by $v_0$ the volume swept out by this envelope as it contracts. Let us represent by $u$ the velocity in the issuing vein and by $v$ the volume occupied in
+
+#### [Page 146](paper.pdf#page=158)
+
+this vein by the mass of air which we consider. Lastly, let $h$ be the height of the piston above the pipe, $\pi$ the weight of the unit of volume of water and $\varpi$ the weight of the unit of volume of air at the atmospheric pressure $P$ and at the temperature which prevails during the phenomenon. We shall have for the driving work due to the pressure exerted by the piston or the envelope in the time under consideration the expression $\pi p_0v_0$, for the resistant work due to the pressure $p$ exerted in the pipe upon the last particles which we there consider, $\pi pv$, for that due to the weight of the air the expression $\varpi\,\dfrac{p_0v_0h}{P}$. This last work may be driving or resistant according as the orifice is at the bottom or at the top of the reservoir. As the densities are supposed to remain the same at the same places in the reservoir, the driving work due to the dilatations of the air will be reduced, as we have said in the preceding article, to that which results from the dilatation of the air which has issued from the reservoir, that is to say, to $\pi p_0v_0\log\left(\dfrac{p_0}{p}\right)$. Lastly, the resistant work due to friction will be an unknown quantity which we denote by $T$. As to the variation of the sum of the living forces, since there is permanence in the velocities and the densities in the reservoir, it will be simply the living force of the gas which has issued, less the living force of an equal mass which occupied the space swept out by the envelope in the reservoir. The weight of this mass is $\dfrac{\varpi}{P}p_0v_0$. The velocity in the issuing vein being $u$ and that against the envelope in the vessel $u_0$, the variation of the sum of the living forces of the whole fluid in motion will be $\dfrac{\varpi}{P}p_0v_0\left(\dfrac{u^2-u_0^2}{2g}\right)$. Applying therefore the principle of the transmission of work for a short time, during which the motion remains permanent, we shall have
+
+$$
+\pi p_0v_0-\pi pv\pm\frac{\varpi p_0v_0h}{P}
+ +\pi p_0v_0\log\left(\frac{p_0}{p}\right)-T
+ =\frac{\varpi p_0v_0}{P}\left(\frac{u^2-u_0^2}{2g}\right).
+$$
+
+We give here the double sign to the work due to the weight of the gas to include the two cases in which the orifice is either at the bottom or at the top of the reservoir.
+
+In virtue of the supposition that the densities do not vary in the reservoir, the mass of air which has passed through the orifice is equal to that which occupied the space swept out by the piston. We have therefore
+
+$$
+p_0v_0=pv.
+$$
+
+#### [Page 147](paper.pdf#page=159)
+
+This equality causing the first two terms of the preceding equation to disappear, it becomes
+
+$$
+\frac{\varpi p_0v_0h}{P}+\pi p_0v_0\log\left(\frac{p_0}{p}\right)-T
+ =\frac{\varpi p_0v_0}{P}\left(\frac{u^2-u_0^2}{2g}\right).
+$$
+
+If we neglect, 1°. the small quantity of work due to the weight of the small volume of air discharged during the short time under consideration, 2°. the work which is due to friction, 3°. the square of the velocity $u_0$ of the piston or the movable envelope in comparison with that of the velocity $u$ in the vein, which supposes the orifice sufficiently small in comparison with the extent of this movable envelope, we obtain, on suppressing the common factor $p_0v_0$,
+
+$$
+\pi\log\left(\frac{p_0}{p}\right)=\frac{\varpi}{P}\frac{u^2}{2g},
+$$
+
+or
+
+$$
+u=\sqrt{\vphantom{g}}\left\{2g\,\frac{\pi}{\varpi}\,P
+ \log\left(\frac{p_0}{p}\right)\right\}.
+$$
+
+Such is the formula which gives the velocity $u$ as a function of the pressure in the vein. Taking this pressure approximately equal to that of the atmosphere, as is ordinarily admitted in this case, we find velocities which scarcely exceed by more than a tenth those furnished by various experiments, provided, however, that we measure the orifice only where the velocities are parallel, or, what amounts to the same thing, that we put in a small cylindrical pipe which determines this parallelism.
+
+To apply this formula to the experiments which M. d’Aubuisson, engineer of mines, made for small pressures of one to two hundredths of an atmosphere, we may take $\log\left(\dfrac{p_0}{P}\right)=\dfrac{p_0-P}{P}$, neglecting a quantity less than $\dfrac12\left(\dfrac{p_0-P}{P}\right)^2$. We then find
+
+$$
+u=\sqrt{\vphantom{g}}\left\{2g\,\frac{\pi}{\varpi}(p_0-P)\right\}.
+$$
+
+Here $p_0-P$ is the height of water which represents the excess of the pressure against the piston or movable envelope over that of the atmosphere. It is the pressure due solely to the force which is applied to the piston.
+
+If we compare this last value of $u$ with those furnished by
+
+#### [Page 148](paper.pdf#page=160)
+
+the experiments of which we have just spoken, we find that it must be modified by a coefficient of reduction of about $0{,}91$. I know of no observations which show whether we may retain this coefficient for great pressures. Nevertheless it appears probable enough that there is no need to change it for practice, so that we may put
+
+$$
+u=0{,}91\sqrt{\vphantom{g}}\left\{2g\,\frac{\pi}{\varpi}\,P
+ \log\left(\frac{p_0}{P}\right)\right\}.
+$$
+
+It is well not to lose sight of the fact that the preceding formulas apply to any form whatever of the reservoir and of the movable envelope. They suppose only equal pressures at all points of this envelope, conjointly with the hypothesis of permanence in the motion.
+
+We may also remark that if we consider a somewhat large reservoir, these same formulas would apply to the case in which it emptied itself by the effect of the expansion of the air, whether the envelope were movable or not. For then, the velocities and the densities varying very little from one instant to another, we should remain within the suppositions which furnished these formulas. To obtain the velocity of discharge at a given instant it would suffice to know at this instant the pressures in the reservoir and in the vein (\*).
+
+We may remark that if we knew the pressure $p_0$ in the reservoir and the velocity $u$ which must take place at the outlet, we should deduce from them the ratio $\dfrac{p_0}{p}$ between the pressures in this reservoir and in the issuing vein by the formula
+
+$$
+\log\left(\frac{p_0}{p}\right)=\frac{\varpi}{\pi P}\frac{u^2}{2g}.
+$$
+
+We shall make use of this result further on.
+
+**(91)** The question ordinarily proposed respecting the employment of motors to set the blowing machines of blast furnaces and forges in motion is to know the work which is
+
+*Note* (\*) Since writing this I have learned of an article in the *Annales de Physique et de Chimie* in which M. Navier gave the same formula, founding it upon the hypothesis of the parallelism of the slices.
+
+#### [Page 149](paper.pdf#page=161)
+
+necessary to expel through a determinate orifice, in the unit of time, a given volume supposed to be at atmospheric pressure.
+
+This question is very easily resolved, without even supposing any other permanence than that of the velocity of discharge, which obtains very nearly, especially when there is a reservoir. We have no need to consider the bellows as producing a constant pressure. Referring to what we said in Article (86), we see that the work produced by the piston or the bellows is employed partly in compressing the air taken at atmospheric pressure and partly in giving it velocity. Now what is employed in compression, taking account of the atmospheric pressure, being restored when the air has returned to its first density on leaving the orifice, we may leave it out of consideration. Thus we are in the same case as if the driving work of the bellows were immediately employed in producing the velocity of the air on leaving the orifice. If we denote by $V$ the volume which we wish to discharge per second of time and by $a$ the orifice, the velocity at the outlet must be equal to $\dfrac{V}{a}$. The gas which issues in the unit of time will therefore have a living force equal to the product of the square of the velocity $\dfrac{V^2}{a^2}$ multiplied by the quotient of the weight $\varpi V$ of this gas divided by $2g$, or to $\dfrac{\varpi V^3}{2ga^2}$. Thus the work for expelling the volume $V$ through the orifice must be per unit of time
+
+$$
+\frac{\varpi V^3}{2ga^2}.
+$$
+
+This result holds whatever the form of the bellows and without our having to consider in them a permanent mode of action. It suffices that the velocity remain sensibly constant at the orifice.
+
+This work ought in the first place to be increased by that which is lost through the friction due to the motion of the air and by the error which we may commit in calculating the living force at the orifice by the mean velocity $\dfrac{V}{a}$. Now these two causes of increase are comprised in what observation has taught us respecting the inaccuracy of the formula of Article (87). Experiment having shown that, with cylindrical mouthpieces, in order that the living force calculated from the velocity $\dfrac{V}{a}$ deduced from observation might be equal to the work expended, it would be necessary to increase this velocity
+
+#### [Page 150](paper.pdf#page=162)
+
+in the ratio of unity to $1{,}07$, the living force, which is the product of the weight of air discharged $\varpi V$ by the height due to this velocity, that is to say, by $\dfrac{V^2}{2ga^2}$, must be increased in the ratio of unity to $(1{,}07)^2$ or to $1{,}14$. Thus the driving work must be
+
+$$
+1{,}14\,\varpi\,\frac{V^3}{2ga^2}.
+$$
+
+If the piston has some play and air is lost, we must consider this play as a supplementary orifice where the velocity will at most be the same as in the principal orifice. The area of this orifice being denoted by $a'$, the work expended for the discharge which takes place through it will be to that employed for the discharge through the principal orifice in the ratio of $a'$ to $a$, so that it will have for its value $1{,}14\,\dfrac{a'}{a}\,\varpi\,\dfrac{V^3}{2ga^2}$. Thus the total work will be
+
+$$
+1{,}14\left(1+\frac{a'}{a}\right)\varpi\,\frac{V^3}{2ga^2}.
+$$
+
+This expression supposes that the conducting pipe is not long enough for friction in it to increase the work still further. Neither does it comprise what is necessary to overcome the friction of the pistons and all that may exist from the driving wheel to these same pistons. But it always furnishes a *minimum* of work below which it is certain that the volume $V$ could not be expelled in one second.
+
+If we wish to apply the above formula to the investigation of the *minimum* of work necessary to set in motion the bellows of a blast furnace which, as happens with a great many, must receive per minute 36 cubic meters of air measured at atmospheric pressure, we find, supposing two orifices of $0{,}04$ in diameter and no play in the bellows, that there is required per second a *minimum* work of about $2{,}44$ dynamodes. This consumption of work at the bellows would require, as we shall explain further on, that the fall of water should furnish about half as much again, so that if its height is $1^{\mathrm{m}}{,}00$, the stream must bring at least $3^{\mathrm{m}}{,}66$ cubic meters of water per second.
+
+**(92)** As another application of the preceding considerations
+
+#### [Page 151](paper.pdf#page=163)
+
+on the motion of gases, we shall seek the work which a movable plane receives from the action of the wind.
+
+This question, which amounts to finding the force which the wind produces upon the plane, may be divided into two others, the investigation of the increase of pressure on the side of the plane against which the wind acts, and that of the diminution of pressure on the opposite side. Let us occupy ourselves first with the former. We shall remark that we may reduce it to the case where the plane is motionless and receives the action of the wind in any direction whatever. For without changing any of the forces acting upon this plane we may communicate to it, as well as to the whole atmosphere in motion, a velocity opposite to that which it has. The plane will then become motionless and the wind alone will have changed its direction and velocity. We have therefore only to seek the pressure which a wind of any direction whatever produces upon a plane at rest.
+
+If air were an incompressible fluid, we could express this pressure by means of the approximate formula which we gave in Article (47) for the force produced by an indefinite current against a plane. If we denote by $u$ the velocity of the wind, by $\alpha$ the angle which it makes with the plane, by $B$ the area of the latter and by $\varpi$ the weight of the unit of volume of air at the density which it has in the column forming the wind, this formula is
+
+$$
+\varpi\,\frac{Bu^2}{g}\,\sin^2\alpha.
+$$
+
+It supposes, 1°. that the velocities of the fluid particles remain sensibly constant throughout the extent of the curves of deviation of the filaments, 2°. that the quantity of these filaments which are turned aside by the presence of the plane is limited to what was comprised before the deviation within a cylindrical surface circumscribed about the plane, 3°. lastly, that the deviations take place in such a manner that all these filaments become parallel to the plane.
+
+We may see in the first place that the compressibility of the air has here no sensible influence upon its density and that for the strongest winds with which windmills are set in motion we may regard this fluid as incompressible. For if we calculate the greatest pressure which a very strong wind can produce, actually supposing the air incompressible, we find that it does not amount to $\dfrac{1}{800}$ of the atmospheric pressure. Thus, on restoring to this air, at first supposed incompressible, all
+
+#### [Page 152](paper.pdf#page=164)
+
+its compressibility, there would be no sensible change in its density. We may therefore employ the preceding formula, always taking for $\varpi$ the weight of the unit of volume of air for the pressure which prevails in the surrounding atmosphere.
+
+As to the hypothesis respecting the velocities, it is by experiment alone that we can know how nearly it approaches the truth. As we have already said, the increases of pressure which take place in the fluid near the plane influence the velocities in the filaments if these do not remain in layers of equal pressure, a condition which cannot be exactly fulfilled, especially at the center of the vein at the beginning of the deviation. Lastly, the other supposition respecting the deviations cannot be very exact either. We shall therefore employ the formula which these hypotheses furnish only because, as will be seen further on, its consequences agree fairly well with experiment.
+
+Let us now occupy ourselves with the diminution of pressure on the back of the plane. To arrive at it, let us treat in the first place the case in which, the atmosphere being motionless, the plane, at first at rest, suddenly quits its position with a velocity $u$ perpendicular to its surface.
+
+In this case the space which the plane leaves behind it, and in which a vacuum would be formed if the air were not set in motion, will be filled by the slice of fluid which touched the plane. By reason of the magnitude of the atmospheric pressure and the short time which it requires to give to the air in a vacuum a velocity equal to that of the plane, this slice will immediately take this same velocity perpendicularly to the surface of the plane. The other particles of air surrounding the outline of this plane will not have time to come at once into this very thin vacant slice. The latter will be filled only by the particles which touched the plane the instant before. These particles in their turn leave a space which will likewise be filled almost entirely by the air which was behind them, and so on, so that a continuous current will begin to be established. This current will, however, die away quite near the plane, as we shall presently explain.
+
+If we now conceive a very great mass of air bounded by an imaginary envelope of which the plane forms part at the instant when it begins to move, the latter, on taking its velocity, will determine the discharge of the air contained in this reservoir, as would take place through an
+
+#### [Page 153](paper.pdf#page=165)
+
+orifice which this plane had kept closed. The velocity of this discharge must necessarily be equal to that of the plane. The imaginary envelope of the reservoir being sufficiently extensive for the absolute velocities of the particles of air which it touches to be almost nothing, the pressure against this envelope will be sensibly equal to the atmospheric pressure, with the exception of a small portion which very closely surrounds the orifice. The velocity of discharge instantaneously attaining that of the plane, which it can no longer exceed, the velocities in the reservoir, already very small, will undergo no sensible change, since this discharge is not accelerated. The motion may therefore be considered permanent. Still denoting by $p$ the height of the column of water which produces the pressure against the plane, that is to say, in the issuing vein, by $P$ the corresponding height for the atmospheric pressure which acts upon the envelope of the reservoir while it contracts insensibly, by $u$ the velocity of the plane and by $\pi$ and $\varpi$ the weights of the unit of volume of water and of air, we shall have the relation established in Article (90) on replacing in it the pressure $p_0$ in the reservoir by the atmospheric pressure $P$ and regarding $p$ as the pressure in the issuing vein or against the plane. Thus we may put
+
+$$
+\pi\log\left(\frac{P}{p}\right)=\frac{\varpi}{P}\frac{u^2}{2g}.
+$$
+
+But as $\log\left(\dfrac{P}{p}\right)$ is very small, we may replace it by $\dfrac{P-p}{p}$, or by $\dfrac{P-p}{P}$, which differs little from it, since $P$ and $p$ differ little from each other. We have therefore
+
+$$
+\pi(P-p)=\varpi\,\frac{u^2}{g}.
+$$
+
+If we call $B$ the area of the plane, $\pi B(P-p)$ will be the diminution of total pressure due to its motion. We have therefore
+
+$$
+\pi B(P-p)=\varpi B\,\frac{u^2}{2g},
+$$
+
+that is to say, theoretically the total diminution of pressure against the back of the plane is equal to the weight of a column of air at atmospheric density, which would have for base the area of the plane and for height that which is due to the velocity of this plane.
+
+#### [Page 154](paper.pdf#page=166)
+
+Let us now see how this pressure continues during the motion, and how the phenomenon always presents the circumstances necessary for the application of the above formula. If a current were established behind the plane, as would happen in a conducting pipe where this plane formed the base of a movable piston which receded while the reservoir supplying the current remained in the same place, there would be no difficulty. The pressure would remain upon the plane what it remains in the pipe where the velocity is constant, and the above formula would be very exactly applicable at every instant. But as the current of air can exist behind the plane only in virtue of a diminution of pressure, the external air which surrounds it will not long allow either this diminution of pressure or the current which it determines to subsist. It will restore the pressure of the atmosphere and by degrees annihilate the velocities. At the same time this air will unite with that which keeps up the flow against the plane, so that it will in its turn come to pass into the issuing vein. There will thus be established a permanence of velocities and of density with respect to the plane, in such a manner that at each instant these two elements will resume the same values at the same distances from the plane. The kind of reservoir which we have considered must then at each instant embrace different particles. We must conceive it to change its place in space, without there resulting, however, for the particles of air which compose it, any velocities other than those which the steady flow in a motionless reservoir admits of at each instant. There will occur here, as in waves, a displacement of the geometrical locus where certain velocities are produced, without there being on that account any transport of the material particles other than the small displacement which results from the velocities prevailing in the small extent where they are sensible. We may further compare what takes place here through the effect of the motion of the plane to what would be produced if the orifice of a reservoir were made in a plate sliding in grooves against a wall, and the orifice were continually displaced. Then if the time necessary for the flow to attain permanence is so short that the orifice has not sensibly changed its place during this time, the flow will take place as if the latter did not move. This is what will also take place in the case which occupies us. The permanent velocity of discharge being produced
+
+#### [Page 155](paper.pdf#page=167)
+
+instantaneously, the displacement of the orifice will not prevent the application of the formula for permanent flow.
+
+Now if we wish to proceed to consider the movable plane as moving not only perpendicularly to its direction, but also in the direction of its surface, in such a manner that the velocity makes an angle $\alpha$ with this surface, this second displacement of the reservoir and of the orifice will no more prevent the application of the formula for the pressure behind the plane. Only we must observe that the air which rushes into the slice left vacant by the plane at each instant will always take a velocity perpendicular to its surface, since, if we neglect friction in comparison with the considerable pressures sustained by all the particles of air which touch it, these pressures are directed normally to this plane. Thus the flow, which we liken to that which takes place through an orifice, will take place with the velocity which the plane has perpendicularly to its surface, that is to say, with the velocity $u\sin\alpha$. The total diminution of pressure against the plane will therefore be
+
+$$
+\varpi B\,\frac{u^2\sin^2\alpha}{2g}.
+$$
+
+If we now return to the case in which it is no longer the plane which is movable, but the air alone which comes to meet it with a velocity $u$ making an angle $\alpha$ with its surface, we shall remark, as we have said, that the pressure cannot be changed by communicating to the air and to the plane a velocity equal and opposite to that of the plane. The latter will then be motionless, and the air will come to meet it with a velocity $u$ making an angle $\alpha$ with its surface. The depression in this last case will therefore still be
+
+$$
+\pi B\,\frac{u^2\sin^2\alpha}{2g}.
+$$
+
+If to this expression we add that which we gave as a fair approximation for the pressure on the other side of the plane where it receives the action of the wind, namely $\varpi B\,\dfrac{u^2\sin^2\alpha}{g}$, we shall have for the total pressure
+
+$$
+\frac{3\pi Bu^2\sin^2\alpha}{2g}.
+$$
+
+#### [Page 156](paper.pdf#page=168)
+
+On comparing this expression with the results of Borda’s experiments for small surfaces of a few square inches, this value would be too great by about one half. This must be due chiefly to the expression for the pressure on the side of the wind, which supposes that the filaments quit the plane in the direction of its surface. This hypothesis, which becomes inexact at the boundary, must be much less applicable to small surfaces. But we shall see that for the sails of a windmill this formula will furnish us for the work values approaching fairly near to what experiment gives.
+
+**(93)** To deduce from the preceding expression the work received by the plane when it is in motion at the same time as the air, and possesses a velocity $v$ in any direction whatever, making an angle $\beta$ with that of the wind, we shall first seek the pressure normal to the plane by bringing the latter back to rest. For this purpose we shall conceive that we communicate to it, as well as to the atmosphere, a velocity equal and opposite to that which it has, so as to render it motionless. The velocity of the air will then become the resultant of the two velocities $u$ and $v$, its value will be $\sqrt{u^2+v^2}$ and the sine of the angle which it makes with the plane will be $\dfrac{u\sin\alpha-v\sin\beta}{\sqrt{u^2+v^2}}$. We shall therefore replace in the preceding formula $u^2$ by $u^2+v^2$ and $\sin^2\alpha$ by $\dfrac{(u\sin\alpha-v\sin\beta)^2}{u^2+v^2}$. We shall thus have for the pressure
+
+$$
+\frac{3\varpi B}{2g}\,(u\sin\alpha-v\sin\beta)^2.
+$$
+
+To obtain the work transmitted to the plane in the unit of time, it will suffice to take the component of this force in the direction of the velocity $v$ and to multiply this component by the space traversed in this unit of time, that is to say, by this velocity. We shall thus have
+
+$$
+\frac{3\varpi B}{2g}\,(u\sin\alpha-v\sin\beta)^2\,v\sin\beta.
+$$
+
+Such is the approximate expression for the work received by a movable plane through the effect of the wind, $u$ here denoting the velocity of this wind, $v$ that of the plane, $\alpha$ and $\beta$ the angles which these velocities make with this plane, $B$ its area and $\varpi$ the weight of the unit of volume of air.
+
+If the plane moves in the direction of the wind, we have $\beta=\alpha$, and the work becomes
+
+#### [Page 157](paper.pdf#page=169)
+
+$$
+\frac{3\varpi B}{2g}\,(u-v)^2\sin^2\alpha.
+$$
+
+If this same plane moves perpendicularly to the velocity of the wind, we have $\sin\beta=\cos\alpha$ and the work which it receives in the unit of time becomes
+
+$$
+\frac{3\varpi B}{2g}\,(u\sin\alpha-v\cos\alpha)^2\,v\cos\alpha.
+$$
+
+It is this last expression which we shall employ for the elements of a windmill sail.
+
+#### [Page 158](paper.pdf#page=170)
+
+## Chapter Four
+
+**Distinction between the Parts which compose Machines intended to produce a Continuous Effect. Theory of Flywheels. On the Means of collecting from Motors the Work which they place at our Disposal, 1°. for Waterfalls, 2°. for Men and Animals, 3°. for Heat employed to form Steam, 4°. for the Action of the Wind. On the Conditions to be fulfilled in order to derive the greatest possible Quantity of Work from each of these Motors. Numerical Values hitherto known for these Quantities at their *Maximum*. How the Bases of Contracts concerning Motors should be established. On the Mechanical Means of measuring Work. On Experiments respecting the Losses of Work in Transfers of Motion. On the different Useful Effects and how they may be produced with a greater or less Expenditure of Work. Distinction between the Losses which relate to these Effects and those which do not. On the Means of evaluating by Experiment the Quantities of Work required by the different Useful Effects. Approximate Numbers for some of these Quantities.**
+
+**(94)** The machines in which we must consider the economy of work are those whose object is to produce an effect or a manufacture which is repeated indefinitely. Such are those the motion of which is maintained by currents of water, by steam, by the wind or by animals working in a continuous manner. It is clear that in these machines, the least loss of work recurring incessantly and coming in deduction of the quantities of labor accomplished, we have great interest in avoiding these losses. It would not be so with a machine intended to move rarely or never to employ more than a very small quantity of work.
+
+Most machines intended for continuous manufacture may be divided into three parts which are studied almost separately, 1°. the
+
+#### [Page 159](paper.pdf#page=171)
+
+part intended to collect the greatest possible quantity of work from the source which furnishes it and to render this work easily transmissible, 2°. the part intended to transmit it to tools designed to produce the useful effect which we wish to obtain, 3°. lastly, these tools themselves.
+
+The study of that part of the machine which is intended to collect work from its first source belongs chiefly to the domain of Dynamics. The study of the part intended to transmit motion belongs chiefly to the province of Geometry. Nevertheless, with respect to the means of diminishing the friction and the vibrations which absorb or divert the work, it belongs also to the domain of Mechanics. Lastly, the study of the tools is connected with that of the art of manufacture. It does not ordinarily belong to the province of Mechanics.
+
+These three parts have no very definite points of demarcation. They do not exist in all machines, and are sometimes blended so as to present only two or even a single one of these parts. But it is well in theory to consider each of them separately. It will be chiefly to the first part that we shall apply theoretical considerations in order to deduce from them the principles which ought to guide us in its construction.
+
+**(95)** Before occupying ourselves with it, we shall speak of an accessory which is added sometimes to one, sometimes to another of these parts of a machine, and whose object is to prevent certain velocities of rotation about fixed axes from varying too much when the driving work and the resistant work do not increase equally. We shall see presently, when we speak of the means of collecting the work of different motors, what advantage there is in preventing too sensible variations in the velocities of rotation of certain axes. Without entering for the moment into any details on this subject, we shall at first occupy ourselves only with the means of attaining this object.
+
+Let us suppose first, for the simplest case, that the velocities of the different parts of the machine preserve the same ratios to one another during the motion, so that, the velocity of a certain point being $v$, those of the other points may be represented by $av$, $a$ being a coefficient which does not vary with the time but which will depend upon the point of the machine whose velocity $av$ expresses. The sum of the living forces $\Sigma\,\dfrac{pv^2}{2g}$ will become
+
+#### [Page 160](paper.pdf#page=172)
+
+$$
+\frac{v^2}{2}\,\Sigma\,\frac{Pa^2}{g}.
+$$
+
+The quantity $\Sigma\,\dfrac{pa^2}{g}$ depends both on the ratios between the velocities as determined by the construction of the machine and on the choice of the point whose velocity $v$ has been taken as the term of comparison. In the case, for example, where we had three systems of rotation communicating their motion to one another by toothed wheels in such a manner that the angular velocities were in the ratio of the numbers $m$, $n$, $p$, if the velocity $v$ relates to a point at a distance $R$ from the axis of the first system, we shall have, calling $k$, $k'$, $k''$ the moments of inertia about the three axes of rotation,
+
+$$
+\Sigma\,\frac{pa^2}{g}=\frac{1}{R^2}
+ \left(k+\frac{n^2}{m^2}\,k'+\frac{p^2}{m^2}\,k''\right).
+$$
+
+Let us set down the equation of living forces, taking the integrals from the instant when the velocity has a value $v_0$ which we wish to preserve as nearly as possible. We shall have, still denoting by $\int P\,ds$ the driving work, by $\int P'\,ds'$ the resistant work and by $v$ the velocity at the end of the time under consideration,
+
+$$
+\Sigma\int P\,ds-\Sigma\int P'\,ds'
+ =\frac12(v^2-v_0^2)\,\Sigma\,\frac{pa^2}{g}.
+$$
+
+If the two quantities $\Sigma\int P\,ds$, $\int P'\,ds'$ increased equally from a certain instant, the velocity $v$, the only quantity variable with the time in the second member, would no longer vary from that instant. But in many machines the quantities of driving and resistant work $\Sigma\int P\,ds$, $\Sigma\int P'\,ds'$ do not increase equally. One of the two, for example, may vary in a discontinuous manner while the other may increase uniformly, so that their difference would vary like the differences of the ordinates of two curves, one of which proceeds by leaps while the other is sensibly a straight line. Both may also increase discontinuously, but without keeping pace with one another, so that their difference continually changes its value. This variation in the first member of the above equation occasions one in the value of the velocity $v$. But it is important to remark that this change will be the smaller in comparison with $v_0$ the greater the coefficient $\Sigma pa^2$. We may always, by increasing the masses
+
+#### [Page 161](paper.pdf#page=173)
+
+in motion, and especially those which have the greatest velocity, render this coefficient sufficiently great for a given variation in the first member to change $v$ by only a given fraction. It is here with the change of velocity nearly as with the change of level in a basin where water enters by an upper opening and issues by a lower one. The liquid entering or issuing unequally, the reservoir will not remain equally full, but if its capacity is considerable in comparison with the inequalities between the quantities of water which it receives and which it lets out, the height of the water will vary in a manner little sensible. We may compare the water which enters the reservoir to the driving work, the water which issues to the resistant work, the water contained in it to the sum of the living forces, that is to say, to the available work, and lastly the height of the liquid in the reservoir to the velocity $v$ of one of the points of the machine. This analogy is fitted to render sensible the proposition that the greater the sum of the living forces, the less sensible are the changes of velocities due to the inequalities between the increments of the driving work and of the resistant work.
+
+Let us see how we may calculate the deviations of the velocity $v$ and how we may contrive to confine them within given limits. Let us denote by $D$ the greatest inequality which can take place between the driving work and the resistant work from an instant at which the velocity $v$ has a value $v_0$ which we wish to endeavor to preserve, and represent by $\dfrac{v_0}{n}$ the fraction of the velocity $v_0$ which forms the greatest increment we are willing to allow this velocity to take. The equation of living forces will give
+
+$$
+D=\frac12\left\{\left(v_0+\frac{v_0}{n}\right)^2-v_0^2\right\}
+ \,\Sigma\,\frac{pa^2}{g},
+$$
+
+or
+
+$$
+D=\frac{v_0^2}{2}\left(\frac{2}{n}+\frac{1}{n^2}\right)
+ \,\Sigma\,\frac{pa^2}{g}.
+$$
+
+We see therefore that if we give ourselves, on the one hand, the velocity $v_0$ and the fraction $\dfrac{v_0}{n}$ which is to limit its deviations, and on the other, the greatest variation $D$ between the increments of the quantities of driving work and resistant work, we shall deduce from them the coefficient $\Sigma pa^2$. The smaller the fraction $\dfrac1n$ is to be, the greater this coefficient must be.
+
+#### [Page 162](paper.pdf#page=174)
+
+As we may ordinarily neglect the fraction $\dfrac{1}{n^2}$, it will suffice in practice to put down the equation
+
+$$
+D=\frac{v_0^2}{n}\,\Sigma\,\frac{pa^2}{g}.
+$$
+
+To satisfy this condition we add to the machine what is called a flywheel or regulator, that is to say, a body turning about an axis and giving a great value to $\Sigma\,\dfrac{pa^2}{g}$. In order that this quantity may be as great as possible, we must put this flywheel about the axis which turns most rapidly and contrive that the mass which forms it be disposed in such a manner as to have a great moment of inertia with respect to the axis of rotation.
+
+Let us now suppose that the construction of the machine is such that the velocities of some of the bodies composing it cannot preserve constant ratios to the other velocities, as happens when there are reciprocating motions. It is then clear that it is only for the assemblage of bodies capable of preserving uniform velocities that we can regulate the motion and render the velocities sensibly constant by adding a flywheel. In this case, even though the driving work and the resistant work were always to increase equally and consequently the total sum of the living forces were not to change, since a part of the velocities cannot remain uniform and the portion of the sum of the living forces corresponding to these velocities will alternately increase and diminish, the other portion of the sum of the living forces, for the rest of the machine, must of necessity diminish or increase in the contrary sense. This latter portion being expressed by $\dfrac{v^2}{2}\,\Sigma\,\dfrac{pa^2}{g}$, the velocity $v$ of a certain point of this part of the machine must vary. We shall always in this case make the variations the smaller the more we increase the coefficient $\Sigma\,\dfrac{pa^2}{g}$, which we shall do in like manner by adding a flywheel whose velocity increases and decreases with $v$.
+
+If we still compare the driving work to the water which enters a basin, the resistant work to that which issues from it, and the living force of the whole portion of the machine capable of taking constant velocities
+
+#### [Page 163](paper.pdf#page=175)
+
+to the water which is contained in this reservoir, we must suppose, in the case which occupies us, that the reservoir communicates with a cylinder filled with water whose level is forced to vary by the reciprocating motion of a piston. The variable volume of the water contained in the cylinder will represent the living force of that part of the machine whose velocities cannot remain constant when the others are so. Here, even though the water which enters the reservoir were at every instant equal to that which issues from it, the change of level which must of necessity occur in the cylinder would occasion one more or less sensible in this reservoir. But the greater the capacity of the latter, which we wish to compare to the coefficient $\Sigma\,\dfrac{pa^2}{g}$ for the part of the machine which we wish to regulate, the less sensibly will the level of the water, which we may compare to the velocity $v$, be changed by the alternate action of the piston.
+
+By adding a flywheel to the machine we may, in this case as in the preceding, confine the deviations of the velocity $v$ to less than the fraction $\dfrac1n$ of its value. To make sure that we have satisfied this condition by certain dimensions given to the flywheel, we shall first take for this velocity a limit which we know to be superior to the values it can take. This will always be easy, as will be better understood when we have spoken of the employment of motors. Starting from this limit we shall easily find the living force which it entails for the reciprocating system in the position where this system has the most of it. As we suppose that in this case the total sum of the living forces of all the parts of the machine does not vary, we shall thus have an upper limit for the variation relating to the part which we wish to regulate. Calling this limit $D$, we shall have approximately, for any velocity $v_0$ whatever,
+
+$$
+D>\frac12\left[\left(v_0+\frac{v_0}{n}\right)^2-v_0^2\right]
+ \,\Sigma\frac{pa^2}{g},
+$$
+
+or approximately
+
+$$
+D>\frac{v_0^2}{n}\,\Sigma\,\frac{pa^2}{g}.
+$$
+
+So that if this inequality leaves the fraction $\dfrac1n$ too great for the
+
+#### [Page 164](paper.pdf#page=176)
+
+smallest values of $v_0$ which we can foresee, we shall dispose the flywheel in such a manner that it increases the coefficient $\Sigma\,\dfrac{pa^2}{g}$.
+
+Let us suppose lastly that we have to consider at once in the same machine the two circumstances which influence the variation of the velocity we wish to regulate, namely, the inequality in the increments of the quantities of work and the obligatory alternations in the living forces of the reciprocating system. To pursue the comparison with the reservoir of water, we must suppose inequalities between the quantities of liquid which enter and those which issue from it, while, on the other hand, the action of a piston in a cylinder communicating with the basin periodically adds and withdraws water and contributes to changing the level which we should wish to render sensibly constant.
+
+To find approximately in practice a limit to the variation of the velocity which we wish to render constant, and thus to make sure that it will not change too much, we may suppose the most unfavorable case, that is to say, that in which the two causes of variation influence in the same sense the living force of the part of the machine which we wish to regulate. We shall first seek the greatest change which the variation of living force can produce. We shall add to it that which proceeds from the greatest inequalities of increment between the driving work and the resistant work, and by employing this sum as we have previously done with the quantity $D$, we shall always have the means of disposing the flywheel so that the velocity to be regulated shall not vary by a given fraction. These approximate calculations will suffice in practice and will present no difficulties in their applications.
+
+**(96)** We are now going to examine in machines the part intended to collect the greatest possible quantity of work from the motor. It requires for each species of motor a particular study, which would become very long if we wished to enter into all the details of construction. We shall occupy ourselves with it here only to give general principles respecting the economy of work and to establish some rules which result from these principles.
+
+We shall examine successively the apparatus intended to collect work and transmit it to any wheel of a train of gearing, when we derive it, 1°. from currents of water, 2°. from men and animals, 3°. from steam, 4°. from currents of air.
+
+#### [Page 165](paper.pdf#page=177)
+
+**(97)** Let us first occupy ourselves with the employment of the work furnished by currents of water. We shall give a little more detail respecting this motor than respecting the others, first because it is the most common and further because several of the considerations into which we shall enter will afterwards apply to the other motors.
+
+The water which flows in a river or in a canal receives from gravity a quantity of work whose measure is the weight of this water multiplied by the vertical height through which its center of gravity has descended. This work would all be employed in continually increasing the velocity of the fluid were it not for the resistant forces produced by friction, which absorb it entirely. Once there is no longer any increase of the velocities in the current, and the river or canal has assumed what is called a regimen, that is to say, a constant velocity, we may say that the work due to the weight of the water which makes its way from the land to the sea is employed in effecting this transport by overcoming the friction which results from it, just as the draught of horses effects that of merchandise upon roads. This work required by the transport of the water is the more considerable the greater the velocity, since friction increases with the rapidity of the current. It follows that to obtain a certain velocity we must have a slope which produces sufficient work. The current furnishing a determinate quantity of water, the section of the river depends upon the velocity. When therefore we have the means of increasing this section, either by keeping the waters higher in their bed or by allowing them to spread in breadth, we may diminish the velocity and hence diminish also the slope necessary to furnish the work which friction must absorb. This is what is done by means of weirs or dams. They save a portion of the work which would be lost by the increase of friction that a greater velocity than is necessary would produce, and this portion saved is transmitted to mills where it is employed in various manufactures. But when once the slope has become very slight, we should increase the inundations in an enormous proportion if we wished to diminish it still further to save a very small quantity of work. We can therefore never dispose in a day of more work than the product of the weight of the water furnished by the river in this time multiplied by the vertical height by which we may diminish the total fall without making the section too great and without producing
+
+#### [Page 166](paper.pdf#page=178)
+
+inundations. Thus each locality fixes a limit to the work which can be rendered available in a river.
+
+We must remark that a current of water cannot furnish, even in theory, all the work due to the height by which the fall may be diminished. For at each dam where we establish a machine intended to collect the work due to the fall which it forms, all the water of the river must enter the machine and afterwards issue from it without immediately occupying a space as great as that of the river. Consequently, in order to issue from this machine it must take a velocity greater than that which it had in the river. Now these increments of velocity require the employment of a certain portion of work, which is afterwards lost in the current through friction. We render this portion as small as possible by not unduly contracting the space through which this discharge takes place, but we always lose in this manner some decimeters of fall. As this height lost may vary in the different machines, and as its diminution is a perfection to be attained, it is proper, when we wish to appreciate these machines, to compare the work which they collect with that which is due to the total fall. This latter will be measured by taking the vertical distance which separates the surfaces of the two currents at some distance above and below the dam, where the river has a regular course.
+
+**(98)** It is well to remark that when we speak of the greater or less quantity of work available by the fall of water which a current forms, it is understood that this work is calculated for a given time, for example, for a day. A descending stream being an indefinite source of work, we must, to give an idea of this source, state what it produces in a certain unit of time, as in one second or in 24 hours. There is here an analogy between the evaluation of a source of work and that of a source of water. When we evaluate the yield of a spring we do so by means of the water which it can furnish in a given time. We sometimes employ for this purpose a certain unit called the *fountain inch*. We might take an analogous unit for continuous sources of work. Such would be a definite number of units of work furnished in a certain time. But, after all, it does not appear very necessary to introduce yet another word, which we may always dispense with by stating the work furnished per day, per hour or per second.
+
+#### [Page 167](paper.pdf#page=179)
+
+It would perhaps be too much to introduce two new denominations, and in that case the preference must be given to the absolute unit over the unit of continuous product. This second may be more easily expressed by means of the first than the latter could be stated by means of the other. It is with units of work as with those of measures of capacity for liquids. We should dispense more readily with the fountain inch as the unit of continuous product than with the pint or the liter as absolute units. We should therefore not be of the opinion of some geometers who had proposed to appropriate the word *dyname* to the unit of a continuous source of work, without giving any name to the other unit. We may, moreover, retain for the former the denomination in use of *the force of a horse*. We shall explain its meaning a little further on in speaking of the work of the horse.
+
+**(99)** The means most in use for collecting the work due to the weight of the water which descends from an upper to a lower current are bucket wheels and paddle or blade wheels. In bucket wheels we draw the water from the reach at its surface and cause it to arrive upon the wheel with little velocity. It enters pails or buckets which carry it slowly down while it transmits to them the work due to its weight. In paddle or blade wheels we draw the water from the pond by a lower orifice. This liquid, arriving upon the paddles with the velocity due to the fall, produces upon this wheel a part of the total work which it can transmit, that is to say, of its living force.
+
+We shall remark that there is no very marked distinction between the terms *buckets* and *paddles* or *blades*. To conform to usage and avoid all embarrassment in this respect, we shall call *buckets* what is intended to receive the water in wheels where it acts principally by its weight, and we shall call *paddles* and *blades* what is intended to receive the water when it acts only by its acquired velocity. Blades are simple planes. Paddles are rather curved surfaces or kinds of vessels or canals into which the current easily enters and from which it easily issues. These two latter denominations are sometimes employed one for the other.
+
+To transmit the work of a fall of water, other systems again have been devised besides bucket wheels and paddle or blade wheels. But they all come under either the first mode, where we cause the water to act by its weight, allowing it to acquire but very little
+
+#### [Page 168](paper.pdf#page=180)
+
+velocity, or the second, where the work due to the descent of the water begins by accumulating upon this liquid to give it a certain velocity, which it afterwards loses in great part in transmitting to the machine a quantity of work whose theoretical *maximum* has for its measure the living force which it possesses. We may also combine arrangements which partake of these two systems, but the study which we shall make of the latter will suffice to enable us easily to appreciate all the other combinations.
+
+**(100)** Let us first occupy ourselves with bucket wheels, that is to say, those in which the water is received before having acquired a great velocity, to act by its weight while it descends. Let us examine in the first place what we may recognize without calculation.
+
+It is clear that the work transmitted to the buckets will be the greater the greater the portion which they receive of the descending water and the less the relative velocity with which the latter enters them with respect to the buckets, since it is this relative velocity which gives rise to the losses of work due to the seething, to the friction and to the vibrations which the wheel may take and communicate to the surrounding ground. It is equally evident that the water, quitting the buckets with their velocity, will still possess a certain living force and will not have transmitted all the work due to the fall. Consequently we must give the wheel as little velocity as possible. It suffices that the water of the river can flow away by thus passing through the buckets. If then we have more water to pass through them, it will be better to give these buckets more breadth than to increase their velocity. Nor must we give too great a thickness to the sheet of water which they receive, because there would be too sensible a difference between the velocities at the top and bottom of this sheet, and there would result from it more sensible friction and vibrations on its entrance into these buckets. As the water arriving upon the wheel must pass through a space which local circumstances ordinarily limit, it must necessarily have a certain velocity. To turn this velocity to the greatest possible advantage, as we shall presently explain, we cause the water to arrive a little below the center of the wheel, at the point where the direction of the velocity of the buckets is nearly that of the sheet which comes to meet them. We must also take care to fit the wheel closely in a canal which prevents any part of the water furnished by the reach from flowing in the millrace without entering the buckets. It is clear,
+
+#### [Page 169](paper.pdf#page=181)
+
+in fact, that this liquid, which they do not receive, can transmit no work to the wheel, and that what issues from them before reaching the bottom of the fall does not transmit all the work which it receives from gravity and which it might have communicated.
+
+The weight of the water furnished by the fall and entering the buckets will produce, by its descent from the upper to the lower reach, a quantity of work which will be divided into two parts. One portion will be employed in giving the water which arrives upon the wheel a certain living force. The other will be transmitted to the buckets while they descend with the liquid. The first portion, that is to say, the living force which the water has on entering the bucket, will be divided into three parts. A first will be lost in the seething of the water and in vibrations of the bucket and of the wheel. A second will be transmitted to this bucket and will produce a certain driving work which the wheel will transmit in addition to that due to the weight of this water while it remains in the bucket. Lastly, a third will be the living force remaining to the water on quitting the bucket. It is clear that of these three parts one alone will be usefully employed. The other two will be lost without profit. We must therefore endeavor to render the sum of these two losses as small as possible. Now for this purpose it suffices to make the wheel turn as slowly as possible and to cause the water to enter the bucket with a small velocity. But we cannot diminish this latter velocity indefinitely, for the water furnished by the river, or at least that which we wish to use per minute, for example, must pass through a certain opening to reach the buckets. Hence there is, according to the locality, a velocity which is a *minimum*. The greater this opening, that is to say, the broader the bucket wheel, the less work will be lost. But as the savings of work amount to very little once we have reduced the velocity to a certain *minimum*, and as it would then cost more in construction to increase the breadth of the wheel and of the millrace than we should gain by saving a small fraction of work, we stop at this point.
+
+We must therefore propose to ourselves this question. When the velocity of the water arriving in the buckets is determined, what velocity must we give the wheel that it may receive the *maximum* of work, that is to say, that the two losses of which we have just spoken may be a *minimum*? After first treating this question for the work transmitted
+
+#### [Page 170](paper.pdf#page=182)
+
+immediately to the buckets or to the wheel which carries them, we shall return further on to the case where the work which we wish to render a *maximum* is that which may be furnished by an interior wheel or by any other part of the machine receiving its motion by more or less complicated transfers, which cause still another portion of the work to be lost.
+
+**(101)** Let us suppose the buckets sufficiently shallow and the sheet of water sufficiently thin to allow us to regard as equal all the velocities of the different points of these buckets, and likewise those of the different particles of water which enter them. We shall also admit that by reason of the great mass of the wheel and of the movable systems which it sets in motion, the velocity of rotation of this wheel remains very sensibly constant, so that we may liken the buckets to vessels having a uniform motion. Let us denote by $u$ the velocities common to all the particles of water, by $v$ the velocity of the bucket, by $\alpha$ the angle of these two velocities and by $P$ the weight of the water which flows during the unit of time. A portion of the living force possessed on entering the bucket by the water which has flowed during the unit of time will be transmitted to the wheel. This portion, in virtue of what we have said (Article 86), will be
+
+$$
+P\,\frac{v(u\cos\alpha-v)}{g}.
+$$
+
+This expression increasing with $\cos\alpha$, that is to say, as $\alpha$ diminishes, we must endeavor to render this angle as small as possible. We attain this end by causing the sheet of water to arrive, as we have said, at a point of the wheel where the buckets move in a direction differing little from that of this sheet. But as it is impossible to render this angle $\alpha$ quite null, since the water must enter the buckets through the openings which they present, we must leave $\cos\alpha$ in the expression for the work transmitted.
+
+The value of $v$ which renders this work a *maximum* is $v=\dfrac{u\cos\alpha}{2}$. Thus, in order that we may lose the smallest possible portion of the living force of the water on its entrance into the bucket, the velocity of the latter must be half that of the sheet, this velocity being estimated in the direction of the other. The work then transmitted by the sole effect of the acquired velocity $u$ is $P\,\dfrac{u^2\cos^2\alpha}{4g}$, that is to say, a little less than
+
+#### [Page 171](paper.pdf#page=183)
+
+half the living force $P\,\dfrac{u^2}{2g}$ which the water possesses on entering these buckets.
+
+If $h$ denotes the height through which the center of gravity of the water descends while it remains contained in the bucket, the work transmitted to the wheel by the weight $P$ of fluid which is received in the unit of time will be $Ph$. Adding to it that which proceeds from the velocity acquired when the liquid arrives upon the wheel, we shall have for the total work
+
+$$
+Ph+P\,\frac{v(u\cos\alpha-v)}{g}.
+$$
+
+For $v=\dfrac{u\cos\alpha}{2}$, its value, which is a *maximum*, becomes
+
+$$
+Ph+P\,\frac{u^2\cos^2\alpha}{4g}.
+$$
+
+According to this formula, of all the work due to the fall, which is very nearly $Ph+P\,\dfrac{u^2}{2g}$, we should lose only the quantity $P\,\dfrac{u^2}{2g}\left(1-\dfrac{\cos^2\alpha}{2}\right)$, that is to say, a little more than half the living force of the water on its arrival upon the wheel. However, as in practice it is difficult for all the liquid to be received in the buckets and not to quit them before reaching the bottom of the fall, we hardly collect at most more than seven to eight tenths of the total work, that is to say, of the weight of the water multiplied by the height of the fall.
+
+If in the general expression for the work transmitted to the wheel, namely $Ph+P\,\dfrac{v(u\cos\alpha-v)}{g}$, we make $v=u\cos\alpha$, it reduces to $Ph$. If $v$ were greater than $u\cos\alpha$, the term $P\,\dfrac{v(u\cos\alpha-v)}{g}$ changing sign, the work transmitted would become less than $Ph$ and would diminish indefinitely as $v$ increased. This evidently results from the circumstance that, the bucket having a greater velocity than the water which issues from the upper reservoir, this water would be pushed in the direction of its motion and would press in the contrary direction upon the upper part of the bucket, so as to oppose the motion of the wheel. There would thus be produced a resistant force and a resistant work which would be deducted from the driving work $Ph$ produced by gravity through the descent of the water.
+
+It would at first appear, according to the preceding formula, that if $v$ became very small and finally zero, the work would remain equal to $Ph$. This result,
+
+#### [Page 172](paper.pdf#page=184)
+
+to be true, would suppose that the same weight $P$ of water always passes through the wheel during the unit of time. But it is clear that when $v$ is less than $u$, in order that this condition may be fulfilled, the section of the current which fills the buckets and which descends with a velocity $v$ while the wheel turns must be greater than that which it had on entering the bucket with the velocity $u$, and this in the ratio of $u$ to $v$. The size of the buckets fixes a limit to $v$ below which the water furnished by the upper current in the unit of time would no longer all pass through the buckets. For values of $v$ smaller than this limit, the quantity which must be put in the above formula in place of $P$, to represent the water received by the wheel during the unit of time, would go on decreasing proportionally to $v$. It follows, as we shall see, that if the velocity of the buckets which becomes small enough for them to begin to be full is still greater than that which would have corresponded to the *maximum* had these buckets been larger, it will be the one suited to the *maximum* in this case, so that the work received by the wheel would go on decreasing if this velocity diminished.
+
+In fact, if we denote by $v_0$ this velocity of the buckets which begins to be small enough for the sheet of water to fill them, we must for smaller velocities reduce the work collected in the ratio of $v$ to $v_0$, so that, denoting it by $T$ so long as $v$ is greater than $v_0$, it will become $T\,\dfrac{v}{v_0}$ once $v$ is smaller. It is easy to see that this latter work $T\,\dfrac{v}{v_0}$ decreases with $v$ from the instant when $v=v_0$, provided, however, that this value $v_0$ is not much greater than that which renders $T$ a *maximum*, that is to say, than $\dfrac{u\cos\alpha}{2}$. In fact, we know that a function decreases with the variable when its derivative is positive. The derivative of $T\,\dfrac{v}{v_0}$ becomes, for $v=v_0$, $\dfrac{dT}{dv}+\dfrac{T}{v_0}$, a quantity which is positive so long as the term $\dfrac{dT}{dv}$ has not a negative value equal in magnitude to $\dfrac{T}{v_0}$. Now when $T$ is a *maximum* we have $\dfrac{dT}{dv}=0$. We see therefore that after this *maximum*, so long as the negative value of $\dfrac{dT}{dv}$ is not somewhat great, the function $T\,\dfrac{v}{v_0}$ decreases with $v$. Thus, once the buckets are full, that is to say, once $v$
+
+#### [Page 173](paper.pdf#page=185)
+
+becomes smaller than $v_0$, if this last value is not too much greater than $\dfrac{u\cos\alpha}{2}$, the *maximum* of work collected corresponds to the velocity for which the buckets are full. If this velocity $v_0$ is smaller than $\dfrac{u\cos\alpha}{2}$, the *maximum* of work still corresponds to $v=\dfrac{u\cos\alpha}{2}$. This is what happens most ordinarily, because we contrive to give the buckets sufficient capacity for all the water furnished still to pass through the wheel at this velocity.
+
+We may remark that when the velocity of the wheel is too small for the buckets to discharge the water furnished by the current, the latter then rises in the upper reach. This rise, however, soon comes to an end, first because it always produces a slight increase in the velocity of the buckets and consequently in that of the water which they carry down, and afterwards because a greater portion of the liquid flows between the buckets and the millrace, and soon this portion, which increases with the head at the entrance, suffices for the discharge of what could not pass through the buckets. Often also a weir which lets the water of the reach flow off freely when it rises above a given height likewise arrests this excess of elevation and causes all the water to be discharged without the buckets taking any more of it.
+
+Summing up the consequences of the preceding considerations, we shall say that when we have to do with a bucket wheel already established, for which the section and velocity of the current of water which we cause to enter it are likewise determined, if the capacity of the buckets allows all the water of the reach to pass through them with a velocity $v$ half the velocity $u\cos\alpha$, that is to say, that of the sheet of water which they receive, this velocity being estimated in the direction of that of the buckets, the work transmitted in the unit of time is a *maximum*, as we have just said, for $v=\dfrac{u\cos\alpha}{2}$. But when it is a question of establishing a bucket wheel and all its accessories, and we have the choice of the velocity $u$ itself and of the angle $\alpha$, we shall endeavor to diminish this angle by causing the water to arrive almost tangentially to the wheel. At the same time we shall diminish as much as possible the velocity $u$ with which the water arrives upon the wheel, which we shall do by increasing the breadth of the sheet as much as the locality permits. As this velocity must remain great enough for all the water which we can
+
+#### [Page 174](paper.pdf#page=186)
+
+dispose of in the unit of time to be discharged through the orifice, we shall endeavor further to turn to account the greatest possible part of the living force of the water which enters the buckets, by giving the latter only the velocity $\dfrac{u\cos\alpha}{2}$, provided that all the water furnished in the unit of time by the upper reach can still pass through these buckets. For this it will be necessary that the buckets, when full, form a current having a section nearly double that of the sheet of water before it enters them. If we failed even in a slight degree to fulfil this condition at the same time as that which relates to the velocity of the wheel, the loss of work from a part of the water being obliged to pass outside the buckets would exceed the gain we should have made by endeavoring to employ a portion of the living force of the liquid by means of a diminution of this velocity. It is for this reason that, to be quite sure that the buckets receive all the water possible in the unit of time, we prefer to give the wheel a velocity a little greater than would be strictly necessary. Often even, for economy in construction, in order to avoid having very broad buckets, we leave them a velocity nearly equal to that which the water has on entering them, and collect only the work due to the weight of the water while it descends. In this case, as we have just shown, the buckets being supposed full, if we gave the wheel a smaller velocity, the work collected would diminish.
+
+Thus, in all cases, there is for the buckets of a hydraulic wheel a velocity suited to the *maximum* of work to be collected by the wheel in the unit of time. We shall say farther on how, in the first establishment of the other parts of the machine, we succeed in so disposing things that this velocity is produced.
+
+**(102)** Let us now examine the analogous theory for wheels with paddles or blades (\*), that is to say, for those in which the water issues from the reservoir by a lower opening and thus acquires a great living force which it transmits in part to the wheel without acting by its weight.
+
+We may distinguish two modes of construction of these wheels. In the first the millrace fits closely about the paddles so as to form
+
+*Note* (\*) The word *paddle* will be for us the generic term applying to everything which receives the shock of the water. These paddles will become blades when they are simple planes without a close-fitting enclosure.
+
+#### [Page 175](paper.pdf#page=187)
+
+vessels which are closed for an instant by this millrace after the water has entered them and which open again when the paddle clears the millrace. In the second mode the millrace does not fit closely about the paddles, and the water which they receive merely circulates so as to escape at the sides and even over the top.
+
+**(103)** Let us begin with the first mode, that is to say, that in which the millrace fits closely about the paddles long enough for the water which they have received to be unable to quit them until its center of gravity has only the velocity $v$ of the wheel. We may then liken the paddles and the millrace which encloses them to a vessel which moves in a certain direction with a velocity $v$, and from which water, after having entered with a velocity $u$ making a small angle $\alpha$ with this same direction, cannot issue before its center of gravity has lost its relative motion with respect to the vessel, that is to say, before it has taken the velocity $v$. Now we have seen in Article (87) that in this case the work transmitted to the vessel in the unit of time by a weight $P$ of water is
+
+$$
+P\,\frac{v(u\cos\alpha-v)}{g}.
+$$
+
+The *maximum* of this expression with respect to $v$ corresponds to $v=\dfrac{u\cos\alpha}{2}$. It then becomes equal to
+
+$$
+\frac{P}{2}\,\frac{u^2}{2g}\cos^2\alpha.
+$$
+
+As the angle is ordinarily very small, this work is sensibly equal to
+
+$$
+\frac{P}{2}\cdot\frac{u^2}{2g},
+$$
+
+that is to say, to half the living force which the water possesses at its entrance into the bucket. The other half of the living force is lost partly by the seething and the vibrations and partly by the velocity retained by the center of gravity of the water enclosed between two paddles at the moment when these quit the fluid. Thus in wheels so constructed that the millrace fits closely about the paddles on all sides, the latter collect the *maximum* of work from a sheet of water having a given velocity and section when their velocity is half that of the water,
+
+#### [Page 176](paper.pdf#page=188)
+
+and this *maximum* is half the living force which the current possesses on reaching the wheel.
+
+I know of no experiments made with precision for this case, but those in which the arrangements approached most nearly what we have just supposed have scarcely given more than a third of the work due to the fall. We must observe that this total work is always a little greater than the living force of the water which reaches the wheel, so that, although according to the theory we then collect half this living force when the millrace fits closely about the paddles, we ought not to obtain quite half the work due to the fall.
+
+**(104)** Let us now examine the second mode of construction of these wheels. Let us suppose that instead of enclosing the paddles or blades in a millrace which shuts off the escape of the water on all sides, we allow this water every facility for escaping. To take first the case in which the theory has somewhat more precision, let us conceive that instead of flat blades we fit to the wheel paddles or vessels in the form of curved canals, so constructed as to oblige each particle of water to deviate horizontally and to quit the wheel in a direction which makes a certain angle with that which it had on entering. Each paddle will therefore be a kind of canal curved in the form of a portion of a circle, presenting, when it plunges into the current, an opening broad enough for all the water to enter it and then to deviate in a sensibly horizontal direction. We shall suppose that this water, on issuing from the paddle, can spread into a lateral basin where the flow is not impeded. This, of course, does not apply to the case in which the wheel is plunged into an indefinite current, but only to that in which it receives a current limited in breadth, by the side of which we can reserve a free space to receive the water at its exit. Although we do not ordinarily construct paddles which thus cause all the filaments of the current of water which they receive to deviate horizontally, it is nevertheless well to study this case, because we can afterwards refer to it with some approximation the various constructions in use, namely, paddles curved horizontally or vertically.
+
+Let us suppose that the kind of canal which the paddle forms is so short that each particle of water which has entered it has issued from it before the motion of the wheel has sensibly raised it. Here, as the water can issue freely from the paddle and as we may regard
+
+#### [Page 177](paper.pdf#page=189)
+
+the motion of the latter as uniform and rectilinear while the water traverses it, and as moreover the curve described by each fluid particle lies sensibly in a horizontal plane, so that the effect of gravity may be neglected, we may suppose that the relative velocity of the water with respect to the paddle remains constant in the fluid filaments while the paddle forces them to deviate. We shall therefore apply here what we have said in Article (47) on the work transmitted by a current to a canal having a uniform and rectilinear motion.
+
+If $u$ is still the velocity of the current at its entrance into the paddle in the form of a canal, $v$ that of this paddle, and $\alpha$ the angle of the total deviation which the relative velocity of the fluid has undergone from its entrance into the paddle until its exit, we shall have, for the work transmitted to the paddle by a weight $P$ of fluid,
+
+$$
+P\,\frac{v\,(u-v)}{g}(1-\cos\alpha).
+$$
+
+It is clear that if several similar paddles succeed one another and we add the quantities of work which each receives while the fluid passes through it, we shall have for their sum an expression quite like the preceding one, except that $P$ will become in it the total weight of fluid furnished by the current in the unit of time. But let us observe that for this the interval between the paddles must be such that each does not quit the bottom of the millrace before all the water which was in front of it has entered it. For otherwise there would be a portion of fluid which would flow away without having reached the paddle and without having produced any work. If we denote by $l$ the length of the part of the outer circumference of the wheel which remains closely enclosed in the millrace so that the water may be forced to enter the paddles, and by $e$ the interval between these paddles measured on this same circumference, it will be necessary, approximately, that this interval $e$ should not exceed $l\,\dfrac{(u-v)}{u}$, otherwise the last fluid particles of the portion of the current which is between two paddles would not have time to reach the one in front by the moment when the latter begins to quit the bottom of the millrace. But as soon as we have $e<l\,\dfrac{(u-v)}{u}$, all the water furnished by the fall in the unit of time, the weight of which we denote by $P$, will be received by the paddles, and the work transmitted will be equal to
+
+$$
+P\,\frac{v\,(u-v)}{g}(1-\cos\alpha).
+$$
+
+#### [Page 178](paper.pdf#page=190)
+
+For this expression to be a *maximum* with respect to $\alpha$ and $v$, we must have $\cos\alpha=-1$ and $v=\dfrac{u}{2}$. Thus, to collect from the fall a *maximum* of work with this system of wheels, the paddle must form a canal in which the water deviates through two right angles, as in a semicircle, and the velocity of the paddle must be half that of the current (\*).
+
+*Note* (\*) If, starting from the fact that the pressure on each paddle is proportional to the square of the relative velocity $(u-v)$, as results from the formulas of Article (44), we wished to conclude that it must be the same for the wheel as a whole, we should find that the work transmitted is proportional to $(u-v)^2v$, and that its *maximum* corresponds to $v=\dfrac{u}{3}$.
+
+Yet we have found for the same case that we ought to have $v=\dfrac{u}{2}$. The error in the first result arises from its applying only to a single paddle always plunged in the current and thus not receiving in the unit of time all the water which the current furnishes, since it recedes before it. When we consider a whole wheel, there are two pressures which we must not confound, a hypothetical mean pressure which, applied to the wheel at the center of a moving paddle, would produce the work which the wheel collects, and the pressure which acts on each paddle in particular, in virtue of the velocity acquired by the portion of fluid which lies between two consecutive paddles. The latter is indeed proportional to the square of the relative velocity $(u-v)$, but if we have regard to its duration, that is to say, to the space which the paddle describes in the time taken by the portion of the current in front of it to flow into it, we always find that the total work transmitted to the wheel contains the variable factor $v\,(u-v)$, and that thus its *maximum* corresponds to $v=\dfrac{u}{2}$. In fact, let us still admit that the paddle causes the fluid current to deviate through an angle $\alpha$, and let us seek the work transmitted to the paddle by the action of this current. We shall afterwards unite all these quantities of work for the whole of the paddles. If $A$ is the section of the current which enters the paddle and $\pi$ the weight of the unit of volume of water, the pressure exerted on this paddle in the direction of the current which it receives will be, according to what we have seen in Article (44),
+
+$$
+\pi A\,\frac{(u-v)^2}{g}(1-\cos\alpha),
+$$
+
+supposing that the current fills the canal from its origin to the point where the deviation is through an angle equal to $\alpha$. When the liquid has not yet reached the extremity of the canal, that is to say, when the extreme deviation has not yet reached the greatest
+
+#### [Page 179](paper.pdf#page=191)
+
+The work transmitted will then become equal to
+
+$$
+P\,\frac{u^2}{2g},
+$$
+
+that is to say, to the whole living force of the water which reaches the wheel. It is
+
+*Note continued* value of $\alpha$, this angle, in the above expression, refers to the end of the portion of the curve which the water occupies at the instant considered. This pressure is therefore variable until the canal is full. It then remains constant so long as the canal continues full, and becomes variable again when it empties. Now, if we unite the work due to the variable pressure while the paddle is filling with that due to the variable pressure while it is emptying, it is easy to see that, as the motion of the paddle is supposed uniform, as well as that of the water in the canal which it forms, we shall have a sum equal to what we should obtain if the canal remained full during one of these equal periods. We may therefore regard the force as constant and suppose it to act from the time the water began to enter until the instant at which it ceases to enter. Let $s$ be the path described by the paddle during this time. The work it has received will therefore be
+
+$$
+\pi As\,\frac{(u-v)^2}{g}(1-\cos\alpha).
+$$
+
+To find the value of $s$, let us observe that this space will be that described by the paddle from the instant at which it began to enter the current until that at which the last portion of this current, not intercepted by a second paddle coming in front of the first, has reached its entrance. This space is the path which a point having a velocity $u$ must traverse to overtake a point having a velocity $v$ and starting with a lead $e$ equal to the interval between the paddles. We have therefore $s=\dfrac{eu}{u-v}$, and the work transmitted to one paddle by the current considered will consequently be
+
+$$
+\pi Au\,\frac{e\,(u-v)}{g}(1-\cos\alpha).
+$$
+
+This expression relating to only one paddle, to have the work received by the wheel in the unit of time we must multiply it by the number of paddles entering the current during this time. Now, $e$ being the interval between the paddles, this number will be $\dfrac{v}{e}$. Thus the work transmitted in the unit of time will be
+
+$$
+\pi A\,\frac{uv\,(u-v)}{g}(1-\cos\alpha).
+$$
+
+Here $\pi Au$ is the weight of water supplied by the current in the unit of time. This is what
+
+#### [Page 180](paper.pdf#page=192)
+
+therefore the greatest possible for all systems in which, before making the water act, we allow it to acquire all the velocity which the fall can give it. We shall see, however, that even if we still admit the suppositions on which the preceding formula is founded, we cannot collect the whole of this theoretical *maximum* equal to the work due to the fall of water.
+
+In the first place, this total living force $P\,\dfrac{u^2}{2g}$ which the water possesses on reaching the paddles can never be quite equal to the work due to the descent of this same weight $P$ through the height of the fall, as experience has taught us. Thus, even admitting that a work equal to $P\,\dfrac{u^2}{2g}$ could be transmitted, there would already be a difference in favor of bucket wheels which, on their part, fulfilled all the rational conditions proper to them.
+
+Supposing the conditions $\cos\alpha=-1$ and $v=\dfrac{u}{2}$ fulfilled, the water issuing from the paddle would have only a velocity of zero, as must be the case for it to have transmitted a work equal to its living force. In fact, its relative velocity in the paddle being $u-v$, or $\dfrac{u}{2}$, and that of the paddle being $\dfrac{u}{2}$ in the opposite direction, these velocities destroy one another, and the water issues from the paddle without velocity. In this case it is the paddle which leaves behind water that has become motionless.
+
+The condition that the water should leave the paddle with a velocity of zero could be rigorously fulfilled only if there were but one paddle, and if there were a free space on the side of the wheel where the liquid
+
+*Note continued* we had denoted by $P$. The preceding expression therefore becomes
+
+$$
+P\,\frac{v\,(u-v)}{g}(1\cos\alpha).
+$$
+
+Thus, starting from the pressure on each paddle, which is proportional to the square of the velocity, we find again, for the work transmitted to the wheel, the very expression we have employed. Its *maximum* still corresponds to $v=\dfrac{u}{2}$.
+
+#### [Page 181](paper.pdf#page=193)
+
+could thus come to rest. But in reality, for a series of paddles turning in a fixed space, it is impossible for the water to leave this space without a mean velocity which depends upon the opening that can be given it for its exit. If for an instant we admitted, as is possible for one paddle, that the water issued with a velocity of zero, the following paddle, in turning, would then push it before it and necessarily give it a velocity in the direction of its motion. The necessity that the water supplied by the current in the unit of time should issue from the surface of revolution within which the wheel turns determines a *minimum* mean velocity of exit. The living force due to this velocity will always have to be deducted from the work which may be obtained from the fall of water.
+
+To preserve this slight velocity, it suffices that the velocity of the paddle should not completely destroy the relative velocity of the water issuing from it. Now this may happen in two ways, either because the angle $\alpha$ is not quite two right angles, or because $v$ is not equal to $\dfrac{u}{2}$. It is easy to see that by still leaving $v=\dfrac{u}{2}$, and merely giving $\alpha$ a value a little different from two right angles, we shall have a velocity of exit which will be the resultant of two equal velocities, one tangent to the circle described by the wheel and the other tangent to the extremity of the paddle. Consequently this velocity will be very nearly perpendicular to these two directions, since they are very nearly directly opposed. If we denote by $\theta$ the supplement of the angle $\alpha$, the value of this velocity of exit will be $u\sin\dfrac{\theta}{2}$. We see, then, that by taking the angle $\theta$ sufficiently small, this velocity will be slight and will have the direction most favorable to the discharge of the water. If, for example, we merely take $\theta$ such that $\sin\dfrac{\theta}{2}=\dfrac{1}{4}$, the velocity of exit will be $\dfrac{u}{4}$. With this velocity we shall lose only a sixteenth of the total living force. To be able thus to diminish the velocity which the water has on leaving the paddle, we must provide it with a sufficient opening for its exit.
+
+Thus, on examining a water wheel, if we estimate roughly the section of the current of water leaving the paddles, we shall know whether a great part of its living force can have been transmitted to them. The greater this section, the more of its living force the current will have given up.
+
+#### [Page 182](paper.pdf#page=194)
+
+I do not know that anyone has tried to construct wheels with paddles forming horizontal canals. All that could be done to approach this rational conception would be to curve the paddles horizontally and enclose them above and below, so that the fluid filaments should issue only at the side of the wheel, turning through nearly two right angles. I doubt whether such a construction on a large scale could be easy, and whether the expense would not exceed that required to establish a good bucket wheel taking the water at the surface of the upper reach, and to add to it, if necessary, the gearing which would restore in the mill the same velocity of rotation as that furnished by the paddle wheel. As experience proves, in conformity with the indications afforded by theory, that these bucket wheels, when they properly fulfill the conditions suited to them, always collect more work than the others, we ought not to seek for the latter any improvement which would render their construction more costly than that of bucket wheels with the addition, if necessary, of gearing to increase the velocity of rotation within the mill.
+
+**(105)** M. Poncelet, captain of engineers and professor at the school of Metz, has proposed to construct paddles in the form of vertical canals in which the water rises and descends again to issue by the same opening through which it entered. This arrangement has the advantage of being tolerably easy of construction. It has accordingly been tried already. Experience has proved that the work collected by these wheels might be about five tenths of the work due to the fall of the current. The memoir of M. Poncelet on this form of paddle will be found in a work which he has published on water wheels.
+
+Still considering, in this system of wheels, the motion of the paddle as rectilinear and uniform while a fluid particle traverses it, we may apply what we have said at the end of Article (57). But, as we have remarked, the theory founded upon the velocity of the water relative to the canal being the same on issuing from it as on entering it can scarcely be applied except to small liquid masses entering and issuing separately, each of which may be assimilated to a moving particle. The relative velocity $u-v$ with which a particle moves in the canal will again be the same when it is at the same point of the curve
+
+#### [Page 183](paper.pdf#page=195)
+
+on descending again. Thus, on issuing from the curved paddle, this particle, after rising in it to the height due to the relative velocity $(u-v)$ with which it entered, will have this same relative velocity. As the latter is directly opposed to the velocity $v$ of the paddle, the water which issues will have a resultant velocity equal to $2v-u$. Thus this vertical canal turns the direction of the relative velocity of the particle of water through two right angles, precisely as if, instead of rising, it had been turned horizontally in a semicircular canal, to issue from it in a direction parallel and opposite to that which it had on entering. This velocity of exit $2v-u$ becomes zero when $v=\dfrac{u}{2}$. In this case the fluid particle would have transmitted the whole of its living force on leaving the paddle.
+
+When we thus consider only a single particle of water moving freely in the paddle, the theory is the same for motion in a paddle curved vertically or in one curved horizontally. Gravity has no influence when the particle has returned to the entrance of the paddle. Its effect has been confined to reversing the velocity. But when there is a continuous current entering a vertical canal, the same theory becomes much less applicable, as we remarked in Article (57). The particles already raised, whose velocity is less, impede the motion of those which are below and have more velocity. Moreover, the fluid which descends again strikes against that which should still rise, and much living force is lost in the surging which results. It is therefore not surprising that, although by a theoretical estimate we might collect a work almost equal to the living force, we actually obtain only about five tenths of it.
+
+**(106)** Let us now examine the case in which the paddles are formed of planes or blades broader and higher than the current, which thus compel all the fluid filaments, or at least a great part of them, to become parallel to these planes in escaping freely at the sides and over the top. Then, as the relative velocity in each filament remains sensibly constant, either because the deviation is made in great part horizontally or because it takes place within a small extent, and as moreover the direction of the velocity of the plane differs little from that of the velocity of the current, we may apply approximately
+
+#### [Page 184](paper.pdf#page=196)
+
+to this case the formula given in Article (47) for the work transmitted to a movable plane by a determinate mass or weight of fluid. It is clear, in fact, that as the angles which these blades make with the direction of the current vary but little while they remain immersed, the work transmitted to several blades succeeding one another will be sensibly the same as if a single one received the weight $P$ of fluid supplied by the vein in one second, and at the same time retained an inclination intermediate between the greatest and the least of those which it has with respect to the current while exposed to it. We may admit in practice that the angle of the current and the blade, for this mean position, differs very little from $90^\circ$. Thus in the formula of the article cited we shall put $\sin\alpha=1$. It will then give for the work transmitted to the wheel
+
+$$
+P\,\frac{v\,(u-v)}{g}.
+$$
+
+This expression becomes a *maximum* for $v=\dfrac{u}{2}$. Its value is then $P\,\dfrac{u^2}{4g}$, or half the living force which the current possesses on reaching the blades.
+
+We may remark that this work would be the same as that which we found for the case in which the paddles are enclosed in a millrace and may be assimilated to vessels receiving the whole sheet of water. But here the blades are not rigorously at right angles to the current during a part of the time in which it acts, nor is their velocity exactly in the direction of that of the water. Moreover, in practice the deviations of the filaments do not take place in such a manner that they all become parallel to the blades. The preceding expression is therefore too great. In fact, instead of half the living force due to the current, experience gives for the work collected with the most favorable velocity scarcely more than about a third of this living force, or a little less than a third of the work due to the fall. Thus, when we cannot construct paddles curved either horizontally or vertically, and have only plane blades, it will always be better to enclose them on all sides than to leave the current free to escape after meeting these blades.
+
+#### [Page 185](paper.pdf#page=197)
+
+It is well to remark that so long as the blades have not yet become perpendicular to the current, their thickness, which cannot be neglected when they are made of wood, will ordinarily present a face perpendicular to their plane, against which a small part of the current will be turned aside without producing work, since these small faces have only a velocity perpendicular to the pressure. We should therefore make these thicknesses as small as possible, and also diminish the number of blades to diminish the number of these faces. But, on the other hand, there is a limit to the distance to be left between the blades. For the water comprised between two blades must have time to reach the one in front at the moment when the latter would begin to leave behind a portion of the current. If, as in Article (104), we denote by $l$ the portion of the outer circumference of the wheel for which the blades sensibly touch the bottom of the millrace, and by $e$ the interval between these blades, we must always have approximately $e<\dfrac{l(u-v)}{u}$.
+
+**(107)** When the blades are immersed in an indefinite current which extends beyond them, we no longer have any tolerably exact expression for the work transmitted, because we no longer know either to what portion of the current the deviations extend, or how much the filaments approaching the edges of the blade are deviated. If, however, we admit that the forms of these filaments do not change sensibly with the velocities, the expression for the work will still contain the variable factor $v\,(u-v)$, which is common to what each fluid filament transmits. The *maximum* to be collected from them all would therefore still correspond to $v=\dfrac{u}{2}$. Besides, it is not in this case that it is of great importance to collect as much as possible from the current, since, its breadth exceeding that of the blades, if we needed more work we could always broaden them. When the current is indefinite, we thus have as much work as we please, and no longer seek so much to economize it.
+
+Nevertheless, should we wish to know approximately what may be collected with a wheel whose blades dip into a current extending beyond them, we may calculate it as for the case in which they are broader than the current, supposing the latter to have an area only half that of each blade. In fact, experiments on pressure in an indefinite fluid give only that which would be produced
+
+#### [Page 186](paper.pdf#page=198)
+
+by this fictitious current against a broader plane. Thus, to have this work approximately, taking as given the area $A$ of the blades, we shall replace the weight $P$ of water received in the unit of time by $\tfrac{1}{2}\pi Au$, instead of $\pi Au$, and we shall have for the work
+
+$$
+\frac{\pi}{2}\,\frac{Auv\,(u-v)}{g}.
+$$
+
+Its *maximum* for $v=\dfrac{u}{2}$ will become
+
+$$
+\frac{\pi Au}{4}\,\frac{u^2}{2g},
+$$
+
+that is to say, a quarter of the living force of the portion of the current intercepted by the paddle. This result is not rigorous, since the pressure on each paddle is not exactly what we have just supposed it to be. It exceeds this value by so much the more as the velocities are greater. But at least we shall have in this way an approximation which it is always useful to know.
+
+**(108)** In all that we have said hitherto on the value of the velocity of the circumference of bucket wheels or paddle wheels which corresponds to the *maximum* of work, we have considered only that which the wheel itself receives. In practice, the work which we wish to render a *maximum* is not precisely that received by the wheel. It is that transmitted by certain bodies of the machine acting as immediately as possible upon the points whose displacement constitutes the useful effect. This latter work falls short of the former by all the losses due to friction and sometimes to the shocks which take place in the systems of transmission. So long as the machine moves with the same velocity, these losses are proportional to the number of turns of each wheel, and in general to the number of periods of motion which the machine has completed. As experience proves that the frictions remain nearly the same for velocities which do not differ too much, it follows that the work they cause to be lost in the unit of time, for different values of the velocity of the paddles or buckets, will always be very nearly proportional solely to the number of periods of motion of the machine, or consequently to this velocity $v$. If, then, we suppose, as most frequently happens, that there are no other losses than those due to these
+
+#### [Page 187](paper.pdf#page=199)
+
+frictions, we may represent this work lost by $vf$. Here $f$ would be equal to a force which, applied to the driving wheel at the same distance from the axis as the buckets, would produce a work equal to that lost in friction in the transmission of motion from this wheel to the points at which we wish to obtain a *maximum* of work.
+
+Strictly speaking, as the frictions depend not only upon the weights of the bodies which bear upon one another, but also upon the efforts due to the action of the motor, and as these efforts vary with the velocity, the frictions also would vary for one and the same period of motion. Thus in the expression $vf$, $f$ would not be quite independent of $v$. Nevertheless, it will always be useful to see what influence the losses by friction would have upon the determination of the value of $v$ for the *maximum* of useful work, in cases in which we may suppose them always the same for each period of motion of the machine.
+
+We have found that the work which the wheel receives immediately in the unit of time is,
+
+$1^\circ$. For the case of buckets, when the water acts in part by its weight,
+
+$$
+Ph+P\,\frac{v\,(u\cos\alpha-v)}{g},
+$$
+
+$2^\circ$. For the case of paddles fitting closely in the millrace, or of blades sensibly at right angles to the current,
+
+$$
+P\,\frac{v\,(u-v)}{g},
+$$
+
+$3^\circ$. In the case of paddles serving as canals and compelling the current to turn through an angle $\alpha$,
+
+$$
+P\,\frac{v\,(u-v)}{g}(1-\cos\alpha).
+$$
+
+The work which we wish to render a *maximum* will be obtained by subtracting from these expressions the product $fv$. Equating the derivatives with respect to $v$ to zero, we have equations from which we derive
+
+$$
+\begin{aligned}
+ &\text{For the first case,}\qquad &v&=\frac{u}{2}\cos\alpha-\frac{fg}{2P},\\
+ &\text{For the second,} &v&=\frac{u}{2}-\frac{fg}{2P},\\
+ &\text{For the third,} &v&=\frac{u}{2}-\frac{fg}{2P(1-\cos\alpha)}.
+\end{aligned}
+$$
+
+#### [Page 188](paper.pdf#page=200)
+
+We see therefore that the velocity corresponding to the *maximum* of effect produced in the unit of time must always be below $\dfrac{u}{2}$. The less the loss in transmission between the driving wheel and the points where we wish the work to be a *maximum*, the less also will the velocity $v$ differ from $\dfrac{u}{2}$, or from $\dfrac{u\cos\alpha}{2}$. But however simple the machine may be, were it merely a question of raising weights with a cord which winds upon a cylinder, the losses of work due to the friction of the axles and the bending of the cord will always make the *maximum* correspond to a sensibly smaller value of $v$. This consequence is quite in agreement with what experience has taught us.
+
+To form an idea of the quantity $\dfrac{fg}{2P}$ which we must subtract from $\dfrac{u}{2}$ to obtain the second of these values of the velocity $v$, let us suppose it known by experience that for a wheel with close-fitting paddles, friction causes the loss, in the unit of time, of the $n$th part of the total work which it receives when it moves with the velocity $v=\dfrac{u}{2}$. We shall have, for this value of $v$,
+
+$$
+fv=\frac{1}{n}\,P\,\frac{v\,(u-v)}{2g},
+$$
+
+or, substituting $\dfrac{u}{2}$ for $v$,
+
+$$
+\frac{fg}{2P}=\frac{u}{4n}.
+$$
+
+But $f$ remaining sensibly the same for $v=\dfrac{u}{2}$ and for variable values of $v$, we may apply this fraction to that which enters into the value of $v$, and we have
+
+$$
+v=\frac{u}{2}\left\{1-\frac{1}{2n}\right\}.
+$$
+
+Thus, admitting that in a mill, for example, we know by experience that when the driving wheel has a velocity half that of the current, the frictions from the millstone to the driving wheel cause the loss of a quarter of the work which this wheel receives, to collect a *maximum* of work upon the millstone we must give the paddles or
+
+#### [Page 189](paper.pdf#page=201)
+
+blades a velocity which, instead of being half that of the current, will be $\dfrac{7}{16}$ of this velocity. These numerical results suppose, as we have said, that the forces produced by friction do not vary sensibly when we change the velocity of the driving wheel. Although this hypothesis gives only an approximation, we see nevertheless, from what we have just said, how the frictions and other losses of work, from the wheel to the point where the useful effect is produced, tend to diminish the value of the velocity corresponding to the *maximum* of useful work.
+
+**(109)** In the establishment of machines intended to collect the work of a fall of water, we must distinguish two cases. Either the current supplies a work much greater than that of which we have need, so that we have no reason to economize it, or else, this work not exceeding that of which we have need, we must endeavor to collect the whole of it. In the first case we are guided only by considerations of economy in the construction of the machine. Wheels with paddles or blades are then employed by preference. Besides costing less in themselves than bucket wheels, they have also the advantage, when we need a tolerably great velocity, of dispensing with the systems of gearing which would have to be added to a bucket wheel moving more slowly. In the second case, that is to say, when we wish to obtain as much work as possible from the fall of water, it is bucket wheels that we employ. Experience shows that when we give them a small velocity, they collect about seven tenths of the work due to the fall, whereas wheels with paddles or blades, upon which the water is received from below, collect, for the ordinary system of blades or flat paddles, only about three tenths of the total work of the fall, and for the best systems yet employed only five tenths of this work.
+
+**(110)** We shall not occupy ourselves with some other systems devised to collect the work of falls of water. Such an examination would be quite useless, especially in view of the object we have proposed to ourselves, to give only the means of obtaining the greatest possible work. The study we have just made of the conditions to be fulfilled for this purpose ought to leave no doubt that the bucket wheel, also called the *breast wheel*, satisfies these conditions as well as possible, and furnishes
+
+#### [Page 190](paper.pdf#page=202)
+
+as much work as any other combination which might cost more to establish. The other systems can have no other object than to dispense with some of the transmissions of motion, by giving at once either a greater velocity of rotation or a vertical position to the axis of rotation. It is only when the source of work is superabundant that other machines may be good for saving the expense of establishing some of these transmissions of motion. Besides, should we have to judge of any new system with regard to economy of work, it is readily understood that it will suffice to examine merely whether the water arrives without sensible velocity at the lowest point of the fall at our disposal, which requires that it should have a wide outlet for this purpose, and whether the machine gives rise to no changes of velocity or surging in the fluid which would cause part of the work to be lost in disturbances and frictions.
+
+**(111)** It does not suffice in practice to know the velocity which must be given to a bucket wheel or paddle wheel in order that it may collect the greatest possible work in a given time. We must also find the means of disposing things in such a manner that this velocity may be produced, and may vary only between tolerably narrow limits.
+
+In the first place, to prevent too sensible changes in the velocity, we see, from what we have said (Article 95), that if, by the nature of the effect to be produced, there is too great an inequality in the quantities of resistant work, it will suffice to add a flywheel, or in short to give by any means whatever enough living force to the machine for the velocity of the wheel to be little varied by these inequalities. This object once attained, it will only remain to contrive that the mean velocity established shall be that suited to the *maximum* of effect.
+
+To arrive at the solution of this question, we must first conceive how, when the sum of the living forces of the machine increases or decreases with the velocity $v$ of the buckets or paddles, which is generally the case, and which may always be brought about by adding a flywheel, this velocity must always oscillate about that for which the driving work is equal to the resistant work in a unit of time great enough to comprise a somewhat considerable number of periods of work. By *period of work* we here understand the time necessary for the machine to accomplish one of the effects which it repeats indefinitely, and for which all the quantities of driving work
+
+#### [Page 191](paper.pdf#page=203)
+
+and resistant work recur the same. For example, if it is a question of moving hammers or pistons, it will be the time which separates two blows of a hammer or two rises of a piston. It will be a still shorter time if the resistant work is more continuous, as in a spinning mill. This period, whatever it may be, will correspond to a determinate path of the buckets or paddles of the wheel.
+
+Let us consider the motion during a unit of time great enough to be regarded approximately as comprising an exact number of the periods of work of which we have just spoken, so that we may thus neglect the work produced during the fractions of a period which would complete this unit of time. If we suppose the velocity $v$ to change, the whole number of periods of work completed in the unit of time will vary very nearly in proportion to $v$, since each of these periods requires only a determinate path of the buckets or of the wheel. Now, the resistant work produced in one period, that is to say, for a determinate path of the wheel and consequently of the other points of the machine, cannot become less when the velocity becomes greater. On the contrary, it will even happen most commonly that, on account of the various resistances which increase with the velocity, it will become a little greater. Thus the total resistant work produced in a unit of time will increase at least in the ratio of the number of periods, and consequently at least in the ratio of the velocity $v$ also. This resistant work will have no *maximum* with respect to this variable velocity. The more the latter increases, the greater will the work be. It will not be the same with the driving work produced during this same unit. We have seen that for bucket wheels and paddle wheels it has a *maximum* for a certain value of $v$ beyond which it decreases.
+
+If we represent the quantities of driving and resistant work produced in the unit of time, each by the ordinate of a curve whose abscissa is the velocity $v$, supposed sensibly constant during this unit, the curve of resistant work will start from the origin and rise like a straight line, or more rapidly than a straight line, assuming a form convex toward the axis. The curve of driving work will also start from the origin and will turn back upon itself like a half ellipse. These two curves will necessarily intersect, since otherwise, the resistant work always exceeding the driving work,
+
+#### [Page 192](paper.pdf#page=204)
+
+the living force would go on diminishing continually to zero, and the machine would stop.
+
+We may now easily establish that the velocity must oscillate about that which corresponds to the point of intersection of these curves, and which will consequently be such that there is equality between the driving work and the resistant work, both produced in the unit of time. This velocity will be what we may call the *velocity of stability*. Let us observe, in fact, that near the point of intersection of the two curves, that of the resistant work will be more inclined than the other. If, therefore, we suppose that during a unit of time the velocity, that is to say, the abscissa of these curves, should from any cause whatever remain greater than that which corresponds to the intersection, the resistant work would exceed the driving work. Consequently the living force would diminish. As we have admitted that, either by the addition of a flywheel or by the mere arrangement of the machine, the velocity $v$ of the wheel increased and decreased with the total living force of the machine, this velocity would also have to diminish. It will therefore approach the velocity of stability. In the same way, if we suppose that the velocity remains less than that which corresponds to the point of intersection of the curves, we see that before this point the curve of driving work is above the other. This driving work thus exceeding the resistant work, the living force must increase in the unit of time, and it will be the same with the velocity of the wheel. Thus, whether we suppose this velocity during the unit of time above or below the velocity of stability, it will approach the latter. If we recall what we have said on flywheels, we shall easily conceive how we may narrow the limits of the deviations which the velocity of the wheel might undergo in consequence of the inequalities in the work required by the effect for which it is intended. We shall thus obtain a sensibly constant velocity. For it to be that which corresponds to the *maximum* of work to be collected upon the wheel, it will only remain to contrive that the intersection of the curves just spoken of shall be at the highest point of that which relates to the driving work. We shall enter into some details on this subject.
+
+**(112)** When the discharge of water is given, which entails a given form for the curve of driving work, we succeed in making the velocity of stability correspond to the *maximum* point of the driving work by seeking to incline more or less the curve of resistant
+
+#### [Page 193](paper.pdf#page=205)
+
+work, that is to say, by modifying, when possible, the resistant work produced in the unit of time for a given velocity. But if, on the contrary, the resistant work is given for each velocity, and its curve cannot change, there remains no other means than to modify that of the driving work, when this is possible.
+
+Let us occupy ourselves first with the first supposition, in which we take as given the fall of water, that is to say, the driving work for all the velocities which the wheel can assume, and in which we can modify only the resistant work produced with a given velocity. By this modification we must bring the velocity of stability to take the value corresponding to the *maximum* of driving work in the unit of time. Let us see how we shall accomplish this in practice.
+
+There are two cases to distinguish. Either the part of the machine intended to produce the useful effect will be constructed in such a manner that, without changing anything in its construction, we may vary the resistant work due to this effect in the unit of time with a given velocity, or for one turn of the wheel, which amounts to the same thing, or else this will not be possible, and we shall have to make a change in the original construction in order to modify sensibly the work due to the useful effect for each turn of the wheel.
+
+In the first case we shall succeed without difficulty in giving the velocity of stability the proper value. For this purpose we shall increase little by little the resistant work due to the useful effect until the velocity of stability is that which answers to the *maximum*. For example, if the machine is one for flattening bars of iron between cylinders, we may increase the breadth or the number of the pieces of iron which we pass between the cylinders, and the resistant work will increase very nearly in proportion to this breadth or this number. If it is a question of crushing substances under a millstone, we may in many cases supply more or less material in a given time, and thus increase the resistant work. Finally there are also machines in which, by arrangements made beforehand, we have reserved to ourselves the power of increasing or diminishing the work, as in spinning mills, where by throwing spinning frames into or out of gear we add or take away as much resistant work as we please. With arrangements of this kind we shall very easily succeed in bringing the velocity of stability to the value it ought to have.
+
+#### [Page 194](paper.pdf#page=206)
+
+In the second case, in which we cannot change the work due to the useful effect for a given velocity of the paddle wheel or bucket wheel without changing the original construction of the machine, we shall show by an example how we may settle this original construction in such a manner that the velocity of stability may correspond to the *maximum* of work.
+
+To fix our ideas, let us suppose that the paddle wheel or bucket wheel is intended to move a forge hammer raised by cams. It will be easy to extend what we shall say for this example to any other case. Here the resistant work for the unit of time corresponding to a given velocity depends upon the number of cams fitted round the shaft which supports them. It can change only by putting on more or fewer of these cams, and thus modifying the original construction of the machine. This is how we shall proceed to contrive this first arrangement. We shall know by experience how much the hammer must be raised to obtain a suitable beating of the iron. We shall thus have the work consumed in raising the hammer at each blow. If there is friction of the cams against the tappets of the hammer, or even shocks, we shall avail ourselves of the results of experience, or of those of the theories which we have given in Articles (49) and (74), to estimate approximately the work which these frictions and shocks will cause to be lost. We shall therefore have the resistant work which each blow of the hammer requires. On the other hand, by gauging the driving stream we shall know how much water the wheel receives per unit of time, per minute for example. The weight of this water multiplied by the height of the fall will give a certain work. By consulting the experiments made upon the kind of wheel which we shall employ, we shall know what portion of this work it can collect when it has taken the velocity which corresponds to the *maximum* of effect or of useful work. This will be, for example, for a bucket wheel, about $0{,}70$ of this work, for wheels with curved paddles about $0{,}50$, and for wheels with ordinary flat paddles about $0{,}30$. Dividing this work by that which each blow of the hammer requires, we shall have the number of blows which may be struck per minute. But knowing the velocity of the circumference of the water wheel from the condition of collecting the greatest possible work, we shall deduce from it that of the shaft which carries the cams. We shall therefore know the number of turns which this shaft must make per minute, and hence also the number of blows of the hammer
+
+#### [Page 195](paper.pdf#page=207)
+
+which it can strike for each of its turns. As we can take only a whole number for the number of cams, we shall choose that which comes nearest to the exact quotient we have found. The cams being thus distributed round the shaft which carries them, the machine must of necessity assume of itself the velocity suited to the *maximum* of work to be collected, since it is with this velocity alone that the driving work and the resistant work will be equal and that there can be stability.
+
+**(113)** Let us return finally to the second supposition which we distinguished above, that is to say, to that in which the nature of the effect to be produced does not permit us to vary, even in the original construction, the resistant work which it must require. This is what would happen in the example with which we have just been occupied if the blows of the hammer had to succeed one another at a determinate interval of time, and thus to produce in the unit of time a resistant work likewise determinate. We can then succeed in economizing the driving work only by constructing the gearing in the machine in such a manner that, the shaft carrying the cams having the velocity necessary for the number of blows of the hammer which we wish to strike per minute, that of the water wheel shall always correspond to the *maximum* of work to be collected from the fall of water. But for this latter velocity to be produced, the fall of water must furnish a suitable quantity of work in each unit of time. This will be, for wheels with flat paddles, about three times that required by the play of the hammers and the frictions and other losses from the shaft of the paddle wheel onward, for bucket wheels about once and a half the same work, and for wheels with curved paddles about twice as much. If, then, the current does not supply enough water in the unit of time, there will remain no other means of still turning it to the greatest possible account than to keep the water in reserve in a reach or a pond, so that when we bring it upon the wheel we may be able to enlarge the opening and let a sufficient quantity of water flow in the unit of time. The curve of driving work will then assume such an amplitude that its *maximum* point will come to lie upon the curve of resistant work at the point given by the quantity of this work which we must necessarily obtain. To vary thus the quantity of water which reaches the wheel, and consequently the work transmitted to it with a given velocity, it will be better to widen the opening of the
+
+#### [Page 196](paper.pdf#page=208)
+
+sheet of water than to deepen it. Its height must be suited to the construction of the wheel, and there would be losses of work in changing it. By giving some excess of breadth beforehand to the paddles or buckets, we may increase that of the sheet of water without incurring losses in greater proportion than the expenditure of work.
+
+There are effects which require variable consumptions of work. In beating iron, for example, we must sometimes hasten the blows of the hammer and sometimes retard them. For a perfect economy of work in this case we should need sets of interchangeable cams which would enable us to multiply the blows of the hammer without changing the velocity of the paddle wheel or bucket wheel. Then, at the same time that we multiplied the number of blows of the hammer, we should widen in the same proportion the sheet of water received by the wheel, by raising adjacent sluice gates. But such perfection might well become too troublesome, and the economy of work which we should find in it would probably not be worth the expense occasioned by these arrangements. This, however, is a matter on which we can scarcely pronounce in a general manner. Everything depends upon the values which circumstances may give to the work to be economized.
+
+**(114)** We shall now offer some considerations on the means of collecting the work of men and animals.
+
+When we employ men as a motor, we remark that according as they act by the aid of one set of muscles or another, they produce more or less work with equal fatigue, and that, in acting with the same limbs, the work produced for the same fatigue varies with the rapidity of the motion of these limbs and with the effort they have to exert. Thus, with equal fatigue at the end of the day, a man produces more work with the muscles of the legs than with those of the arms, and, acting with his legs, he produces the greatest possible work when the motions have no more rapidity than in ordinary walking and the effort to be exerted approaches as nearly as possible that which these muscles habitually exert in walking, that is to say, the weight of the upper part of the body. If the man acted with too great rapidity, although on the one hand the paths described by the points which he pushes would be more considerable, the force would be much less. Experience proves that there is no compensation and that the work would diminish. If, on the contrary, he acted
+
+#### [Page 197](paper.pdf#page=209)
+
+too slowly, although he could exert a greater effort, the paths described would diminish. Experience proves that neither is there compensation here, so that the work again diminishes. The *maximum* corresponds to the work which he produces in raising his body by walking up a gentle slope. This work has for its measure the product of his weight by the height through which he has been raised. Every apparatus intended to collect the greatest possible work from a man and transmit it to a machine must therefore be so arranged that he acts by the muscles of his legs with a velocity similar to that of walking, and exerts the effort which he habitually produces to raise his body in walking. This object is nearly attained by making the legs act upon a wheel which yields and turns while the upper part of the body remains motionless. We might also place each foot upon a movable support which could descend through a small height under the pressure of the foot and rise again by the aid of a flywheel (\*).
+
+We should obtain still more work from a man by arranging an incline or a staircase by which he might ascend, to let himself descend again on a movable platform, upon which the weight of his body alone would act while he rested. But the difficulty of putting this method into execution must make us renounce its use, especially as it would not produce much more than we collect from a man by employing the quarry wheel or the drum.
+
+The diminution of work begins to become very sensible when, instead of using a drum, or even any of the ordinary machines for applying the work of a man to the raising of burdens, we make him carry them on his shoulders while he ascends a staircase or a ladder. This is what experience proves very evidently, and what we may moreover foresee by remarking that, since a man produces the greatest possible work in raising the weight of his own body, he must already produce less if this weight is increased by a burden. If then we count as work collected only that of raising the burden, and lose all that has been produced in raising the weight of the body, we shall for still stronger reasons collect only a very small quantity of it.
+
+*Note* (\*) This means has been proposed by M. Frimot for moving pumps.
+
+#### [Page 198](paper.pdf#page=210)
+
+**(115)** We might connect the results furnished by experience on the work of man by means of an empirical theory which I am far from presenting here as an explanation of these results, but only as a means of impressing them upon the memory. We may represent to ourselves a man as producing his effort by the aid of the motion of a material fluid which circulates in his limbs and acts upon the points he pushes, very nearly as a current of water against the paddles of a wheel. We shall suppose that the fatigue at the end of a given time is so much the greater as this current has more velocity, so that to sustain his work in a continuous manner with a certain rest and a certain nourishment, the man can give this current only a determinate velocity. It results from this conception, $1^\circ$. that, with equal fatigue at the end of the day, the effort which a man must exert to produce the greatest possible work upon movable points must be $\tfrac{4}{9}$ of that which he could sustain during the same time without moving his body, just as, in this case, the effort of a current of water against a movable plane must be $\tfrac{4}{9}$ of what it would be against the same plane when fixed, $2^\circ$. that the weight which a man may carry to produce the greatest work, exclusive of the raising of the weight of his body, is equal to this latter weight multiplied by $0{,}597$, which is tolerably well confirmed by the experiments of Coulomb, $3^\circ$. finally, that the vertical velocity which he must take in this case must be that which he would give his body if he raised it alone, multiplied by $0{,}47$, which is again very nearly confirmed by these same experiments. To arrive at these consequences of the empirical theory from which we have set out, we must admit first that the weight of the body is the effort which the man must exert to produce the greatest work, and then that the efforts produced by a current of determinate velocity against a fixed or movable body are proportional to the square of the relative velocity. By comparing the effort against the body and the velocity of the latter for the *maximum* of work with the effort and velocity which would be necessary for the *maximum* to take place only for the work due to the excess of a greater effort over the first, we easily find the results which have just been cited (\*).
+
+*Note* (\*) Here are the calculations to which we are led by thus assimilating the work of a man raising a load to that of a fluid current having a determinate
+
+#### [Page 199](paper.pdf#page=211)
+
+**(116)** When our principal object is not to economize the work of man, but we wish rather to avoid the expense of constructing the machines which serve to transmit this work in order to produce certain effects, we employ, instead of the strength of the legs, that of the arms. The dexterity of these limbs dispenses with transmissions of motion. But it would be an error to believe that, to avoid the losses always occasioned by the transmission necessary to obtain both the path and the force required by the effect we wish to produce, it would be better to dispense with these transmissions of motion and make the man act immediately. We almost always lose less in transmitting the work than we should lose by making the man act in a manner which does not correspond to the *maximum* of work. It is for this reason that in manufactures which are carried on indefinitely, and in which the expense of the
+
+*Note continued* velocity. If we denote by $P$ the effort exerted by the current when it produces the *maximum* of work against a moving body whose velocity is $V$, this effort $P$ corresponding to the weight of the man’s body, by $P'$ the excess of effort when the velocity $v$ of the moving body is less than the velocity $V$ suited to the *maximum*, this effort $P'$ representing the load which the man raises in addition to the weight of his body, and if $u$ is the velocity of the current of fluid, we shall have for the total effort, $P+P'=C\,(u-v)^2$. Here $C$ represents a coefficient which we regard as constant. As we have $P'=C\,(u-v)^2-P$, the work due to the raising of this weight $P'$ with the velocity $v$ will be, in the unit of time, $C\,(u-v)^2\,v-Pv$. For it to become a *maximum*, we must have $v=\dfrac{2}{3}\,u-\sqrt{\left(\dfrac{u^2}{9}+\dfrac{P}{3C}\right)}$. We must take only the minus sign, because $v$ cannot be greater than $u$. Since $P$ is nothing else than the value of $C\,(u-v)^2$ when the work $C(u-v)^2v$ is a *maximum*, that is to say, when $v=V=\dfrac{u}{3}$, we have $P=\dfrac{4}{9}\,Cu^2$. Substituting this value in $v$, we find $v=u\,\dfrac{(2-\sqrt{\tfrac{7}{3}})}{3}= (2-\sqrt{\tfrac{7}{3}})\,V=0{,}474V$. Thus the velocity $v$ of the load for the *maximum* of work, considering only the raising of this load alone, would be $0{,}47$ of that which the man’s body takes when he has nothing to raise. To have the value of this load, we shall substitute the value $v=\dfrac{u}{3}\,(2-\sqrt{\tfrac{7}{3}})$ in $P'=C\,(u-v)^2-P$, which will give $P'=Cu^2\left(1-\dfrac{2-\sqrt{\tfrac{7}{3}}}{3}\right)^2-P$. We shall derive $cu^2$ from the equation $P=\dfrac{4}{9}\,Cu^2$, and on substituting there will result $P'=\dfrac{1}{4}\,P\,(1+\sqrt{\tfrac{7}{8}})^2-P$, or, on reducing, $P'=0{,}597\,P$. Thus the load $P'$ would be $0{,}597$ of the weight $P$ of the body.
+
+#### [Page 200](paper.pdf#page=212)
+
+machines is little in comparison with the product of the manufacture, if we can employ only men as a motor, we must first establish a first part of the machine intended to collect the *maximum* of work. Then, by the aid of a second part, we shall procure the motions necessary to the operation we wish to perform. If one man does not produce enough work in a given time, we shall employ several, and, without changing the manner of acting of each of them, we shall succeed in obtaining upon the tools the force and velocity of which we have need. If the effect to be produced gives rise to a resistant work which is not supplied uniformly, we shall then add a flywheel to the machine, to prevent the men from acting with forces and velocities too sensibly variable, and thus failing to give the *maximum* of work.
+
+**(117)** Horses act in machines only by drawing horizontally. It does not appear that we can employ them in any other manner. Yet it is quite probable that by raising the weight of their bodies on a gentle slope they would produce more work than by drawing. But the difficulty of making their feet act upon a movable plane, as we do for men, prevents our employing this mode of producing work. It is by harnessing them to a horse gin that we obtain from them a *maximum* of work. This *maximum* requires their velocity to be very nearly that of a walk, and the force of traction to have a certain value which varies with the individual. We must therefore dispose the gin in such a manner that the horse exerts a determinate pull and walks with a determinate velocity. Experience alone makes these elements known for each kind of horse. To procure the force and velocity necessary for the effect we have in view, we shall make use of transmissions of motion, employing as many horses as may be necessary in order that, with a given velocity, we may have also a determinate force, that is to say, that we may obtain a certain work per second of time. If the effect to be produced requires a consumption of work which is not uniform, as when it is a question of moving a hammer, we then make use of the flywheel to prevent the horse from exerting an effort and taking a velocity too sensibly variable, and thus failing to give his *maximum* of work.
+
+Men and animals being at the present day much dearer motors than steam, we no longer employ them for anything which requires
+
+#### [Page 201](paper.pdf#page=213)
+
+a very continuous and tolerably considerable work. But they are always useful when the work is to be supplied only for a limited time, or at intervals, or when the little work of which we have need is not worth the expense of establishing steam motors.
+
+**(118)** According to a table given by M. Navier in his Notes on Bélidor, a man in one day, in raising the weight of his body alone, produces 280 of the units which we call dynamodes. When he acts upon a quarry wheel, he produces 251, upon a capstan, using his arms, 207, upon a crank, 172. All these quantities suppose the velocities most favorable to the work. They are from $0^{\mathrm{m}}{,}60$ to $0^{\mathrm{m}}{,}75$ for the arms, and for the legs $0^{\mathrm{m}}{,}15$, this last velocity being measured vertically.
+
+According to the same table of M. Navier, an ordinary horse, taking the velocity most favorable to the work, which is very nearly $0^{\mathrm{m}}{,}90$ per second, produces in a day of 8 hours a work of 1166 dynamodes.
+
+The English, who have strong horses, at the present day reckon the work of a day of 8 hours, in the estimation of steam engines, at about 2190 dynamodes. The horse of the steam engine being supposed to work 24 hours, that is to say, to be worth three horses working 8 hours each, represents therefore, according to English measures, a product of 6570 dynamodes per day, or $0^{\mathrm{d}}{,}076$ per second. As several French mechanicians are beginning to agree in fixing what they call the *force of a horse* at the product of $0^{\mathrm{d}}{,}075$ per second, it is to be desired that we should settle upon this number, which is near enough to the English measures to be regarded as their translation into metrical units. Thus it would be understood that, in delivering the *force of a horse*, we place at the disposal of the manufacturer a work per second of 75 kilograms raised to one meter (\*).
+
+**(119)** We shall now give, for the employment of steam
+
+*Note* (\*) If we wished to introduce the work of a man’s day as a unit of comparison, it would be tolerably convenient to adopt for the mean product the number of 216 dynamodes, which is very nearly what he furnishes in acting to draw or push horizontally. The work of a man’s day would then be exactly the 30th part of what is adopted at the present day for the daily product of the horse of the steam engine. Admitting that the man works only for
+
+#### [Page 202](paper.pdf#page=214)
+
+as a motor, some considerations which result from the theory. If they do not give positive results, they will always have the advantage of showing upon how many different elements the work which we collect from it depends, and of teaching us to exercise great reserve before pronouncing to which of these elements we owe an increase in the effects produced by a steam engine.
+
+The machines intended to collect the work of steam are ordinarily composed, as is known, of the boiler, the cylinder and its piston, the beam, and the flywheel intended to regulate the motion. It is from the shaft of this flywheel that we transmit this work to the machine intended for the manufacture which we have in view, as we do from the shaft of a water wheel. Pursuing the analogy between these machines, both intended to collect work, we shall assimilate the expenditure of coal in the furnace to the expenditure of water, and the work which might be produced by all the heat disengaged to the work of the fall, that is to say, to the product of the quantity of water by the total height through which it descends. Just as we judge of the water wheel by comparing the work which it can transmit with the total work of the fall of water, we ought likewise to judge of the steam engine by comparing the work which the shaft of the flywheel can transmit with that which all the heat expended would produce. But as this *maximum* is not yet well determined in the present state of Physics, and as moreover it appears to depend upon the temperature at which the steam is formed and does not remain proportional to the quantity of coal burned, it is in practice with this latter quantity that we compare the work collected. The nature of coal being very variable, since some yields nearly a third more heat than other coal, it would be more exact to refer everything to a determinate quantity of heat. But we have not yet come to this, either because this element lacks a unit easy to express, or because we do not yet even know well enough what quantity of heat is produced with the different coals employed. Until new experimental researches permit us to introduce more precision into our statements, we are therefore content to compare the work collected with the weight of coal burned,
+
+*Note continued* 8 hours, his product per second during this time would be the 10th part of the product of the horse of the engine, and could thus raise to one meter a weight of $7^{\mathrm{kil}}{,}50$.
+
+#### [Page 203](paper.pdf#page=215)
+
+distinguishing rather vaguely the different qualities of this coal.
+
+**(120)** Just as, in reality, for falls of water there is always a portion of the liquid which does not pass through the buckets or against the paddles or blades, there may also be, for the furnaces of steam engines when they are badly constructed, a sensible portion of the current of heat which does not pass against the walls of the boiler. We must first seek to diminish this quantity as much as possible by the construction of the furnace, which is always tolerably easy, by placing the furnace almost within the boiler and thus compelling the current of heat to pass through it, as we compel the current of water to pass through the buckets or paddles of a wheel. But just as the water, after passing through the paddles, may have transmitted only very little work, the current of heat carried along by the current of air which maintains the fire may communicate too little caloric to the boiler and retain a great part of it on leaving it. We have indeed the resource of lengthening the circuit of the current of heat in contact with the boiler by a suitable construction. But the machine once established, the loss at the outlet of this circuit may still become greater or less according to the temperature which the velocity of the piston maintains in the water of the boiler. So it is that for a wheel with blades or paddles, after having constructed it in the most suitable manner, we must still give it such a velocity that the work transmitted within the machine, deduction being made of the losses by friction, shall be the greatest possible. We perceive here, then, for steam engines, a question analogous to that with which we have been occupied for water wheels. What velocity must we give to the piston or the flywheel, that is to say, with what rapidity must we allow the steam to be disengaged, in order that, with a determinate furnace, we may obtain in a given time the greatest possible work from the shaft of the flywheel? Although we cannot obtain by theory the solution of this question, it will always be well to make it felt that the *maximum* exists, and to show the elements which cause the work collected per kilogram of coal burned to increase and decrease.
+
+Let us remark first that the temperature of the steam for one and the same machine and for a furnace of the same intensity of heat depends upon the velocity of the piston. For if we could suppose that this temperature of the steam which is formed did not change when the velocity of the
+
+#### [Page 204](paper.pdf#page=216)
+
+piston increases, the weight of steam expended in the unit of time being greater when the strokes of the piston are more rapid, the heat issuing from the boiler, which is proportional to this weight of steam, would also become greater. Hence, as we suppose that the combustion remains in the same state, the water of the boiler could not maintain itself at the same temperature as we suppose, since it would expend more heat in the same time and would receive no more. This temperature must therefore fall when the piston moves more rapidly. Thus the question of the velocity to be given to the piston comes back to that of the temperature which it is proper to allow the steam to take for a certain degree of activity of the combustion.
+
+The work which we collect for each kilogram of water vaporized may be represented by three terms, $1^\circ$. the theoretical *maximum* which the steam could furnish if it lost no heat before condensation, $2^\circ$. the deduction which must be made for the losses of heat, $3^\circ$. the work lost by the friction of the piston. These terms depending upon the temperature $\theta_0$ of the formation of the steam, we shall denote them by $F\,(\theta_0)$, $\psi\,(\theta_0)$, and $\varphi\,(\theta_0)$, so that the work which we may collect from one kilogram of steam will be represented by $F\,(\theta_0)-\psi\,(\theta_0)-\varphi\,(\theta_0)$.
+
+If we denote by $N$ the number of kilograms of water vaporized by a furnace of a determinate intensity of heat while one kilogram of coal is expended, which answers to a given time, the total work collected from the shaft of the flywheel of the machine during this time will be represented by $N\left\{F\,(\theta_0)-\psi\,(\theta_0)-\varphi\,(\theta_0)\right\}$.
+
+The quantity $N$ of kilograms of water vaporized in a given time being proportional to the quantity of heat which passes from the furnace into the boiler, this factor $N$, for the same furnace, will vary with the temperature $\theta_0$ of the water in the boiler. We know, in fact, that the higher the temperature of a body exposed to a furnace, the less heat it takes in a given time. This physical truth becomes quite sensible here, on observing that, were the boiler closed, the temperature would attain a *maximum*, and the water would no longer take any heat at all. This temperature must therefore be below this *maximum* for there to be heat employed in forming steam. The factor $N$ would be zero for a
+
+#### [Page 205](paper.pdf#page=217)
+
+certain value of $\theta_0$ which could be obtained only by closing the boiler entirely, and it will be so much the smaller as $\theta_0$ is less below this limit.
+
+Let us now examine how the second factor $F\,(\theta_0)-\psi\,(\theta_0)-\varphi\,(\theta_0)$, which, in the expression for the total work, represents that collected for each kilogram of steam formed, varies also with the temperature $\theta_0$. Let us suppose first that we do not make use of expansion. We have given in Article (43) the quantity of work which 10 kilograms of steam would produce in this case if there were no losses of heat. According as we admit Southern’s law or that of the dilatation of gases, the first term $F\,(\theta_0)$, which represents the theoretical work for a single kilogram, will be given by one or the other of these equations,
+
+$$
+F\,(\theta_0)=17{,}54\left(1-\frac{h_1}{h_0}\right)
+ \quad\text{or}\quad
+ F\,(\theta_0)=12{,}76\,(1+0{,}00375\theta_0)
+ \left(1-\frac{h_1}{h_0}\right).
+$$
+
+These two expressions evidently decrease with $h_0$ and consequently with $\theta_0$. They would become zero for $h_0=h_1$.
+
+If we now suppose that we make use of expansion up to a determinate volume $v'$, as happens in engines on account of the limited height of the stroke of the piston, we shall have, by the formula which we gave in the same Article (43),
+
+$$
+F\,(\theta_0)=\int_{v_0}^{v'}h\,dv+h_0v_0
+ \left\{1-\frac{v'h_1}{v_0h_0}\right\}.
+$$
+
+Whether we suppose with Southern that the elastic force is in the inverse ratio of the volume, or admit the law of the dilatation of gases, we have for the first hypothesis $h=\dfrac{h_0v_0}{v}$, and for the second $h<\dfrac{h_0v_0}{v}$. For, the temperature diminishing during the expansion, the product $hv$ can only be less than $h_0v_0$, which corresponds to the formation of the steam. We shall therefore have
+
+$$
+F\,(\theta_0)=\text{ or }< h_0v_0\left\{
+ \log\left(\frac{v'}{v^{0}}\right)+1-\frac{v'h_1}{v_0h_0}\right\}.
+$$
+
+The expansion being carried only to a volume $v'$ which is in a given ratio $n$ to the volume of formation $v_0$, we shall have $\dfrac{v'}{v^{0}}=n$, and this formula becomes
+
+$$
+F\,(\theta_0)=\text{ or }< h_0v_0\left\{\log(n)+1-n\,\frac{h_1}{h_0}\right\}.
+$$
+
+#### [Page 206](paper.pdf#page=218)
+
+The product $h_0v_0$ being incapable of increasing when $h_0$ diminishes, the second member of this inequality becomes zero when we have
+
+$$
+h_0=h_1\,\frac{n}{1+\log(n)}.
+$$
+
+Thus the theoretical work $F\,(\theta_0)$ will also become zero for a value of $h_0$ still less small, and consequently of $\theta_0$, which decreases with $h_0$.
+
+If now we consider, no longer the theoretical work $F\,(\theta_0)$, but the work really available, which we have expressed by $F\,(\theta_0)-\psi\,(\theta_0)-\varphi\,(\theta_0)$, it is clear that it will become zero for a still smaller value of $\theta_0$. In fact, the losses $\varphi\,(\theta_0)$ due to friction will necessarily increase when $\theta_0$ diminishes. For, the same weight of steam supplying more strokes of the piston when the steam is formed at a lower temperature, and the friction being very nearly the same for each stroke of the piston, the resistant work produced while this same weight of steam is expended will go on increasing. As for the term $\psi\,(\theta_0)$ which represents the diminution due to the losses of heat, in whatever manner it varies, even were it less at lower temperatures, it can only cause the work to decrease, and the latter will become zero still sooner than if these losses did not exist. We cannot therefore refuse to acknowledge that the work collected per kilogram of steam will at last decrease tolerably rapidly with the temperature of formation.
+
+Thus the total work collected in a given time will become very small for two values of the temperature $\theta_0$, first on account of the small quantity of steam produced when this temperature is too high, and then on account of the little work collected with a given quantity of steam when this same temperature becomes too low. We conceive therefore how there must be a *maximum* for a certain intermediate temperature.
+
+If we wish to produce work no longer with a furnace of a determinate intensity, but by forming steam at a given temperature and pressure, it is then clear that it is the temperature of combustion which must be raised to a point sufficient to obtain the *maximum* of work per kilogram of coal burned.
+
+**(121)** If we take for the abscissa of a curve the mean velocity of the piston or that of the flywheel of a steam engine, and for ordinate the driving work which this engine can produce in the unit of time
+
+#### [Page 207](paper.pdf#page=219)
+
+upon the shaft of the flywheel, this curve, starting from the origin of the abscissas, will rise, then descend to cut the axis again at a certain distance. This form of curve being similar to that which we have considered for the work collected in the unit of time by water wheels, we might prove, as we have done for these wheels, that the velocity of the flywheel oscillates about that for which the driving work is equal to the resistant work for each period of motion, or for a unit of time which comprises several of these periods. This stability about a certain velocity results, as we have seen in Article (110), from the driving work produced in the unit of time increasing less rapidly with the velocity than the resistant work, in the neighborhood of the velocity which gives this equality. Referring to what we have said for water wheels, we shall see how, once we know by experience the *maximum* of work which we may collect from a certain furnace, we may proceed in the different cases in order that the piston may assume the velocity suited to this *maximum*. It will suffice to reason upon the velocity of the flywheel precisely as we have done upon that of the wheel.
+
+So long as experiments are wanting for evaluating *à priori* the *maximum* driving work which the shaft of the flywheel of a steam engine can transmit, we shall never be sure either of making the engine move with a suitable velocity or of giving the furnace the activity suited to the velocity we wish to have, and we shall often burn more coal than would be necessary. Thus, in the employment of falls of water by paddle wheels, we expend more water to produce a certain effect when we do not dispose things in such a manner that the wheel takes the suitable velocity, or that the velocity of the current is that suited to the velocity which we wish to give to the wheel.
+
+**(122)** Experiments on the *maximum* of work to be obtained from a furnace present many difficulties. They would have to be made not only for various temperatures, but also for each kind of engine employed to collect this work, since frictions and other kinds of losses have an influence upon the point suited to the *maximum*. Until we have observations of this kind, here is an estimate from which we may deduce approximately the velocity of the piston and the work to be collected, provided, however, that we know the temperature at which we are to form the steam.
+
+#### [Page 208](paper.pdf#page=220)
+
+Some authors reckon the quantity of heat employed with the most favorable arrangements at $0{,}60$ of the total heat, in the case in which we form steam at pressures scarcely exceeding three or four atmospheres. The factor $N$ of Article (120), which represents the number of liters of water vaporized per kilogram of coal, would then be equal to 6. Whatever this number $N$ may be, once we know it we may deduce from it approximately the volume of the steam formed at a temperature $\theta_0$ for each kilogram of coal consumed. If $v_0$ and $h_0$ still denote the volume and pressure of this steam, we shall find, according as we adopt Southern’s law or that of the dilatation of gases (Article 43),
+
+$$
+h_0v_0=17{,}544N\qquad\text{or else}\qquad
+ h_0v_0=12{,}759\,(1+0{,}00375\theta_0)N,
+$$
+
+and as, by the formula of interpolation given in the article cited, we have $h_0=0{,}03782\,(1+0{,}01878\theta_0)^{5{,}355}$, we shall deduce from it two limits between which we shall take approximately the volume $v_0$ due to the first formation of the steam produced per kilogram of combustible expended. Knowing the weight of coal which we wish to burn per day, we shall therefore easily deduce from it the number of strokes of the piston and the velocity of the flywheel. In order that this velocity may continue the same, we must dispose things in such a manner that, when it is attained, the resistant work upon this flywheel shall be quite equal to the driving work which it receives. Thus, when we form steam at pressures which are not too high, we shall take six tenths of the work which we should obtain from the employment of all the heat disengaged by the quantity of coal burned in the furnace in a given time, for example in one second. We shall thus have that which is produced upon the piston. We shall take account of the friction and other losses, which are pretty generally reckoned at a third of this last quantity, and what remains will give the resistant work which must be produced upon the shaft of the flywheel when its velocity is that suited to the *maximum*.
+
+Starting from these data and the lowest results of Article (43), we should find that if we burned one kilogram of pit coal in a certain time, it would be necessary, when the steam is formed at one atmosphere, that the resistant work upon the shaft of the flywheel should be for the same time 65 dynamodes if we do not make use of the expansion of the steam, and 170 of these units if we make use of expansion.
+
+#### [Page 209](paper.pdf#page=221)
+
+If we admit that at 8 atmospheres we likewise utilize six tenths of the total heat, and that the frictions still absorb only a third of the work produced upon the piston, starting from the result of Article (43) which would give for the work due to all the heat 208 dynamodes without profiting by the expansion of the steam, and 825 dynamodes when we employ expansion, we should find that we may collect from the shaft of the flywheel, in the first case, 83 dynamodes per kilogram of coal burned, and in the second case, 330. This last result still greatly exceeds what is generally produced at the present day in high-pressure engines in which advantage is taken of the expansion of the steam.
+
+**(123)** According to what is cited in a memoir published by M. Combes, engineer, in the *Annales des Mines* for the year 1824, the engines established in France give the following results for the useful effect, deduction being made of all losses. Those of the mines of Auzin, near Valenciennes, constructed on Woolf’s system, at 3 or 4 atmospheres, produce per kilogram of coal, and according to the quantity of this combustible, from 22 to 32 dynamodes. The best high-pressure engines with expansion produce about 115 of these units for the same weight of coal.
+
+M. Tredgold, admitting in the estimation of the product of the mines of Cornwall that by calculating the water raised by the strokes of the pistons we have scarcely more than the work which would be transmitted by the beam, reckons this product at from 137 to 170 dynamodes per kilogram of coal. These results will appear very high for engines in which the steam is not employed at a very high pressure. We shall remark, nevertheless, that supposing it possible to employ all the heat of combustion to form steam at three atmospheres, if we make use of dilatation down to a pressure corresponding to $40^\circ$, and employ good coal which vaporizes 12 liters of water per kilogram, we shall obtain, according to the theory, 753 dynamodes per kilogram of coal. As moreover it is possible that only four tenths of the heat produced may be lost, and that only a third of the work may be absorbed in friction from the piston to the water to be raised, we might obtain for this raising of water as much as 301 dynamodes (\*).
+
+*Note* (\*) It has just been printed in some journals that the engines of the mines
+
+#### [Page 210](paper.pdf#page=222)
+
+The quality of the combustible has a great influence upon these results. There is pit coal of one kind which disengages nearly a third more heat than that of another, so that the products of engines are really comparable only when the same coal is employed.
+
+Were it a question of ascertaining an improvement in the construction of a steam engine, we should have to take care not to confound an increase of work which may be due to the quality of the coal with one arising from the construction of the cylinders and of the systems for transmitting motion. We must not lose sight, in this kind of examination, of the great share which the construction of the furnace and boiler and the manner of managing the fire may have in an economy of work. Above all, according as the temperature of the boiler bears a suitable ratio to that of the furnace, and consequently the velocity of the piston or that of the flywheel is neither too great nor too small, there may also result increases in the product of work per kilogram of coal burned. We conceive, then, how much reserve we must exercise before pronouncing upon the advantages which may result from the mere construction of the transmissions of motion.
+
+**(124)** It remains for us to say something on the means of collecting the work of currents of air. We know that the machines intended for this object are wheels furnished with sails. They collect the work very nearly as do paddle wheels which receive that of a current of water.
+
+The quantity of air in motion being indefinite, we might obtain from it as great a work as we pleased by increasing the dimensions of the sails, if the expense of constructing and maintaining the machines did not set a limit to the profit we may find in them. The space necessary to present many sails at once to the wind, their frailty during hurricanes, the little constancy of the winds, which prevail with any regularity only in high places remote from habitations, all these circumstances are so many causes which prevent our turning currents of air to great account, although theoretically this motor offers us an almost indefinite quantity of work.
+
+There is this difference between currents of air and currents of water,
+
+*Note continued* of Cornwall gave for the raising of water as much as 270 dynamodes, and even 315, per kilogram of coal. These results begin to be less credible. On this subject we may consult the table at the end of Article 136 and the observations which it contains.
+
+#### [Page 211](paper.pdf#page=223)
+
+that, the latter being almost always limited when we receive them on their issuing from a reservoir or dam, we cannot increase the work which we obtain from them by increasing the dimensions of the paddles, whereas we can always do so for the wind. Accordingly, we do not ordinarily attach great importance to constructing the sails in such a manner as to satisfy rigorously the condition of obtaining the greatest possible work from a current of air of a determinate section. We confine ourselves to seeking what arrangements are the most favorable without costing anything more in construction. In this respect there are some which are indicated by experience and by theory, and which are in fact adopted.
+
+We shall examine what arrangement should be given to the sails of a windmill, of a given length and breadth, in order that they may collect the greatest possible work. Euler has occupied himself with this question in a memoir inserted in the *Recueil de Berlin*. But as he set out from formulas established in an almost empirical manner, and as moreover he did not carry his calculations as far as the applications, it has appeared to us proper to take up this question again here, resting upon the formula which we have given (Article 93). If the hypotheses we must make to apply it to the sails of a windmill are not completely admissible, yet as they give results tolerably well confirmed by experience, the analysis to which they lead is not quite unworthy of attention. Besides, we may, if we please, pass over these calculations and be content to take as data of observation the arrangements furnished by theory, since they are in entire agreement with those which experience has caused to be adopted.
+
+As it costs no more to give the sails of windmills the form of a skew surface than that of a plane surface, since we may incline differently the crossbars fitted to the stocks or radii which form the axis of each sail, we must seek how it is proper to vary the different inclinations of these crossbars as we recede from the axis of rotation. We shall therefore suppose the sail to have the form of any skew surface whatever. If we conceived isolated planes in place of the elements of this surface, we should find that their inclinations ought to vary tolerably little between the two extremities of the sail. It follows that the unknown skew surface ought not to be very much curved. We shall therefore make the hypothesis that, whatever form we
+
+#### [Page 212](paper.pdf#page=224)
+
+may have to give the sail, we may divide its surface into elements which we may regard as planes variously inclined. Moreover, as each of these plane elements must pass through the stock or axis of the sail, which is always in the plane of rotation perpendicular to the wind, we may take for the angle which the element makes with the wind that of a generating line with the axis of rotation. Thus the sail will be resolved into sensibly plane elements which will make variable angles with the wind. These angles will be those of each generating line with the axis of rotation, that is to say, with the shaft which carries the sails.
+
+Let us remark now that, although the formula of Article (93) for the pressure which the wind produces against a plane cannot at all be applied, so far as regards the pressure on the side of the wind, to elements of surface very small in both directions, nor even to elements very narrow in one direction if they were merely isolated, we may nevertheless apply it without too great an error to the elements we consider. In fact, the condition for the exactness of the formula for the pressure on the side of the wind is that the fluid filaments intercepted in the current of air by the presence of the plane should all be turned until they become parallel to the plane. Now here, on account of the length of the sail, we conceive that, except very near the extremities, the deviations will take place in the direction of the shortest line, which is sensibly the transverse generating line, very nearly as if the current of air were divided into slices perpendicular to the radius or axis of the sail and the filaments could not issue from these slices. In this case there remains no other inaccuracy in the formula than that which results from what happens at the two extremities of the breadth of the sail, where the deviations are no longer what we suppose them. But the sails being already tolerably broad, this cause of error is not very sensible. As to the diminution of pressure on the back of the sail, if we refer to what we have said in order to find it, we shall see that there is no reason for not applying it with a close approximation to the transverse elements of the sail.
+
+Supposing then that the wind blows in the direction of the axis of rotation of the sails, their elements will have velocities perpendicular to that of the wind, and we must apply to each of them the formula of Article (93) for the case in which the plane moves perpendicularly to the direction of the wind. If we denote by $\alpha$ the angle which one
+
+#### [Page 213](paper.pdf#page=225)
+
+of the elements makes with the direction of the wind, or with the axis of rotation, by $r$ its distance from this axis, and by $\omega$ the angular velocity common to all the elements, the velocity $v$ of each will be represented by $\omega r$. If we denote by $l$ the breadth of the sail, which will be the length of the element, the area of the latter will be $l\,dr$. Thus, still representing by $\varpi$ the weight of the unit of volume of air, the work which this element will receive in the unit of time, for a velocity of the wind represented by $u$, will be
+
+$$
+\frac{3\varpi l}{2g}\,dr\,(u\sin\alpha-\omega r\cos\alpha)^2
+ \,\omega r\,\cos\alpha.
+$$
+
+We must observe that this formula applies to the work received by the element only in so far as the wind meets it from above, that is to say, in so far as $u\sin\alpha-v\cos\alpha$ is positive. But it happens that this condition is satisfied for the results which we shall find.
+
+If we take the sum of these quantities of work for all the elements of a sail, beginning at the distance $r_0$ from the axis and ending at the distance $r_1$, and if we take four times the result in order to have at once the work upon the four sails, we shall have
+
+$$
+\frac{6\varpi l}{g}\int_{r_0}^{r_1}
+ (u\sin\alpha-\omega r\cos\alpha)^2\,\omega r\cos\alpha\,dr.
+$$
+
+It is not precisely this work that we have to render a *maximum*, but that of which we can really dispose to employ it in producing a useful effect. We should therefore have to subtract from it at least the portion which the friction of the shaft in the bearings causes to be lost. Now, according to the experiments of Coulomb, this friction does not vary much with the velocity of rotation. It depends almost solely upon the pressures. As their variable part is insensible in comparison with the weight of the shaft and its sails, we may suppose that the friction is constant, so that the work which it causes to be lost in the unit of time may be regarded as proportional to the arcs traversed by the rubbing points, and consequently also to the velocity of rotation at the unit of distance, that is to say, to $\omega$. We may therefore represent this work lost by $f\omega$. The expression for the work which we may collect from the shaft carrying the sails will thus become
+
+$$
+\frac{6\varpi l}{2g}\int_{r_0}^{r_1}
+ (u\sin\alpha-\omega r\cos\alpha)^2\,\omega r\cos\alpha\,dr-f\omega.
+$$
+
+#### [Page 214](paper.pdf#page=226)
+
+To render this work a *maximum*, we may vary the dependence which exists between $\alpha$ and $r$, and in addition the value of $\omega$. The absolute *maximum* with respect to these two elements necessarily entailing the relative *maximum* when one of the two does not change, we must first satisfy the condition relative to the unknown function of $r$ which $\alpha$ is, without varying $\omega$. For this first part of the question the term $f\omega$ enters for nothing into the calculation.
+
+Either by the principles of the calculus of variations or by ordinary geometrical considerations, we shall see that for the integral to become the greatest possible, each of its elements must be a *maximum* with respect to $\alpha$. Denoting for brevity by $V$ the function to be integrated, the quantity to be rendered a *maximum* being expressed by
+
+$$
+\frac{6\varpi l}{2g}\int_{r_0}^{r_1}V\,dr,
+$$
+
+we must have for each value of $r$
+
+$$
+\frac{dV}{d\alpha}=0.
+$$
+
+Performing this differentiation, and remarking that the value of $\alpha$ which we should derive from the common factor $\omega r\,(u\sin\alpha-\omega r\cos\alpha)$ does not correspond to the *maximum* of the work, since it would render it zero, we obtain on removing this factor
+
+$$
+2\,(u\cos\alpha+\omega r\sin\alpha)
+ -(u\sin\alpha-\omega r\cos\alpha)\,\omega r\sin\alpha=0,
+$$
+
+or
+
+$$
+u\,(\tan^2\alpha-2)=3\omega r\tan\alpha,
+$$
+
+whence we derive
+
+$$
+\tan\alpha=\frac{3\omega r}{2u}
+ +\sqrt{\left\{\left(\frac{3\omega r}{2u}\right)^2+2\right\}}.
+$$
+
+Such then is already the relation between $\alpha$ and $r$. We must take here only the positive value of the radical, because the other value would render $\tan\alpha$ negative, and then the wind striking the sail from behind, the work would no longer be driving work.
+
+To complete the satisfaction of the conditions of the *maximum* with respect to the value of $\omega$, we should have to substitute in the expression of the work the
+
+#### [Page 215](paper.pdf#page=227)
+
+value of $\alpha$ in terms of $r$ resulting from the equation which we have just found. We should perform the integration, and thus reduce the expression to containing only $\omega$, in order then to equate to zero its derivative with respect to this variable. We may simplify these calculations by remarking that this condition of the *maximum* may be represented by
+
+$$
+\frac{6\omega l}{2g}\int_{r_0}^{r_1}
+ \left(\frac{dV}{d\omega}\right)dr-f=0,
+$$
+
+the differentiation being made here at once with respect to the variable $\omega$ which appears explicitly and with respect to this same variable which will be introduced by the value of $\alpha$ in terms of $r$ which we have just found. If we denote by $\dfrac{dV}{d\omega}$ the partial derivative of $V$ taken with respect to the explicit letter $\omega$, without the latter varying in the value of $\alpha$, we shall have for the total derivative $\left(\dfrac{dV}{d\omega}\right)$ which enters into the preceding equation, the value
+
+$$
+\left(\frac{dV}{d\omega}\right)=
+ \frac{dV}{d\omega}+\frac{dV}{d\alpha}\,\frac{d\alpha}{d\omega}.
+$$
+
+Now, as by virtue of the first condition which determined the relation between $\alpha$ and $r$ we have $\dfrac{dV}{d\alpha}=0$, the above equation reduces to
+
+$$
+\left(\frac{dV}{d\omega}\right)=\frac{dV}{d\omega}.
+$$
+
+Thus the condition of the *maximum* becomes
+
+$$
+\frac{6\varpi l}{2g}\int_{r_0}^{r_1}\frac{dV}{d\omega}\,dr-f=0.
+$$
+
+Developing $\dfrac{dV}{d\omega}$ and introducing into it the simplifications afforded by the relation already found between $r$ and $\alpha$, we obtain
+
+$$
+\frac{6\varpi l}{2g}\int_{r_0}^{r_1}
+ 2u\,(u\sin\alpha-\omega r\cos\alpha)
+ \frac{r\cos^3\alpha}{\sin\alpha}\,dr-f=0.
+$$
+
+We should here put for $\alpha$ its value in terms of $r$ and $\omega$. After integrating, we should have the equation which would determine $\omega$. Now it will be simpler to express $r$ and $dr$ in terms of $\alpha$, $d\alpha$ and $\omega$, and then to integrate with respect to $\alpha$,
+
+#### [Page 216](paper.pdf#page=228)
+
+taking then for the limits of this variable, which we shall represent by $\alpha_0$ and $\alpha_1$, the values given by the equations
+
+$$
+\begin{aligned}
+ \tan\alpha_0&=\frac{3\omega r_0}{2u}
+ +\sqrt{\left\{\left(\frac{3\omega r_0}{2u}\right)^2+2\right\}},\\
+ \tan\alpha_1&=\frac{3\omega r_1}{2u}
+ +\sqrt{\left\{\left(\frac{3\omega r_1}{2u}\right)^2+2\right\}}.
+\end{aligned}
+$$
+
+Substituting then for $r$ and $dr$ the values derived from the relation previously found, which gives
+
+$$
+\begin{aligned}
+ r&=\frac{u}{3\omega}
+ \left(\frac{1-3\cos^2\alpha}{\sin\alpha\cos\alpha}\right),\\
+ dr&=\frac{u}{3\omega}
+ \left(\frac{1+\cos^2\alpha}{\sin^2\alpha\cos^2\alpha}\right)d\alpha,
+\end{aligned}
+$$
+
+we obtain
+
+$$
+\frac{24}{27}\,\frac{\varpi lu^4}{\omega^2}\int_{\alpha_0}^{\alpha_1}
+ \frac{(1-3\cos^2\alpha)(1+\cos^2\alpha)}{\sin^5\alpha}\,d\alpha-f=0.
+$$
+
+If we represent by $\varphi\,(\alpha)$ the indefinite integral to be taken with respect to $\alpha$, we find by known methods
+
+$$
+\varphi\,(\alpha)=\frac{5\cos^3\alpha-3\cos\alpha}{2\sin^4\alpha}
+ -\frac{1}{2}\log\left(\tan\tfrac{1}{2}\alpha\right),
+$$
+
+so that we shall have for the condition of the *maximum*
+
+$$
+\frac{24}{27}\,\frac{\varpi lu^4}{\omega^2}
+ \left\{\varphi\,(\alpha_1)-\varphi\,(\alpha_0)\right\}-f=0,
+$$
+
+or else
+
+$$
+\omega-\sqrt{\left\{\frac{24}{27}\,\frac{lu^4}{f}
+ \left(\varphi\,(\alpha_1)-\varphi\,(\alpha_0)\right)\right\}}=0.
+$$
+
+This equation, in which $\alpha_0$ and $\alpha_1$ are already complicated functions of $\omega$, itself becomes far too complicated to be solved with respect to this unknown. But to discuss the results admitted by experience, it will suffice to make successive substitutions in it for different values of the angular velocity $\omega$. In this manner we shall find between what numbers the roots are comprised. Once we thus have approximately the value of $\omega$ for each velocity of the wind, we shall deduce from it the form of the sails for each
+
+#### [Page 217](paper.pdf#page=229)
+
+of these velocities by the formula $\tan\alpha=\dfrac{3\omega r}{2u} +\sqrt{\left\{\left(\dfrac{3\omega r}{2u}\right)^2+2\right\}}$.
+
+**(125)** To find thus the values of $\omega$ by successive substitutions we shall first reduce all the letters to numbers, adopting the data suited to the mills for which Coulomb has recorded results of experiment (\*).
+
+Let us first see what is the value of the coefficient $f$. It must be equal to a force which, applied at one meter from the axis, would produce the same work as the friction. In the mills which Coulomb observed, he found that to overcome the frictions, when regard is had to the weights of the stamps raised at each instant, a force of 3 kilograms was required at the extremity of the sail, or at 12 meters from the axis. The equivalent force at 1 meter from the axis is 36 kilograms. We shall add something to it to take account of the friction upon the base of the pivot of the shaft when the pressure of the wind causes it to bear against the step. This pressure being about 200 kilograms for the most ordinary winds, the friction may be estimated at most at a force of 40 kilograms acting at a reduced distance of $0^{\mathrm{m}}{,}03$ from the axis, so that the equivalent force which would be applied at one meter from the axis would be equal to $1^{\mathrm{kil}}{,}21$, which would make in all $37^{\mathrm{kil}}{,}21$. We shall take in round numbers $f=38$ kil.
+
+For the mills observed by Coulomb, the cloth of the sail beginning at $2^{\mathrm{m}}$ from the axis and ending at $12^{\mathrm{m}}$, we have $r_0=2^{\mathrm{m}}$, $r_1=12^{\mathrm{m}}$. The breadth of the cloth being a little more than six feet, we shall take $l=2^{\mathrm{m}}{,}00$. Finally, we may take very approximately, for the weight of a cubic meter of air, $\varpi=1^{\mathrm{kil}}{,}30$.
+
+Coulomb made observations for velocities of the wind of $2^{\mathrm{m}}{,}27$, of $4{,}05$, of $6{,}50$ and of $9^{\mathrm{m}}{,}10$ per second. We shall begin by examining what the preceding calculations will give for a wind of $4^{\mathrm{m}}{,}05$, which we may regard as that which occurs most frequently.
+
+For this velocity of the wind it is customary to give the shaft which carries the sails a velocity of rotation of 7 to 8 turns per minute,
+
+*Note* (\*) All the observations of Coulomb with which we shall here compare the results of calculation are to be found in his *Théorie des Machines simples*, p. 298, and in great part in the *Traité des Machines* of M. Hachette, p. 225, edition of 1828.
+
+#### [Page 218](paper.pdf#page=230)
+
+which gives for the velocity at the unit of distance from the axis, $\omega=0{,}785$. To ascertain whether this value is far from that which satisfies the equation of the *maximum* which we have just found, we shall first determine the limits $\alpha_0$ and $\alpha_1$ which result from it. We find $\alpha_0=64^\circ\,38'\,30''$ and $\alpha_1=82^\circ\,8'\,40''$. Substituting these values and those of the other letters in the equation of the *maximum*, and carrying the approximation to the fourth decimal, the first member, which should be zero, reduces to $-0{,}0741$. If we make similar substitutions again for $\omega=0{,}70$, we find that this same first member becomes $+0{,}0094$. Thus there is a value of $\omega$ between $0{,}785$ and $0{,}70$. It will be very near $0{,}70$. This root will suit the *maximum*, for by making other substitutions we shall see that the results depart still further from zero. Thus the angular velocity $0{,}785$ which is given to the sails for this wind does not differ much from the value furnished by theory.
+
+The other elements adopted from experience also differ very little from the results of calculation. In fact, Coulomb has ascertained that the sails are given the form of a skew surface whose extreme generating lines make, the first at $2^{\mathrm{m}}$ from the axis, an angle of $60^\circ$, and the other at $12^{\mathrm{m}}$, an angle which varies from 78 to $84^\circ$, or which is on an average $81^\circ$, and that in the interval the inclinations vary in such a manner that the extremities of the generating lines form a line very little curved. Now if in the equation
+
+$$
+\tan\alpha=\frac{3\omega r}{2u}
+ +\sqrt{\left[\left(\frac{3\omega r}{2u}\right)^2+2\right]},
+$$
+
+we substitute $\omega=0{,}70$ and $u=4{,}05$, we find that the angles $\alpha_0$ and $\alpha_1$ at the extremities are $63^\circ$ and $81^\circ$. In the interval, the inclinations of the generating lines given by the above equation would be such that the curve formed by their extremities would be a line of double curvature differing tolerably little from a hyperbola and even from a straight line (\*).
+
+*Note* (\*) To construct exactly the surface given by calculation, we ought to conceive a plane perpendicular to the axis of rotation at any distance $b$ from the radius or middle line of the sail. The transverse generating lines of the latter, prolonged to this plane, would meet it in a hyperbola, one asymptote of which would be the projection upon this plane of the middle line of the sail prolonged
+
+#### [Page 219](paper.pdf#page=231)
+
+Thus for a wind of $4^{\mathrm{m}}{,}05$, which must be that with which the mill works most frequently, the agreement between the arrangements which practice has caused to be admitted and those indicated by theory is as great as possible.
+
+The form of the sails once settled in practice, it is clear that as soon as it answers to the condition of the absolute *maximum* for the wind of $4^{\mathrm{m}}{,}05$, it can no longer answer to it also for other velocities of the wind. Thus, for these other winds, the angular velocity determined by this absolute *maximum* when we vary the form of the sails for each wind will no longer be that which ought to correspond to the *maximum* when the form of the sail no longer changes. Hence it must happen that the angular velocities satisfying the equation of the absolute *maximum* are not those which are given in practice. In fact, Coulomb has ascertained that for winds of $2^{\mathrm{m}}{,}27$ and $6^{\mathrm{m}}{,}50$ the angular velocities given were $0{,}31$ and $1{,}36$. Now, resuming calculations similar to those which we have just indicated, here is what theory furnishes when we vary the form of the sails.
+
+For a velocity of the wind of $2^{\mathrm{m}}{,}27$, the absolute *maximum* falls between
+
+$$
+\omega=0{,}18,\qquad \alpha_0=59^\circ\,3',\qquad
+ \alpha_1=75^\circ\,40',
+$$
+
+and
+
+$$
+\omega=0{,}22,\qquad \alpha_0=59^\circ\,39',\qquad
+ \alpha_1=75^\circ\,6',
+$$
+
+for these two values of $\omega$, substituted in the equation of the *maximum*, give $+0{,}0135$ and $-0{,}0192$.
+
+For a velocity of the wind of $6^{\mathrm{m}}{,}50$, this same *maximum* falls between
+
+$$
+\omega=1{,}64,\qquad \alpha_0=67^\circ\,4',\qquad
+ \alpha_1=83^\circ\,51',
+$$
+
+and
+
+$$
+\omega=1{,}80,\qquad \alpha_0=67^\circ\,58',\qquad
+ \alpha_1=84^\circ\,22',
+$$
+
+*Note continued* on the side opposite to this sail, and the other asymptote would be a line starting from the axis of rotation and making with the first an obtuse angle whose tangent would be $\dfrac{3\omega b}{u}$. This curve would cut a diameter perpendicular to the first asymptote at a distance equal to $b\sqrt{2}$.
+
+#### [Page 220](paper.pdf#page=232)
+
+for these two values of $\omega$ give, in the equation of the *maximum*, $+0{,}169$ and $-0{,}016$.
+
+Thus we see already that the greater the most frequent wind, the more nearly perpendicular to the axis of rotation we should have to make the sails.
+
+**(126)** Let us now occupy ourselves only with the form which has been adopted from experience.
+
+Let us first seek the angular velocity for the *maximum*, leaving this form constant, and for this purpose let us express the work by means of this velocity. Taking for the wind of $4{,}05$, $\omega=0{,}70$, we find that the relation previously found between $r$ and $\alpha$, for the *maximum* relative to the form of the sail alone, becomes
+
+$$
+\tan\alpha=0{,}518\,\frac{r}{2}
+ +\sqrt{\left[\left(0{,}518\,\frac{r}{2}\right)^2+2\right]}.
+$$
+
+This formula gives at the extremities of the sail
+
+$$
+\alpha_0=63^\circ\,42'\,55'',\qquad
+ \alpha_1=81^\circ\,17'\,28''.
+$$
+
+These angles being very near those of $60^\circ$ and $81^\circ$ which Coulomb found, and the form of the rest of the sail agreeing moreover tolerably well with that of the mills which he observed, we shall regard the above formula as capable of being applied to the sails of these mills.
+
+To abridge the notation, we shall represent by $\dfrac{1}{a}$ the numerical coefficient $0{,}518$, which amounts to putting $a=1{,}928$. We shall have
+
+$$
+\tan\alpha=\frac{r}{2a}+\sqrt{\left(\frac{r^2}{4a^2}+2\right)}.
+$$
+
+Instead of expressing $\alpha$ in terms of $r$ in the expression of the work, it will be more convenient to express $r$ in terms of $\alpha$, integrating between the limits $\alpha_0$ and $\alpha_1$ which correspond to the extremities of the sail. From the above equation we shall derive
+
+$$
+\begin{aligned}
+ r&=a\left(\frac{1-3\cos^2\alpha}{\sin\alpha\cos\alpha}\right),\\
+ dr&=a\left(\frac{1+\cos^2\alpha}{\sin^2\alpha\cos^2\alpha}\right),
+\end{aligned}
+$$
+
+values which must be substituted in the expression for the work, which is
+
+$$
+\frac{6\varpi l}{g}\int
+ (u\sin\alpha-\omega r\cos\alpha)^2\,\omega r\cos\alpha\,dr-\omega f.
+$$
+
+#### [Page 221](paper.pdf#page=233)
+
+If we first develop this expression, it becomes
+
+$$
+\begin{aligned}
+ \frac{6\varpi l}{g}\bigg(&\omega u^2\int_{r_0}^{r_1}
+ \sin^2\alpha\cos\alpha\,r\,dr
+ -2\omega^2u\int_{r_0}^{r_1}\sin\alpha\cos^2\alpha\,r^2\,dr\\
+ &+\omega^3\int_{r_0}^{r_1}\cos^3\alpha\,r^3\,dr\bigg)-f\omega.
+\end{aligned}
+$$
+
+On substituting the values of $r$ and $dr$, the factor $a$ comes out of the integrals in $\alpha$. If, for brevity, we represent these indefinite integrals by $\varphi(\alpha)$, $\chi(\alpha)$, $\psi(\alpha)$, and their values between the limits by $P$, $Q$, $R$, we may write
+
+$$
+\begin{aligned}
+ \int_{\alpha_0}^{\alpha_1}
+ \frac{(1-3\cos^2\alpha)^3(1+\cos^2\alpha)}
+ {\sin^5\alpha\cos^2\alpha}\,d\alpha
+ &=\varphi(\alpha_1)-\varphi(\alpha_0)=P,\\
+ \int_{\alpha_0}^{\alpha_1}
+ \frac{(1-3\cos^2\alpha)^2(1+\cos^2\alpha)}
+ {\sin^3\alpha\cos^2\alpha}\,d\alpha
+ &=\chi(\alpha_1)-\chi(\alpha_0)=Q,\\
+ \int_{\alpha_0}^{\alpha_1}
+ \frac{(1-3\cos^2\alpha)(1+\cos^2\alpha)}
+ {\sin\alpha\cos^2\alpha}\,d\alpha
+ &=\psi(\alpha_1)-\psi(\alpha_0)=R.
+\end{aligned}
+$$
+
+The work is then expressed by
+
+$$
+\frac{6\varpi l}{g}\,(Ra^2u^2\omega-2Qa^3u\omega^2+Pa^4\omega^3)
+ -f\omega.
+$$
+
+The condition of the *maximum* therefore becomes
+
+$$
+\frac{6\varpi l}{g}\,(Ra^2u^2-4Qa^3u\omega+3Pa^4\omega^2)-f=0,
+$$
+
+whence we derive
+
+$$
+\omega=\frac{u}{a}\left[\frac{2Q}{3P}-
+ \sqrt{\left(\frac{4Q^2}{9P^2}+\frac{gf}{18\varpi la^2u^2}
+ -\frac{R}{3P}\right)}\right].
+$$
+
+The positive sign of the radical would give the two extreme elements velocities beyond those which would correspond to the *maximum* of work which they can receive. In fact, these latter are given by $\omega=\dfrac{u\tan\alpha}{3r}$, as it would be easy to see by seeking the *maximum*, with respect to $\omega$, of $\dfrac{3\varpi l}{2g}\,dr\, (u\sin\alpha-\omega r\cos\alpha)^2\omega r\cos\alpha$. Now, from the values of $\tan\alpha_1$, $\tan\alpha_0$, we should see that for the extreme elements $\omega$ must be about $\dfrac{u}{3}$ and $\dfrac{u}{6}$, whereas according to the numbers which we shall give for $P$, $Q$, $R$, we should have, taking the positive sign of the radical, a value of $\omega$ which would be greater
+
+#### [Page 222](paper.pdf#page=234)
+
+than $\dfrac{u}{2}$. It could therefore evidently not correspond to the *maximum* for the whole of the elements, since then none of them would receive the greatest possible work.
+
+To reduce to numbers the value of $\omega$, as well as the expression for the work, we must calculate the integrals $P$, $Q$, $R$. Now, applying known methods, we find for the indefinite integrals, which we have represented by $\varphi(\alpha)$, $\chi(\alpha)$, $\psi(\alpha)$, the values
+
+$$
+\begin{aligned}
+ \varphi(\alpha)&=-27\,\frac{\cos^3\alpha}{\sin^4\alpha}
+ +135\,\frac{\cos^3\alpha}{\sin^4\alpha}
+ -105\,\frac{\cos\alpha}{\sin^4\alpha}\\
+ &\qquad+\frac{1}{\cos\alpha\sin^4\alpha}
+ -54\log\left(\tan\tfrac{1}{2}\alpha\right)\text{ (*)},\\
+ \chi(\alpha)&=9\,\frac{\cos^3\alpha}{\sin^2\alpha}
+ -14\,\frac{\cos\alpha}{\sin^2\alpha}
+ +\frac{1}{\cos\alpha\sin^2\alpha}
+ -16\log\left(\tan\tfrac{1}{2}\alpha\right),\\
+ \psi(\alpha)&=\frac{1}{\cos\alpha}-3\cos\alpha
+ -4\log\left(\tan\tfrac{1}{2}\alpha\right),
+\end{aligned}
+$$
+
+taking them between the angles $\alpha_0=63^\circ\,42'\,55''$ and $\alpha_1=81^\circ\,17'\,28''$, which correspond to $\omega=0{,}70$, and which differ very little from those which Coulomb measured, we find, calculating by logarithms and stopping at the third decimal,
+
+$$
+P=2{,}963,\qquad Q=3{,}382,\qquad R=3{,}928.
+$$
+
+Substituting, together with these values, $a=1{,}928$, $f=38{,}00$, $g=9{,}8088$, and $\varpi=1{,}30$, we find
+
+$$
+\omega=0{,}518\,u\left[0{,}761-
+ \sqrt{\left(0{,}1372+\frac{0{,}7228}{u^2}\right)}\right].
+$$
+
+This formula already confirms the practical rule stated by Coulomb, namely that a very nearly constant ratio is given between the velocity of the sails and that of the wind. For as soon as $u$ becomes $3^{\mathrm{m}}$ or $4^{\mathrm{m}}$, the term $\dfrac{0{,}7228}{u^2}$ under the radical has little influence upon the coefficient of $u$, which thus remains very nearly constant. Here, moreover, is the comparison between the results of the above formula and the observed velocities.
+
+For the velocity of the wind of $2^{\mathrm{m}}{,}27$, the formula gives $\omega=0{,}28$, and observation $\omega=0{,}31$ (\*\*).
+
+*Note* (\*) Care must be taken to observe that the logarithms are hyperbolic.
+
+*Note* (\*\*) This velocity would be a little too great, since Coulomb gives it as
+
+#### [Page 223](paper.pdf#page=235)
+
+For a velocity of the wind of $4^{\mathrm m}{,}05$, the formula gives $\omega=0{,}70$, observation $\omega=0{,}785$.
+
+For a velocity of the wind of $6^{\mathrm m}{,}50$, the formula gives $\omega=1{,}24$, and observation $\omega=1{,}36$.
+
+For a velocity of the wind of $9^{\mathrm m}{,}10$, the formula must be changed, because two meters of canvas were folded back at the end of each sail. To calculate the definite integrals $P$, $Q$, $R$, we must then alter the second limit of $r$, and consequently that of $\alpha$. Instead of having, as for the full sails, $\alpha_1=81^\circ\,17'\,28''$, we have $\alpha_1=79^\circ\,46'\,41''$. With this second limit we find
+
+$$
+P=2{,}093,\qquad Q=2{,}494,\qquad R=2{,}987.
+$$
+
+We deduce from this $\omega=1{,}89$. Observation gives $\omega=1{,}83$.
+
+These results agree as closely as we can expect from the hypotheses with which we set out.
+
+If we call $N$ the number of turns the sails make per minute, we shall have $\omega=\dfrac{6{,}283N}{60}$, or $N=9{,}354\,\omega$. If in the value of $\omega$ we leave the factor $u$ outside, substituting its value only under the radical, we shall have, for the four velocities of the wind just cited,
+
+$$
+N=1{,}16u,\qquad N=1{,}65u,\qquad N=1{,}82u,\qquad N=1{,}98u.
+$$
+
+This result leads to the approximate rule stated in M. Hachette’s *Treatise on Machines*, that the number of turns per minute should be nearly twice the number of meters expressing the velocity of the wind, especially when this velocity is not too small.
+
+**(127)** There remains for us to make the comparison most essential to judging the degree of approximation of the formula for the pressure produced by the wind. It is that of the work received by the sails in one second according to this formula with that which results from Coulomb’s observations. As these observations give us the weights raised in a given time, we shall deduce from them the work received by the sails, taking account of the work lost through friction and through the shock of the stamps. The former will be the product $f\omega$ or $38\omega$. The latter will be obtained approximately
+
+*Note continued* barely attained. The actual velocity would thus come still nearer to that given by the formula.
+
+#### [Page 224](paper.pdf#page=236)
+
+by the rule stated at the end of Article (74), that is to say, by calculating the living force which the stamps raised in one second would have if they were carried along by the shaft with the velocity it has before the shock. Contact taking place at a horizontal distance of $0{,}57$ from the axis, if we denote by $P$ the sum of the weights of the stamps struck in one second, the sum of the living forces, which is approximately the measure of the loss due to the shocks, will be
+
+$$
+(0{,}57)^2\,\frac{P\omega^2}{2g},\quad\text{or}\quad 0{,}0165\,P\omega^2.
+$$
+
+Each weight being raised $0^{\mathrm m}{,}49$, it follows that the work due to the elevation of their sum $P$ will be $0{,}49P$. Thus the work which, according to observation, the sails receive in one second will be expressed by
+
+$$
+0{,}49P+0{,}0165\,\omega^2P+38\omega.
+$$
+
+We should still be neglecting here the friction of the stamps against the cams. But as these cams were simple spokes which slid very little against the stamps, we may neglect this friction.
+
+Starting from the weight $P$ which results from Coulomb’s observations, we obtain the following.
+
+$1^\circ$. For a velocity of the wind of $2^{\mathrm m}{,}27$ and for $\omega=0{,}31$, it having been observed that $P=51$ kilograms, we deduce for the work, which we shall denote by $T$, expressing it in dynamodes, $T=0{,}0369$.
+
+$2^\circ$. For the same velocity of the wind, but for $\omega=0{,}576$, the mill raising no stamps, which gives $P=0$, we deduce $T=0{,}0219$.
+
+$3^\circ$. For a velocity of the wind of $4^{\mathrm m}{,}05$ and for $\omega=0{,}785$, as we have $P=296^{\mathrm{kil}}{,}33$, we deduce $T=0{,}1779$.
+
+$4^\circ$. For a velocity of the wind of $6^{\mathrm m}{,}50$ and for $\omega=1{,}36$, as we have $P=1213^{\mathrm{kil}}{,}33$, we deduce $T=0{,}6826$.
+
+$5^\circ$. Lastly, for a velocity of the wind of $9{,}10$, the sails being two meters shorter, and for $\omega=1{,}83$, as we have $P=1633^{\mathrm{kil}}{,}33$, we deduce $T=0{,}9598$.
+
+We might at the outset have made use of the second observation to find the value of the coefficient $f$ of friction, assuming the accuracy of the formula for the work received by the sails. But our object being to judge of this accuracy, it was better to determine this
+
+#### [Page 225](paper.pdf#page=237)
+
+coefficient directly from other experiments and then see how far the two observations agreed. Now the agreement is as close as possible, for it follows from the numbers entered in the following table that the friction, estimated by the formula giving the pressure produced by the air, would have been 40 kilograms instead of the 38 kilograms which we have adopted.
+
+To obtain by calculation the quantities of work produced upon the sails which are to be compared with those resulting from experiment, we shall employ the expression previously found, no longer deducting the friction, namely
+
+$$
+\frac{6\varpi l}{g}\left(Ra^2u^2\omega-2Qa^3u\omega^2+Pa^4\omega^3\right).
+$$
+
+We shall take care to change the coefficients $P$, $Q$, $R$, as we have indicated, when the length of the sails is reduced by $2^{\mathrm m}{,}00$ for the wind of $9^{\mathrm m}{,}10$. We thus find the following comparison.
+
+*Table comparing the quantities of work received by the sails of a windmill, according to theory and according to observation, the four sails being each 10 meters long and 2 meters wide (\*).*
+
+Work produced upon the sails in one second, expressed in dynamodes, or 1000 kilograms raised $1^{\mathrm m}{,}00$.
+
+| Velocity of the wind $u$ | Velocity of sails at $1^{\mathrm m}$ from the axis, $\omega$ | Work by the formula | Work by observation | Ratio of experiment to theory |
+| --- | --- | --- | --- | --- |
+| $2{,}27$ | $0{,}31$ | $0{,}0222$ | $0{,}0369$ (\*\*) | $1{,}66$ |
+| *Same* | $0{,}58$ | $0{,}0233$ | $0{,}0219$ | $0{,}94$ |
+| $4{,}05$ | $0{,}78$ | $0{,}1378$ | $0{,}1779$ | $1{,}28$ |
+| $6{,}50$ | $1{,}36$ | $0{,}5714$ | $0{,}6826$ | $1{,}19$ |
+| $9{,}10$ | $1{,}83$ | $1{,}2264$ | $0{,}9598$ | $0{,}78$ |
+
+*Note* (\*) To shorten the calculations a little I have adopted a length of 10 meters, although Coulomb found 32 feet or $10^{\mathrm m}{,}40$ of canvas. With this length the theoretical results would have been a little greater.
+
+(\*\*) Doubtful observation.
+
+#### [Page 226](paper.pdf#page=238)
+
+The first observation is that which departs most from the result of the formulas. But it should be remarked that Coulomb says the sails made barely three turns per minute, and that it would be possible for the weights raised, calculated on the supposition of three turns, to be too considerable. The velocity of the wind having a great influence upon the work, which, for the same velocity of the sails, varies very nearly as the square of that of the wind, some inaccuracies in the measures of $u$ may cause fairly great differences between the results of experiment and those of the formulas, without proving anything against the latter. The greater proportion which we find here in the difference between theory and observation for the last velocity of the wind, $9^{\mathrm m}{,}10$, may arise in part from the length of the canvas not appearing to have been measured accurately in this case.
+
+Even were there no cause of inaccuracy in the formulas, which is certainly not the case, there could be no perfect agreement here, for we cannot be certain of having the elements of the experiments quite exactly. The form of the sails is only approximately that adopted in the mills observed. We may have taken the angles $\alpha_0$ and $\alpha_1$ a little too great in the calculation. By diminishing them a little we should increase the products for the smaller velocities of the wind and diminish them for the greater, which would give more constant ratios to the results of experiment.
+
+In short, the differences are not great enough to lead us to reject the use of the formulas here any more than we do in other theories of approximation in which the agreement is no more complete.
+
+**(128)** It must be remarked that the quantities of work entered in the above table are not those at our disposal for producing the useful effect we have in view. We must deduct from them the losses by friction. As for the losses by the shock of the cams, we must not subtract them, since they belong to the kind of effect, and would no longer exist, or would be replaced by very different losses, if another effect were produced.
+
+We shall give below the table of these quantities of work which a windmill places at the disposal of the manufacturer, presenting the results of theory beside those of observation. We shall add the quantities given by the formulas for changes in
+
+#### [Page 227](paper.pdf#page=239)
+
+the angular velocity and in the form of the sails, in order that one may see what influence these elements may have on the quantities of work collected.
+
+When the form of the sails is changed so as to satisfy the condition of the *maximum* for different velocities of the wind, and we thus always have $\tan\alpha\ \dfrac{3\omega r}{2u}+ \sqrt{\left[\left(\dfrac{3\omega r}{2u}\right)^2+2\right]}$, we find that this work reduces to
+
+$$
+\frac{24\varpi lu^4}{81g\omega}
+ \int\frac{(1-3\cos^2\alpha)(1+\cos^2)}{\sin^5\alpha\cos^2\alpha}\,d\alpha.
+$$
+
+Representing the integral by $\Psi(\alpha)$, the value of which is
+
+$$
+\Psi(a)=\frac{1}{\cos\alpha\,\sin^4\alpha}
+ -\frac{3}{2}\frac{\cos\alpha}{\sin^2\alpha}
+ +\frac{3}{2}\log\left(\tan\tfrac{1}{2}\alpha\right),
+$$
+
+this *maximum* work becomes
+
+$$
+\frac{24\varpi lu^4}{81g\omega}\left[\Psi(\alpha_1)-\Psi(\alpha_0)\right].
+$$
+
+It is by this formula that we have calculated the three quantities of work in the following table which correspond to the form of the sails suited to the double *maximum* with respect to their form and their angular velocity. We have not given this *maximum* for the fourth, because, as soon as one is obliged to diminish the length of the canvas, there is no occasion to seek to collect more work than is obtained in practice.
+
+#### [Page 228](paper.pdf#page=240)
+
+*Table of the quantities of work which may be collected per second from the shaft of a windmill having four sails, the canvas of each being 10 meters long by 2 meters wide (\*), beginning 2 meters from the axis of rotation and ending 12 meters from this axis.*
+
+Velocity of rotation $\omega$ of the sails at $1^{\mathrm m}{,}00$ from the axis. Angles made with the axis of rotation by the first and last crosspieces of the sails, $\alpha_0$ at 2 meters from the axis and $\alpha_1$ at the extremity. Work to be collected per second, expressed in dynamodes, or 1000 kilograms raised $1^{\mathrm m}{,}00$.
+
+| $\omega$ | $\alpha_0$ | $\alpha_1$ | Formula | Observation | Remarks |
+| --- | --- | --- | --- | --- | --- |
+| *Velocity of the wind, $2^{\mathrm m}{,}27$.* |  |  |  |  |  |
+| 0,10 | $63^\circ42'$ | $81^\circ17'$ | 0,0065 |  |  |
+| 0,20 | *Same* | *Same* | 0,0098 |  |  |
+| 0,28 | *Same* | *Same* | 0,0106 |  | Maximum with respect to velocity of rotation alone. |
+| 0,31 | *Same* | *Same* | 0,0105 | 0,0250 ($^1$) |  |
+| 0,40 | *Same* | *Same* | 0,0088 |  |  |
+| 0,58 | *Same* | *Same* | 0,0014 | 0,0000 |  |
+| 0,18 | $59^\circ\ 3'$ | $73^\circ40'$ | 0,0121 |  | Double maximum with respect to velocity of rotation and form of sails. |
+| *Velocity of the wind, $4^{\mathrm m}{,}05$.* |  |  |  |  |  |
+| 0,33 | $63^\circ42'$ | $81^\circ17'$ | 0,0822 |  |  |
+| 0,70 | *Same* | *Same* | 0,1094 |  | Double maximum with respect to velocity of rotation and form of sails. |
+| 0,78 | *Same* | *Same* | 0,1080 | 0,1480 |  |
+| 1,00 | *Same* | *Same* | 0,0957 |  |  |
+| *Velocity of the wind, $6^{\mathrm m}{,}50$.* |  |  |  |  |  |
+| 1,00 | $63^\circ42'$ | $81^\circ17'$ | 0,5073 |  |  |
+| 1,24 | *Same* | *Same* | 0,5232 |  | Maximum with respect to velocity of rotation alone. |
+| 1,36 | *Same* | *Same* | 0,5197 | 0,6309 |  |
+| 1,50 | *Same* | *Same* | 0,5070 |  |  |
+| 2,00 | *Same* | *Same* | 0,4025 |  |  |
+| 1,80 | $67^\circ58'$ | $84^\circ22'$ | 0,5345 |  | Double maximum with respect to velocity of rotation and form of sails. |
+| *Velocity of the wind, $9^{\mathrm m}{,}10$.* |  |  |  |  |  |
+| 1,00 | $63^\circ42'$ | $79^\circ46'$ | 0,9537 |  |  |
+| 1,83 | *Same* | *Same* | 1,1568 | 0,8901 | Very near the maximum with respect to velocity of rotation alone. |
+| 2,50 | *Same* | *Same* | 1,0470 |  |  |
+
+*Note* (\*) As we remarked in the preceding note, the length of the sails was $10^{\mathrm m}{,}40$ for the mills to which the observations relate, so that, strictly speaking, the theoretical results should be a little greater. But this difference may be neglected for the degree of approximation attainable here.
+
+($^1$) Doubtful observation.
+
+#### [Page 229](paper.pdf#page=241)
+
+We see from the results of the fourth column of this table how little, for the same velocity of the wind, the quantities of work vary for very sensible differences in the angular velocity. We see also that the quantities of work collected in the case of the double *maximum*, corresponding to forms of the sails other than those adopted, are not much more considerable than if the form were left unchanged.
+
+Thus theory confirms what Coulomb observed, namely that the products of different windmills working under rather different circumstances were sensibly the same. We see that there would be very little to gain by changing the form of the sails for different winds, and that, for the form chosen, we may let the sails turn with velocities of rotation differing considerably from those suited to the *maximum*, without collecting sensibly less work.
+
+In cases where we wish to determine *a priori*, with some approximation, the work that may be collected from a windmill when the elements are no longer the same as for Coulomb’s observations, we may, in default of fresh experiments, employ the formulas which have furnished the theoretical results entered in this table, modifying, however, the numbers they give in the sense indicated by the above comparisons. Given the velocity of the wind, the dimensions and the form of the sails, we shall have a fair approximation to the work which may be collected.
+
+**(129)** In practice, once the sails have been constructed in the form corresponding to the absolute *maximum* for the most frequent wind, we must endeavor to make the sails take, for this wind, the angular velocity determined by the preceding calculations. Now, given this velocity, we shall deduce from it that of all the wheels of the mill. If, for example, stamps are to be raised, we shall consequently know how many turns per minute the shaft carrying the cams must make. But in order that this velocity may be maintained, the work which this shaft will have to transmit in the unit of time, in a minute for example, must be equal to that which it receives. The latter being known, either from the preceding formulas or from the results of experiments just given, we shall divide it by the work required to raise each stamp, including the losses of every kind, and we shall have for quotient
+
+#### [Page 230](paper.pdf#page=242)
+
+the number of stamps which the mill must raise per minute, and consequently the number of cams to be placed round the shaft which carries them, since we know the velocity of this shaft. Things being thus arranged, the sails will of themselves acquire the velocity most favorable to manufacture. If the resistant work were produced too unequally, and the wheel carrying the sails could not itself serve sufficiently well as a flywheel to confine the variations of the velocity of rotation within sufficiently narrow limits, we should add a flywheel to that one of the shafts of the mill which has the most rapid motion of rotation. By this means the velocity of the sails would depart as little as we pleased from that suited to the *maximum*. For that matter, we must not attach too much importance to having the velocity of rotation very exactly that suited to the *maximum*, since we have seen in the preceding table that it may still differ considerably from it without any sensible diminution of the work.
+
+**(130)** In concluding here what we proposed to say on the theory of each system suited to collecting the work of motors, we shall recall that in general, whatever the velocity we wish to obtain at the tools which are to produce the useful effect, we must not change that of the part of the machine intended to collect the work when we wish to derive as much from it as possible. It is most often by transmissions of motion that we must procure the velocity required by this effect. We must nevertheless not lose sight of the fact that in many cases the expense of improving the machines is not compensated by the resulting increase in the products, and we must be content to collect an amount of work which is not the greatest possible. These are questions of money, which will be decided in each particular case according to the value of each thing. But as soon as we set a high price on what we manufacture, so that a slight increase in production quickly covers some outlay on machinery, we are wrong to neglect the economy of work. Our chief care must then be to arrange a first system in such a manner as to collect as much as possible from the motor. As machines are now constructed with great perfection with a view to diminishing shocks and friction, the savings of work to be found in some further improvements in the transmissions of motion could amount to very little
+
+#### [Page 231](paper.pdf#page=243)
+
+in comparison with those which result from a better employment of the motor. The error of many persons is to see in the mode of transmission the whole economy of work, and one might almost say its increase, whereas this economy lies almost entirely in the care taken to collect as much of it as possible from the motor by means of the first part of the machine.
+
+**(131)** When we wish to give an idea of the excellence of a machine intended either to collect or to transmit work, we compare what it renders with what it receives, or what it might theoretically receive. The fraction expressing the ratio between these two quantities is the measure of the degree of perfection of the machine. In stating this fraction we must say precisely in what manner we measure the quantities of work, without which we run the risk of misunderstanding one another and making false comparisons. Thus, when we say that a bucket wheel renders $0{,}70$ of the work of a fall of water, we must first know how the work of this fall is measured, whether we take the total descent of the water from the upper level of the stream, or from the arrival of the liquid upon the bucket until it leaves it. We must also agree on the point at which the work is rendered, whether at the very shaft of the bucket wheel or at a toothed wheel separated more or less from this shaft by transmissions of motion. When we state the product of a steam engine we must take care to say where the work is measured, whether at the shaft of the flywheel or at a point farther from the motor. If the machine serves to raise water, and we state the work obtained for this elevation, we must say further how the water arrives and through what orifice it issues, for the machine will have produced, over and above the work required to raise the liquid, that necessary to give it the velocity of issue. If we wish to judge of the care taken in constructing the cylinder, piston and beam, we shall state the ratios between the work produced upon the piston and that which may be transmitted by the shaft of the flywheel.
+
+**(132)** A knowledge of the *maximum* of work that may be collected from motors, whether acquired by experiment or by theoretical considerations, is very necessary for establishing equitable bases for the contracts which may be made on this subject. To give an idea of this, suppose, for example, that we wish to know whether, in consideration of a certain annual payment or of a sum representing it, we
+
+#### [Page 232](paper.pdf#page=244)
+
+can, without making a disadvantageous bargain, acquire a fall of water to employ it in a certain manufacture. We shall first calculate the total work which the fall produces in one day, that is to say, the product of the water supplied by the stream multiplied by the height of the fall. We shall then deduce the *maximum* of work which we could collect per day and transmit to a toothed wheel placed in the buildings which are to be situated near the fall. This work may be about seven tenths of the total work. We shall take account of the cost of establishing, maintaining and renewing the bucket wheels and all the constructions necessary thus to bring the work into the building. Having reduced these expenses, for example, to an annuity, we shall add it to that which we must pay for the acquisition or the use of the fall. We shall thus deduce the annual cost of the source of work furnishing so many units per day at a determinate place in the building. To know whether the bargain is unfavorable or not, we must compare this expense with that which the establishment and maintenance of a steam engine would require. We shall therefore examine what we should pay annually, both for the annuity equivalent to the cost of purchasing and setting up this engine, and for its maintenance and the consumption of coal necessary to collect the same work per day from a toothed wheel similarly placed in the building. We shall thus see at what price the fall of water becomes less costly than the employment of steam.
+
+It is readily conceived that we must compare expenses in this manner only for quantities of work which are equal and which, moreover, are produced at points where it is equally easy to employ them for the same purpose. When we buy work, then, we must take care to specify precisely where it is to be delivered and what part of the machine is to produce it. Dynamical work has this in common with all other merchandise, that we pay for the ease of using it as well as for the quantity.
+
+We must not take literally the saying of Montgolfier, *Living force (work) is what one pays for.* We shall repeat what we said in the first chapter, that work, though the principal element of what one pays for in motion, and the only one within the domain of exact measurements, does not of itself constitute the value of motion. Thus volume, though
+
+#### [Page 233](paper.pdf#page=245)
+
+the principal element of the value of various useful materials, is nevertheless far from being the only one considered in fixing the values of these materials.
+
+If, for steam engines, we were content to ascertain the pressure in the boiler and to deduce from it the work produced upon the piston by means of its surface, the length of the stroke and the number of strokes in a given time, we should not thus have the work for which we ought to pay. We should have to subtract the losses by the friction of the piston and by the various vibrations in transmission to the shaft of the flywheel. Only the work which may be transmitted by this shaft ought to enter into a contract. Thus, when we buy an engine of the force of ten horses, we must understand that the quantity of $0{,}750$ dynamodes per second will be delivered by a toothed wheel from which we may take it for any use whatever.
+
+**(133)** It would be very important, for the security of those who contract with the makers of machines intended solely to collect and deliver work, to have a means of measuring that which is transmitted either to a toothed wheel by a continuous motion of rotation, or to rods acting by reciprocating motions. If the same supplier always undertook to furnish all the machines of a factory, there would be no need to state in the contract how much dynamical work would be collected at a given point of the machine. It would suffice for the maker to undertake to produce a determinate effect, as to raise so much water, to grind so much wheat, and this with a certain expenditure of coal in the case of a steam engine, or with a fall and an expenditure of water fixed by the locality in the case of a fall of water. But most often, especially for steam engines, he who sells the system suited to collecting the work does not undertake to establish the rest of the machinery necessary for the manufacture. The seller must then guarantee that a certain quantity of work shall be transmitted in one day by such a point of his machine for a determinate consumption of coal. To verify the fulfillment of these contracts we should therefore require a means of measuring the work transmitted at a given point of a machine.
+
+As it is almost always by a continuous circular motion that the work collected from the motor is transmitted to the machine constructed
+
+#### [Page 234](paper.pdf#page=246)
+
+especially for the effect in view, it would already be a great deal to be able to measure it in this case. An arrangement suited to effecting this measurement by mechanical means would at the same time be of great utility for all the experiments which remain to be made, both on the *maximum* of work to be derived from the different motors and on the estimation of the losses of work by the friction and shocks occasioned by transmissions of motion.
+
+To measure the work which may be transmitted by a revolving shaft moved by any motor whatever, M. de Prony has made use of a brake formed of two half collars which embrace the cylinder and press upon it by means of screws joining them together. A weight attached to the extremity of a lever arm forming a single solid body with the collar holds the latter nearly in equilibrium and causes it to rub against the shaft by preventing it from turning. The measure of the work absorbed by this friction is easily calculated by means of this weight, as we have explained in Article (51). If the work absorbed by friction against this brake is the same as that transmitted to the rest of the machine by the cylinder when the brake is absent and the useful effect is produced, we have the measure of the latter work by means of that which the brake absorbs. All is thus reduced to making the brake absorb precisely as much work as would be transmitted if the machine were producing its effect. We attain this very nearly by tightening the brake and increasing the friction until the velocity of rotation of the shaft is the same as it would take in this latter case. It is clear that in general, the work collected from the motor and that transmitted by the shaft depending only on this velocity, the work will be the same when the brake absorbs it as when the shaft transmits it to produce the effect for which the machine is intended.
+
+This means of measurement does not fulfill all the conditions we might desire. In the first place, as the friction cannot be kept quite constant, especially when the velocity varies a little by the nature of the driving work, the weight is now too great, now too small, and oscillates so much that it must be held by a strap. We do not then know the force due to this strap, which acts from time to time and whose action is added to that of the weight. The latter thus no longer gives by itself the force from which we can deduce the friction against the shaft.
+
+There are machines in which none of the velocities of rotation can be
+
+#### [Page 235](paper.pdf#page=247)
+
+sensibly constant when they are working to produce the effect for which they are intended. Thus one cannot know what constant velocity the brake must allow the cylinder on which it acts, in order that the work derived from the motor may be the same as when the brake is removed and the machine takes a variable velocity to produce its effect. In this respect it would be desirable to be able to measure the work transmitted without absorbing it and without interrupting communication with the rest of the machine, and at the same time without requiring the force or the velocity at a given point of the machine to remain constant. We should, so to speak, measure the work in its passage, without turning it aside to measure it. This mode would have the advantage of being very well suited to experiments on the consumption of work required by different complicated effects. But it presents one further difficulty, that it cannot be realized by means of an appendage to the machine. The brake can be employed on any machine without any other provision in the original construction than to reserve the means of interrupting the transmission of work beyond the shaft on which it is placed, thus forcing the work to be absorbed by friction. But in order that the work might continue to be transmitted and to produce the effect for which the machine is intended, the machine would have to be so arranged in its original construction that springs or weights might indicate the variable force and consequently the work produced, without diverting it from the useful effect for which it is intended.
+
+I have endeavored to satisfy these conditions by a means the description of which will be found in a note at the end of this work. I offer it merely as an idea which would doubtless require further study in its execution before one could know precisely whether any advantage might be derived from it.
+
+When it is only a question of making experiments on the *maximum* of work to be collected from a motor, it is convenient enough to absorb this work in measuring it. One is not then encumbered with a larger machine than is needed. The raising of weights, which would be a very exact means of measurement, has the inconvenience of requiring a site where sufficient height is available, which is not found in most localities. The brake offers the advantage of occupying little space and of being applicable everywhere. But it would be desirable, instead of holding it back by a weight which always has a rather considerable oscillation owing to the inequalities
+
+#### [Page 236](paper.pdf#page=248)
+
+of friction, to hold it by a spring attached to a fixed point, seeking a means of taking account of the variable efforts which it exerts and of combining them with the velocities so as always to measure the work due to friction. Persons who are in a position to make experiments might try the means which I indicate for this case in the note of which I have just spoken.
+
+**(134)** Having set forth the most useful general considerations on the parts of machines whose object is to collect work, it would remain to treat of those intended to transmit it. But as we have said before, the geometrical theory of transmissions of motion does not enter into the subject which occupies us. It belongs rather to the domain of Geometry. It may be studied in the *Treatise on Machines* of M. Hachette or in that of Messrs. Lantz and Bétancourt. We should have to consider here only the means of avoiding losses of work. Theory, by indicating the causes which influence these losses, may serve to arrange things in such a manner as to diminish them. Thus, from what we have seen in Chapter II on friction, we conclude that we must endeavor to diminish the arcs through which the rubbing surfaces slide, at the same time that we try to diminish the pressures between the rubbing points. What we have said of the losses by the internal motions of bodies suffices also to indicate that we must avoid changes in the forces and all that can modify the state of tension or of pressure of bodies. We have seen how, in certain cases, theoretical considerations may give approximate limits to the losses of work in shock. But experiment alone can make their value known with any exactness. For those due to friction we may have recourse to the results of Coulomb’s experiments when we know the pressures at the contact.
+
+In experiments having for their object to determine the losses of work occasioned by transmissions of motion, such as revolving shafts, gearing, ropes, chains, etc., it is useless to endeavor to observe directly the sometimes variable forces which at each instant may replace certain frictions at the very points at which they occur. It suffices to make the experiment bear upon the loss of work. We may observe the machines in motion with the velocity we wish to give them. As soon as the work absorbed remains sufficiently constant during the experiment for us to be able to
+
+#### [Page 237](paper.pdf#page=249)
+
+measure it, we have obtained all that is of interest for applications. It will then suffice to vary the observations and to make them for the various circumstances which may sensibly influence the losses of work and which must accompany the motion to which we wish to apply the results they furnish.
+
+To know, for example, how much work is lost by the gearing of two wheels with teeth of wood or metal, we shall transmit driving work to the shaft of one of these wheels by means of a weight attached to a rope. We shall then examine the resistant work produced by the raising of a weight attached to a rope winding upon the shaft of the second wheel. We shall vary the resistant work until we obtain a nearly uniform velocity. The difference between the driving work and the resistant work, diminished by the work necessary for the bending and unbending of the ropes and by the living force which may have been acquired, will then give the measure of the loss by friction of the gearing and of the journals of the shafts in their bearings. We shall make these experiments varying the weights and velocities.
+
+If we had an instrument for measuring with some exactness the work transmitted by a revolving cylinder which receives it from any motor whatever, we should employ in these experiments a steam engine or a horse at a horse mill. We should thus procure driving work which would be measured on arriving at the first toothed wheel. We should no longer have the inconvenience attending weights, which cannot be in motion long, because we have only a limited height through which to let them descend. To produce resistant work free from this same inconvenience, we might employ friction in a brake.
+
+Experiments of the kind I indicate may be made on friction and on all the losses of work in transmissions of motion, for example, on the bending and unbending of ropes and chains, the friction in the journals and the shocks due to play in the joints when there are reciprocating motions.
+
+There are cases in which it would be possible to isolate the results from one another when we cannot isolate the phenomena. By doubling or tripling one of the losses without sensibly changing the others, we should obtain each loss by deducing them from as many equations as there are unknown quantities,
+
+#### [Page 238](paper.pdf#page=250)
+
+each of these equations being furnished by an observation. For example, if we had to measure at once the losses by the gearing of equal wheels and by the bending of ropes, we might make a second observation after interposing between the two wheels a third toothed wheel like the others. The losses by the gearing would then be doubled without those due to the bending and unbending of the ropes having sensibly changed.
+
+**(135)** It remains for us to consider, with respect to the economy of work, the third part of machines, that is to say, that which immediately produces the useful effect. Our object here can only be to indicate first how the choice of means for producing this effect may diminish the work which it requires. We shall then show how it is possible to determine this work by experiment.
+
+The mechanical effects of machines consist $1^\circ$ in the raising of weights, $2^\circ$ in the breaking or alteration of the form of bodies, $3^\circ$ in the friction to be overcome to effect the slow displacement of bodies, $4^\circ$ in rapid transport, that is to say, in the production of velocity.
+
+The first three effects of themselves absorb completely a certain quantity of work which can no longer reappear, at least for the moment. Thus bodies broken or deformed, frictions overcome, bodies raised so long as they do not descend again, have consumed a quantity of work which cannot be transmitted. This quantity would theoretically suffice to produce these effects. But a greater quantity must always be consumed, owing to the velocities communicated and the vibrations which result in the surrounding bodies. Most often these additional quantities of work are so bound up with the effect to be produced that it is impossible to prevent them. We can only diminish them. For example, when a pump raises water into a reservoir, the water must reach it by a channel which is not too wide, and must have a certain velocity, however small. The piston which forces it up must therefore produce, besides the work required to raise the water, the portion necessary to give this water the velocity it has on leaving the pump. This surplus of work communicated will be lost in motion of the water in the basin which receives it. We may indeed diminish this loss by widening the discharge pipe, but we cannot make it nothing. In a sawmill the motion of the saw will require a certain work which will be employed
+
+#### [Page 239](paper.pdf#page=251)
+
+partly in breaking the fibers of the wood and partly in spreading disturbances through the piece, its supports and the surrounding ground. Now, according as these bodies receive these disturbances more or less readily under the force which must be exerted to break the fibers, more or less work will be consumed over and above that strictly necessary. The same remark would apply to the operation of boring cannon. When bars of iron are to be forged, the work which must be expended in raising the hammer will exceed that actually required to flatten the iron. This arises from the anvil resting on ground which may be sensibly shaken under a great pressure, so that this work is divided between the compression of the iron and the shaking of the ground. This last portion is wholly lost. But if, instead of beating the iron, we roll it between cylinders, the pressure on the ground remaining constant and continuous, we lose scarcely any work in shaking the ground. Here then are many examples in which like effects are produced by expending more or less work.
+
+In general, the less velocity or disturbance we observe after the effect is produced, the less work has had to be communicated to the last tool to produce the same useful effect. Though we ought to endeavor to diminish these disturbances by suitable arrangements, we must nevertheless cease to concern ourselves with them beyond the point at which these arrangements would cost more to establish than they would yield in economy of work. When we must break bodies or sever adhesions by shock, it is impossible to prevent some of the work from being lost in disturbances, and these must not then be regarded as due to an imperfection of the machine. There are cases in which, by thus seeking to economize work, we might fail to obtain the same products without its being apparent at first sight. Thus in rolling iron we do not obtain so good a quality as in beating it. This may be due to the pressure under the blow of the hammer being always greater or more promptly developed than that produced between cylinders, and thus determining a greater aggregation. It is for the manufacturers to examine how far one may thus economize work at the expense of the quality of the products.
+
+In estimating the work required by a certain kind of effect we must include the portion which we cannot avoid losing in motions
+
+#### [Page 240](paper.pdf#page=252)
+
+or disturbances in the surrounding bodies. For this estimate we must adopt the ordinary circumstances attending the best arrangements in use.
+
+When our object is merely to produce rapid displacements, that is to say, considerable velocities, in masses continually renewed, this kind of effect gives rise to the transmission of the whole living force to the surrounding bodies. It is evident that the work then employed in disturbance or friction upon these surrounding bodies, after we have produced what we desired, cannot be avoided. It belongs essentially to the useful effect and forms its measure. For example, when the object is to cause air to issue from a reservoir, as in blowing machines, the velocity of the air issuing through the nozzle is the end we have in view. It produces a disturbance in the atmosphere, but it is clear that this disturbance cannot be diminished and that it enters wholly into the effect to be produced. It forms the principal part of it. It is almost superfluous to say that we must here distinguish the disturbances which are thus bound up with the useful effects and are produced by the work transmitted after having wrought these effects, from the disturbances which divert the work before it has reached the bodies to be broken or displaced. The latter may always be diminished indefinitely by suitable arrangements, because, when it is only a question of transmitting work, it is never necessary to produce shocks or sudden changes in the forces. Hence, in general, we must not include these losses of work in the quantity required by the effect to be obtained.
+
+**(136)** It would be desirable to arrive at tables of the quantities of work which must be transmitted to such a point of a tool to produce such a quantity of a certain piece of workmanship. For example, one would know how much must be transmitted to the millstone of a flour mill to grind a hectoliter by a given system of grinding. One would know how much must be produced upon the hammer of a forge to beat and forge 100 kilograms of iron bars of a certain form. One would ascertain how much work is required upon the shaft which sets in motion the spindles of a spinning mill to manufacture a certain quantity of cotton yarn of a determinate kind. The time is doubtless not far distant when work, being more extensively employed, will be better economized, and when the interest there will be in
+
+#### [Page 241](paper.pdf#page=253)
+
+knowing all these results will cause those which cannot be obtained directly by theory to be sought by experiment.
+
+If we found a means of readily adapting to a machine a mechanism suited to giving the measure of the work produced immediately upon the last tool intended to produce the useful effect, there would be no difficulty in obtaining the quantities of work consumed for various effects. But as this appears hardly practicable and, at least at present, we have no such mechanism at our disposal, we must seek another way of obtaining these quantities. We shall see how this is possible with the aid of a few observations easy enough to make when no great rigor is needed.
+
+Let us denote, as we have already done, by $\Sigma\int P\,ds$ the work produced by the motor upon the first part of the machine on which it acts, by $\Sigma\int F\,df$ the resistant work due to frictions and to all the losses resulting from transmission as far as the tool which produces the useful effect, by $\Sigma\int P'\,ds'$ that developed by the tools in producing this effect, and by $v$ and $v_0$ the velocities at the beginning and at the end of the observation. The principle of the transmission of work gives
+
+$$
+\Sigma\int P\,ds=\Sigma\int P'\,ds'+\Sigma\int F\,df
+ +\Sigma p\,\frac{(v^2-v_0^2)}{2g}.
+$$
+
+The variation of the sum of the living forces is always negligible beside the other quantities when we take the work for a time somewhat considerable in comparison with that required for the machine to acquire its *maximum* velocity. Besides, if the experiments lasted too short a time, we could always calculate directly the value of this variation $\Sigma p\,\dfrac{(v^2-v_0^2)}{2g}$, so that all the inquiries will relate solely to the other three terms. The object of the experiments must be so to arrange matters as to know two of them beforehand in order to deduce the third, taking care to produce as nearly as possible the circumstances which influence its value in the cases to which we wish to make applications.
+
+Sometimes this driving work $\Sigma\int P\,ds$ may be given very approximately by the theoretical formulas corrected according to a few experiments, as we have seen for currents of water or of air.
+
+#### [Page 242](paper.pdf#page=254)
+
+If fresh experiments are needed to ascertain this driving work, we shall begin, as we have said, by so arranging matters that the resistant work $\int P'\,ds'$ and the lost work $\int F\,df$ are known. To this end we shall substitute for complicated effects simpler ones which of themselves give the measure of the work they require without changing in any way the velocities of the first part of the machine intended to collect the work of the motor. Thus we shall suppress all the transmissions of motion and apply immediately a brake or a weight to the first shaft of the water wheel in the case of a current of water, or to that of the flywheel in the case of a steam engine. We shall thus have by experiment the measure of the driving work $\int P\,ds$ for different velocities of the water wheel or of the flywheel of the steam engine.
+
+If it is the work lost by transmissions of motion that we wish to determine, we shall arrange, as we have also said, that the work produced by the motor and the resistant work due to the useful effect shall be known. For this purpose we shall employ a motor whose work we have already measured. We shall then substitute for the useful effect, if necessary, a simpler effect affording an easy means of estimating the work which it requires, giving throughout to the second part of the machine, that is to say, to the transmissions of motion, velocities and pressures differing little from those which must obtain when the useful effect is produced.
+
+When, by special arrangements, we have made these two kinds of experiments on the work collected from motors and on that lost in transmission of motion, we shall have only to observe the machine itself which produces the useful effect. To obtain the value of the work which this effect requires, it will suffice to subtract from the work produced by the motor upon the part intended to receive it that which is lost in transmission as far as the tools producing this useful effect. The difference will give the work immediately employed for this effect.
+
+Doubtless there are often difficulties in making such observations with any exactness. Nevertheless these considerations will almost always lead to results sufficiently approximate for practice.
+
+In default of observations in which the work employed to produce certain effects has been measured upon the part of the machine which produces them
+
+#### [Page 243](paper.pdf#page=255)
+
+immediately, it will always be useful to have some in which it has been measured upon other parts farther removed. These observations will teach us that, in arranging a similar machine, from the effect to be produced up to the parts nearer the motor, the latter must receive so much work to produce such an effect. It is already very useful, for example, to know what quantity of work must be applied to the water wheel driving a mill of a certain mechanism to grind 100 kilograms of wheat. This result will teach us how much wheat we shall be able to grind with a fall of water of known product when its work is collected by a certain water wheel which will set in motion a mill of a mechanism similar to that observed.
+
+When the effects entail a whole mechanism which is necessary, can never be separated from them and is no longer susceptible of change, it is clear that it is then even preferable to know the work which must be produced by the motor applied to the first part of this mechanism. Thus in spinning mills what it is important to know is not the work received by the thread we wish to twist, but that produced upon a first shaft which sets in motion the whole mechanism necessarily belonging to this manufacture.
+
+Here is a table containing some results on the consumption of work necessary to produce different useful effects. I do not offer it as containing very precise results, but nevertheless, such as it is, it will not be without utility. I have drawn it up both from what we find reported in various works and from information kindly furnished me by M. Clément, professor at the Conservatoire des Arts et Métiers, M. Benoist, engineer, and M. Mallet, engineer in chief of the waters of Paris.
+
+#### [Page 244](paper.pdf#page=256)
+
+## Table I
+
+*Table of the quantities of dynamical work necessary to produce various useful effects, these quantities being measured as indicated in the second column.*
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| *Grinding of wheat.* |  |  |  |
+| One hectoliter of wheat, or 75 kilograms of wheat, to be ground rather coarsely in a windmill. | Resistant work on the shaft carrying the sails. | $301^{\mathrm d}$ | The work was obtained by theory, correcting the result according to Coulomb’s experiments for elements differing little from those which furnished this work. |
+| One hectoliter of wheat, or 75 kilograms, to be ground coarsely in ordinary mills. | Resistant work on the shaft carrying the millstone. | $419^{\mathrm d}$ | Mean adopted by M. Navier from several earlier observations. |
+| *Same*. | Resistant work on the shaft of the water wheel. | $611^{\mathrm d}$ | Observations of M. Hachette at the mills of Corbeil. |
+| One hectoliter of wheat, or 75 kilograms, to be ground and the middlings reground. | Resistant work on the shaft carrying the millstone. | $628^{\mathrm d}$ | Estimated approximately by M. Navier as requiring half as much again as the work of coarse grinding. |
+| *Same*, the motor being a fall of water. | Resistant work on the shaft of the water wheel. | $916^{\mathrm d}$ | Estimated approximately by M. Hachette as likewise requiring half as much again as the work of coarse grinding. |
+
+#### [Page 245](paper.pdf#page=257)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| One hectoliter of wheat, or 75 kilograms, to be ground according to the English system in mills driven by a steam engine. | Resistant work on the shaft of the flywheel. | $802^{\mathrm d}$ | Observation cited by Mr. Farey. The result is deduced from the known product of the engine in dynamical work. |
+| *Same*. | *Same*. | $813^{\mathrm d}$ | According to Messrs. Cazalès and Cordier, machine builders at Saint-Quentin. Result deduced like the preceding. |
+| One hectoliter of wheat, or 75 kilograms, to be ground and the middlings reground in a mill driven by a fall of water by means of a bucket wheel. | Driving work due to the descent of the water from the level of the upper reach to that of the lower reach. | $1022^{\mathrm d}$ | Mean of two observations of M. Mallet, one at Pontoise, the other at Vast. |
+| *Threshing and winnowing of wheat.* |  |  |  |
+| One hectoliter of wheat, or 75 kilograms, to be obtained from the sheaves, completely winnowed, by means of a machine. | Resistant work on the shaft of the first driving wheel. | $40^{\mathrm d}$ | Result of the observations of Mr. Fenwick, cited by M. Navier. |
+| *Manufacture of oil.* |  |  |  |
+| One kilogram of oil to be obtained by crushing by shock and pressing the crushed seeds, by means of stamps driven by a windmill. | Resistant work on the shaft carrying the sails. | $146^{\mathrm d}$ | Observations of Coulomb. This work includes the losses due to the shock of the stamps against the cams. |
+
+#### [Page 246](paper.pdf#page=258)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| To produce the same effect by crushing without shock and pressing the crushed seeds, the motor being a steam engine. | Resistant work on the shaft of the flywheel. | $34^{\mathrm d}$ | Approximate result deduced from the consumption of coal for Mr. Hall’s engines. |
+| *Same*, according to another observation. | *Same*. | $25^{\mathrm d}$ | Observation given by M. Clément. |
+| *Sawing of materials.* |  |  |  |
+| One square meter of fir to be sawn by a steam engine. | Driving work on the shaft of the flywheel. | $60^{\mathrm d}$ | Result given by M. Clément. |
+| One square meter of green oak to be sawn by hand. | Resistant work at the saw. | $43^{\mathrm d}$ | Result given by M. Navier. |
+| One square meter of green oak to be sawn by employing a fall of water driving a wheel with unenclosed blades. | Driving work due to the fall of water. | $129^{\mathrm d}$ | *Same*. |
+| One square meter of dry oak to be sawn by a machine, the saw cut being from $0{,}003$ to $0{,}004$ thick. | Resistant work at the saw. | $63^{\mathrm d}$ | According to M. Coste. Result deduced from observations made at Metz. |
+| One square meter of elm to be sawn, the saw cut being from $0{,}003$ to $0{,}004$ thick. | *Same*. | $71^{\mathrm d}$ | *Same*. |
+| One square meter of hard stone from the neighborhood of Paris, or one square meter of marble, to be sawn by men. | Resistant work at the saw. | $295^{\mathrm d}$ | Result given by M. Navier. |
+| One square meter of granite to be sawn by men. | *Same*. | $2069^{\mathrm d}$ | *Same*. |
+
+#### [Page 247](paper.pdf#page=259)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| *Preparation of ground bark for tanning.* |  |  |  |
+| 100 kilograms of ground bark to be produced by machine. | Resistant work on the shaft of the first driving wheel. | $466^{\mathrm d}$ | Result given by M. Clément. |
+| *Manufacture of paper.* |  |  |  |
+| 100 kilograms of old cordage to be reduced to pulp by trituration with stamps driven by a steam engine. | Resistant work on the shaft of the flywheel. | $5700^{\mathrm d}$ | According to Tredgold. This result is deduced from the known product of the steam engine employed. |
+| *Cotton spinning mills.* |  |  |  |
+| To spin one kilogram of No. 40 yarn, that is to say, two metric pounds of 40000 meters each, and to carry out all the necessary preparations, spinning with mule-jennies running at the most usual velocities. | Resistant work on the shaft of the flywheel of the steam engine. | $204^{\mathrm d}$ | Observation of M. Clément and M. Benoist. The quantity of dynamical work varies considerably with circumstances. That entered here supposes that one horse of engine power is required to drive 600 mule-jenny spindles with the preparatory machines. |
+| According to another observation, made in 1822, the work required to spin one kilogram of No. 30, including all the preparations, would be as here stated. | *Same*. | $290^{\mathrm d}$ | Observation made at Rouen by M. Mallet. |
+
+#### [Page 248](paper.pdf#page=260)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| To spin one kilogram of No. 40 with continuous spindles, including all the preparations. | Resistant work on the shaft of the flywheel of the steam engine. | $408^{\mathrm d}$ | Estimate of M. Clément. It supposes that one horse of engine power drives 300 continuous spindles and the preparatory machines. |
+| *Same*, according to another observation made in 1822. | *Same*. | $450^{\mathrm d}$ | Observation of M. Mallet. |
+| To prepare one kilogram of cotton with the opening beater. | *Same*. | $6^{\mathrm d}$,37 | *Same*. |
+| To prepare one kilogram with the spreading beater. | *Same*. | $9^{\mathrm d}$,60 | *Same*. |
+| To pass one kilogram through the cards, drawing frame and slubbing frame, carding twice. | *Same*. | $96^{\mathrm d}$,00 | *Same*. This consumption of work for carding may be much less. The *maximum* has been entered here. |
+| To prepare one kilogram on the preparing frames or *bellys* spindles. | *Same*. | $19^{\mathrm d}$,15 | Observation of M. Mallet. |
+| To spin one kilogram of No. 30 yarn only, with mule-jennies making 3600 turns per minute, without the preparations. For this number one kilogram is the product of 30 to 32 spindles working for 14 hours. | *Same*. | $159^{\mathrm d}$ | *Same*. |
+| To spin No. 24 on the continuous spindles alone without the preparations, the spindles making 2400 turns per minute. | *Same*. | $319^{\mathrm d}$ | *Same*. |
+
+#### [Page 249](paper.pdf#page=261)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| For this number one kilogram is the product of 15 spindles working for 14 hours. *Note.* All these results on spinning mills are deduced from observations made some years ago. Modifications have since been introduced into the machines which must cause the consumption of dynamical work to vary. Only approximate results could be presented here, intended rather to give an idea of the consumption of work than to serve as a basis for calculations as exact as might be possible. |  |  |  |
+| *Spinning of wool.* |  |  |  |
+| Merely to open and card the wool necessary for the manufacture of one kilogram of yarn of a medium number between 6 and 50 (the number here indicates the number of skeins of 780 meters in a kilogram), the motor being a steam engine. | Resistant work on the shaft of the flywheel of the steam engine. | $350^{\mathrm d}$ | Result given by M. Benoist. |
+| To spin one kilogram of weft yarn of a medium number between 22 and 30, this kilogram being the product of 13 mule-jenny spindles. | Resistant work on the first driving wheel of the mule-jennies. | $17^{\mathrm d}$ | This result, given by M. Benoist, is deduced from the supposition that a man at a crank produces 160 dynamodes in his day and drives 120 spindles. |
+
+#### [Page 250](paper.pdf#page=262)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| To spin one kilogram of warp yarn of a medium number between 22 and 30, this kilogram being the product of 17 mule-jenny spindles. | Resistant work on the first driving wheel of the mule-jennies. | $23^{\mathrm d}$ | Deduced in the same manner from the supposition that a man likewise drives 120 spindles. |
+| *Discharge of projectiles.* |  |  |  |
+| To project a ball weighing $0^{\mathrm{kil}}{,}0247$ with the ordinary velocity of 390 meters per second. | Driving work on the projectile. | $0^{\mathrm d}$,192 | The consumption of powder is $0^{\mathrm{kil}}{,}0123$. |
+| To project a cannon ball weighing 6 kilograms with the ordinary velocity of 417 meters per second. | *Same*. | $53^{\mathrm d}$ | The consumption of powder is 2 kilograms. |
+| To project a cannon ball weighing 12 kilograms with the *maximum* velocity of 519 meters per second. | *Same*. | $164^{\mathrm d}$ | The consumption of powder is 6 kilograms. |
+| *Rolling of iron into bars.* |  |  |  |
+| To manufacture 100 kilograms of bars from $0{,}03$ to $0{,}04$ square, by rolling the red-hot cast iron issuing from the finery furnace. | Resistant work on the shaft of the driving wheel of the rolling mills. | $984^{\mathrm d}$ | Result given by M. Clément. |
+| *Action of piston blowing machines for blast furnaces.* |  |  |  |
+| To produce 3000 kilograms of cast iron per day in a blast furnace, forcing air through a circular orifice $0{,}05$ in diameter, with a pipe 120 meters | Resistant work at the piston, excluding friction. | $0^{\mathrm d}$,446 per second. | Result deduced from the observations of M. D’Aubuisson. According to this engineer, the work of a driving fall of water |
+
+#### [Page 251](paper.pdf#page=263)
+
+| **Nature and quantities of the effects to be produced.** | Part of the machine at which driving or resistant work is estimated. | Work in dynamodes, or 1000 kg raised or lowered 1 m. | Observers or authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- |
+| long and $0{,}15$ in diameter, the expenditure of air being at the *minimum* about 15 meters per minute. |  |  | must be about four times that entered here. |
+| To force in air sufficient to produce 8000 kilograms of cast iron per day in a coke blast furnace. *Note.* The work consumed varies as the cube of the volume of air to be forced in per second, including losses, and very nearly inversely as the fourth power of the diameter of the orifice of issue. | Resistant work on the shaft of the flywheel of a steam engine. | $2^{\mathrm d}$,60 per second. | Result given by M. Clément. |
+| *Action of piston blowing machines for finery fires and for the fires of the hammerman, drawer and shingler.* |  |  |  |
+| To maintain a finery fire, forcing in 4 meters of air per minute with a velocity of 80 meters per second, the friction in the pipes being negligible. | Resistant work at the piston, excluding friction of every kind and losses of air. | $0^{\mathrm d}$,028 per second. | Theoretical result deduced from the expenditures of air given by M. D’Aubuisson. According to this engineer, the work due to a driving fall of water ought to be about four times that entered here. |
+| To maintain a fire for the hammerman, drawer and shingler, forcing in on the average $2{,}66$ cubic meters per minute, with a velocity of 62 meters, the friction in the pipes being negligible. | *Same*. | $0^{\mathrm d}$,011 per second. | *Same*. |
+
+#### [Page 252](paper.pdf#page=264)
+
+It has appeared useful to us to append here a similar summary of what is known of the quantities of work furnished by different motors. Though we have already indicated some of these quantities in speaking of the means of collecting work, it will nevertheless be more convenient to find them all brought together and to have a greater number of results.
+
+#### [Page 253](paper.pdf#page=265)
+
+## Table II
+
+Tables of the quantities of dynamical work furnished by the different Motors, or of the Elements which will serve to find these quantities.
+
+$1^\circ$. *For Men and Horses.*
+
+Dynamical work expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$.
+
+| Mode employed to produce the work. | Point at which the work is measured. | Per second while at work. | Per working day, most commonly of 8 hours. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| *For Men.* |  |  |  |  |
+| A man acting with his legs to raise the weight of his body alone in ascending a ramp or a staircase. | On the weight of the body. | $0^{\mathrm{d}}{,}0097$ | $280^{\mathrm{d}}$ | According to M. Navier. |
+| *The same.* | *The same.* | $0{,}0071$ | 205 | According to Coulomb. |
+| Acting upon a wheel furnished with pegs, as in a quarry wheel, keeping himself at the height of the center. | On the wheel. | $0{,}0090$ | 259 | According to M. Navier. |
+| *The same.* Keeping himself near the bottom of the wheel. | *The same.* | $0{,}0084$ | 251 | *The same.* |
+| Ascending a slope of about $0{,}14$ per meter, and raising the weight of his body alone. | On the weight of the body. | $0{,}0064$ | 184 | According to M. Hachette. |
+| Pushing or drawing horizontally, as in working a capstan. | At the point where the arms act. | $0{,}0072$ | 207 | According to M. Navier. |
+| Hauling on a towrope. | On the rope. | $0{,}0038$ | 110 | According to M. Hachette. |
+| Acting upon a crank, as in a pile driver with a detent. | On the crank. | $0{,}0060$ | 172 | According to M. Navier. |
+| *The same.* | *The same.* | $0{,}0054$ | 155 | According to M. Guéniveau. |
+
+#### [Page 254](paper.pdf#page=266)
+
+Dynamical work expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$.
+
+| Mode employed to produce the work. | Point at which the work is measured. | Per second while at work. | Per working day, most commonly of 8 hours. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| Raising a load upon his back. | On the load. | $0^{\mathrm{d}}{,}0019$ | $56^{\mathrm{d}}$ | According to Coulomb. |
+| Drawing a rope to raise the ram of a hand pile driver. | On the weight raised. | $0{,}0025$ | 72 | According to Coulomb. |
+| *The same.* | *The same.* | $0{,}0017$ | 48 | According to M. Lamandé. |
+| Raising weights by means of a wheelbarrow, including the time lost in returning empty. | *The same.* | $0{,}0012$ | 35 | According to M. Hachette. |
+| *Note.* The duration of the work is ordinarily eight hours. It is upon this supposition that the work per second of time has been calculated. |  |  |  |  |
+| *For Horses.* |  |  |  |  |
+| An ordinary horse harnessed to a horse gin and working for eight hours at a walk. | On the trace. | $0{,}0405$ | 1166 | According to M. Navier. |
+| *The same.* | *The same.* | $0{,}0389$ | 1123 | According to M. Hachette. |
+| A horse going at a trot, and working only from 4 to 5 hours. | On the trace. | $0{,}0600$ | 972 | According to M. Navier. |
+| A horse harnessed to a horse gin to raise water by means of pumps, working from 5 to 6 hours. | On the water raised. | $0{,}0312$ | 618 | Mean of three observations of M. Hachette. |
+
+#### [Page 255](paper.pdf#page=267)
+
+Dynamical work expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$.
+
+| Mode employed to produce the work. | Point at which the work is measured. | Per second while at work. | Per working day, most commonly of 8 hours. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| A horse harnessed to a horse gin to raise ore by means of a winding engine at the mines of Freiberg in Saxony. | On the ore raised. | $0^{\mathrm{d}}{,}0365$ | From $990^{\mathrm{d}}$ to 1118 | Cited by M. D’Aubuisson. |
+| A horse harnessed to a horse gin to raise stones by means of a windlass. | On the weight raised. | $0{,}0292$ | 842 | Observation of M. Hachette at Antony, near Paris. |
+| A strong horse, such as those employed in England, working 8 hours at a walk. | On the trace. | $0{,}0769$ | 2188 | According to Watt. The work is calculated for 8 hours. It is 273 per hour, and 6564 in 24 hours. |
+| The fictitious horse, called the *horse of the engine*, adopted by most French mechanicians as the unit for a continuous source of work. | At the point where the force acts. | $0{,}0750$ | 2160 | The work is calculated for 8 hours. It is 270 per hour, and 6480 in 24 hours. |
+
+#### [Page 256](paper.pdf#page=268)
+
+$2^\circ$. *For Heat employed in Steam Engines.*
+
+| Systems of Engines. | Pressures in atmospheres. | Point at which the work is measured. | Dynamical work produced by the combustion of one kilogram of coal, expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| Engines of the mines of Valenciennes, with expansion, employed in raising ore, with pit coal of bad quality. | From 3 to 4 | On the ore raised. | From 21 to $22^{\mathrm{d}}$ | Observations of M. Combes, engineer of Mines, made before the year 1824. |
+| *The same*, with coal of better quality. | From 3 to 4 | *The same.* | From 31 to 32 | *The same.* |
+| Engine with expansion, established at Paris, at the Gros-Caillou, burning pit coal from Auvergne and Blanzy. | From 3 to 4 | On the water raised alone, which was very exactly measured. | From 46 to 50 | Observations of M. de Prony in 1821. |
+| M. Frimot’s high-pressure engine, without a condenser and almost without expansion, employed in raising water at Brest. | 8 | On the water raised, exactly measured. | 87 | Results of observations made by a Commission appointed by the Minister of Marine. |
+| Engine established in London for raising water. | From 1 to 2 | On the water raised, exactly measured, the friction of the liquid in the pipe not included. | 96 | Observation of M. Anderson, cited by M. Genyes. |
+| For all the engines of the mines of Cornwall employed in raising water. | From 1 to 3 | On the water raised, but measuring it |  | Mean of the observations of M. Léan, cited |
+
+#### [Page 257](paper.pdf#page=269)
+
+| Systems of Engines. | Pressures in atmospheres. | Point at which the work is measured. | Dynamical work produced by the combustion of one kilogram of coal, expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+|  |  | by the stroke of the pistons alone. |  | in Nicolson’s Treatise. The water raised, being calculated from the stroke of the pistons, would be estimated at least one fifth too high. But as an estimate of the work available for application to another effect, these results might not be too high, considering the losses of work in its transmission to the water to be raised. |
+| Mean product, in 1811. |  |  | $55^{\mathrm{d}}$ |  |
+| in 1812. |  |  | 64 |  |
+| in 1813. |  |  | 70 |  |
+| in 1814 and 1815. |  |  | 73 |  |
+| For all the engines of the mines of Cornwall, without distinction of engines, a great part working with expansion. | From 1 to 3. | On the water raised, but measuring it by the stroke of the pistons alone. |  | These numbers are taken from a note of M. Henwood inserted in the *Edinburgh Journal*, January 1829. The water raised is likewise estimated from the strokes of the pistons. The same remark will be made on this subject as above. |
+| Mean product, in 1824. |  |  | 97 |  |
+| in 1825. |  |  | 105 |  |
+| in 1826. |  |  | 103 |  |
+| in 1827. |  |  | 115 |  |
+| in 1828. |  |  | 126 |  |
+| *Note.* One of the engines is stated to have produced as much as $315^{\mathrm{d}}$ for 1 kilogram of coal. Whatever reduction we make for the difference between the quantity of water raised and that calculated from the stroke of the pistons, the product will still be very considerable. |  |  |  |  |
+
+#### [Page 258](paper.pdf#page=270)
+
+| Systems of Engines. | Pressures in atmospheres. | Point at which the work is measured. | Dynamical work produced by the combustion of one kilogram of coal, expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| For the various systems of engines now constructed in France, according to the statements of the makers. | About 1 to 4. | On the shaft of the flywheel. | From $54^{\mathrm{d}}$ to 108. | These two products suppose that the consumption of coal, for each *force of a horse*, is from $2^{\mathrm{kil}}{,}50$ to $5^{\mathrm{kil}}$ per hour, or from $600^{\mathrm{kil}}$ to $1200^{\mathrm{kil}}$ in 24 hours. |
+
+*Note.* The combustion of one kilogram of gunpowder produces
+
+$1^\circ$. Upon the projectile in a musket of large caliber … $15^{\mathrm{d}}$
+
+$2^\circ$. Upon the projectile in a 24-pounder … $27^{\mathrm{d}}$
+
+#### [Page 259](paper.pdf#page=271)
+
+$3^\circ$. *For Wind.*
+
+Dynamical work expressed in dynamodes, or 1000 kilograms raised to $1^{\mathrm{m}}{,}00$.
+
+| Particulars. | Point at which the work is measured. | Per second. | In 24 hours. | Particular remarks. |
+| --- | --- | --- | --- | --- |
+| For an ordinary mill carrying 4 sails, with cloth $10^{\mathrm{m}}{,}30$ in length and $2^{\mathrm{m}}$ in breadth, this cloth beginning at $2^{\mathrm{m}}{,}00$ from the axis. |  |  |  | All these quantities of work result from observations made long ago by Coulomb upon mills in the environs of Lille. |
+| *Fresh wind.* |  |  |  |  |
+| For a velocity of the wind of $2^{\mathrm{m}}{,}27$ per second. | On the shaft which carries the sails. | $0^{\mathrm{d}}{,}025$ | $2160^{\mathrm{d}}$ | Product equal to $0{,}33$ of a horse of the engine, of $0^{\mathrm{d}}{,}075$ per second. |
+| *Very fresh wind, weaker.* |  |  |  |  |
+| For a velocity of $4^{\mathrm{m}}{,}05$ per second. | *The same.* | $0{,}148$ | 12787 | Product equal to $1{,}97$ horses of the engine. |
+| *Very fresh wind, stronger.* |  |  |  |  |
+| For a velocity of $6^{\mathrm{m}}{,}50$ per second. | *The same.* | $0{,}631$ | 54518 | Product equal to $8{,}41$ horses of the engine. |
+| *Strong breeze.* |  |  |  |  |
+| For a velocity of $9^{\mathrm{m}}{,}10$, but the cloth of the sails being now only $8^{\mathrm{m}}{,}30$ in length, still beginning at $2^{\mathrm{m}}$ from the axis. | *The same.* | $0{,}890$ | 76896 | Product equal to $11{,}86$ horses of the engine. |
+| *Mean wind of a year.* |  |  |  |  |
+| Having regard to the time of rest and to the different winds. | *The same.* | $0{,}210$ | 18144 | This mean work, deduced from observation of the oil manufactured, amounts to a third of that which a constant wind of $6^{\mathrm{m}}{,}50$ would give. It is equal to the product of $2{,}80$ horses of the engine. |
+
+#### [Page 260](paper.pdf#page=272)
+
+$4^\circ$. *For falls of water and currents, the work collected being compared with that which results from the fall.*
+
+| Machines employed to collect the work. | Manner of estimating the height of the fall to determine the work compared with that collected. | Point at which the work collected is measured. | Portion of the total work of the fall collected at the velocity of the wheel suited to the *maximum*. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| Wheel with plane blades in the direction of the radii, these blades fitting the millrace rather imperfectly. | From the level of the water in the upper reservoir to the bottom of the millrace in which the water flows under the wheel. | On the blades themselves. | $0{,}30$ | Observation of Smeaton upon a small experimental wheel. Mean of the mean results for each change in the elements. |
+| *The same.* | *The same.* | On the weight raised by a rope winding upon the shaft of the wheel. | $0{,}28$ | *The same.* |
+| Wheel with plane blades $0{,}88$ broad by $0{,}40$ high, receiving the water under a fall of $2^{\mathrm{m}}{,}10$, the blades having a play of about $0{,}04$ in the millrace. | From the level of the water in the upper reach to the level of the water in the lower reach. | On stamps put in motion by the shaft of the wheel. | $0{,}25$ | Observation of M. Poncelet upon a wheel of a powder mill at Metz. |
+| *The same.* | *The same.* | On the shaft of the wheel. | $0{,}34$ | *The same.* Result deduced approximately from the preceding by a rough estimate of the frictions. |
+
+#### [Page 261](paper.pdf#page=273)
+
+| Machines employed to collect the work. | Manner of estimating the height of the fall to determine the work compared with that collected. | Point at which the work collected is measured. | Portion of the total work of the fall collected at the velocity of the wheel suited to the *maximum*. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| Wheel with plane blades in a current much broader than these blades. | There is no fall nor any determinate driving work. But we may agree to compare the work collected with the living force which a portion of the current would possess whose section was the very surface of the paddles. | On a weight raised by means of a rope wound upon the shaft of the wheel with blades. | $0{,}23$ | Observation of M. Christian upon a small wheel $0{,}63$ in diameter. |
+| M. Poncelet’s wheel with paddles curved vertically, constructed on a large scale, under a fall of about $1^{\mathrm{m}}{,}11$. | From the level of the water in the upper reach to the level of the water in the lower reach as it leaves the wheel. | On the shaft of the wheel. | $0{,}51$ | Observation of M. Poncelet. Mean of the mean results for each change in the elements. |
+| Bucket wheel, having a diameter less than the height of the fall, and receiving the water at its summit. This wheel was constructed on a small scale for an experiment. | From the level of the water in the upper reservoir to the bottom of the horizontal millrace beneath the wheel. | On the buckets themselves. | $0{,}65$ | Observation made on a small scale by Smeaton. Mean of the mean results for each change in the elements. |
+| *The same.* | *The same.* | On the weight raised by a rope winding upon the shaft of the wheel. | $0{,}61$ | *The same.* Result deduced by approximation from the preceding observation. |
+
+#### [Page 262](paper.pdf#page=274)
+
+| Machines employed to collect the work. | Manner of estimating the height of the fall to determine the work compared with that collected. | Point at which the work collected is measured. | Portion of the total work of the fall collected at the velocity of the wheel suited to the *maximum*. | Observers or Authors who have cited the results. *Particular remarks.* |
+| --- | --- | --- | --- | --- |
+| Wheel with buckets or with blades fitting a millrace perfectly and performing the office of buckets, as they are constructed in England. | From the upper level of the water to the lower level of the water. | On the shaft of the wheel. | $0{,}73$ | Estimate admitted by the English in reckoning the work to be received from the shaft of these wheels. This result supposes the quantity of water great enough for the losses by the play about the blades to be small in comparison with this quantity of water. |
+| Bucket wheel receiving the water a little above the center, but with a millrace closely fitting the buckets to prevent losses of water. | The fall is calculated from the level of the upper reach to the bottom of the millrace, under the wheel. But it is thus found a little too small. | On a weight raised by a rope which winds upon the shaft of the wheel. | $0{,}78$ | Observation of M. Christian upon a wheel $3^{\mathrm{m}}{,}28$ in diameter and a fall of $2^{\mathrm{m}}{,}48$. The experiment was of short duration, but the living force acquired by the wheel was small enough to be neglected. |
+| M. Burdin’s horizontal wheel, on the system of the wheels proposed by Borda. These wheels turn about a vertical axis. They are formed of channels curved vertically. These channels have their upper openings at half the height of the fall and their lower outlets at the bottom of the fall. They receive the water when it has already acquired a velocity due to half the fall. The form of these upper openings and the velocity which the wheel is allowed to take are so combined that the water enters without shock and issues without sensible velocity. These wheels are suited to falls which furnish little water and are of considerable height. | From the level of the upper reach to the level of the lower reach. | Not stated. | From $0{,}65$ to $0{,}75$ | Result stated by M. Burdin in the third part of the *Annales des Mines* for the year 1828. |
+
+#### [Page 263](paper.pdf#page=275)
+
+## Note
+
+On a Mechanism suitable for measuring the work transmitted in a machine by a revolving shaft or by a toothed wheel.
+
+I shall indicate a means which may be tried when it is necessary to measure with precision the work transmitted by a revolving shaft, and when one wishes to take account at once of the motion and of the force, whatever changes the latter may undergo. I propose it here merely as a subject of study for constructors. Observation alone can show what advantage may be derived from it.
+
+To make the description more readily understood, let us first suppose that the force with which the shaft acts at a certain distance from its axis is constant during the motion. In this case, supposing this force to have been ascertained, the measurement of the work would be reduced to counting the number of turns of the shaft. For this purpose one might, among other means, fit the shaft with a disk whose circumference would touch a cylinder which would turn by the effect of its friction against the disk. This friction would be maintained by means of a pressure spring acting upon a yoke in which the small journals of the cylinder would be lodged. As this yoke would be free to move about a hinge parallel to the axis of the cylinder, the spring would cause the latter to bear against the disk. The rotation of the cylinder would set in motion a counting apparatus which would indicate the number of turns. From this number we should deduce the work produced, since we have supposed the constant force which acted during the motion to be known.
+
+But as soon as the force is variable, this counter no longer suffices. The work increasing both with the number of turns of the shaft and with this force, we must find a means of making the counter move in the compound ratio of the effort and the velocity of the shaft. We may attain this end in the following manner.
+
+Let us conceive the disk which turns with the shaft to become a ring
+
+#### [Page 264](paper.pdf#page=276)
+
+detached from it, which, while turning, may advance or recede along the shaft as the force increases or diminishes, in such a manner that we can regulate at will the dependence of the displacement of the disk upon the variable intensity of the force. We shall presently return to the arrangement suited to this object. Let us suppose for the moment that it has been effected. Then, in place of bringing a cylinder into contact with the revolving disk, we shall employ a cone whose axis will be inclined in such a manner that the generating line corresponding to the contact shall be perpendicular to the disk, as was at first the generating line of the cylinder. When the disk, while turning with the shaft, moves forward or backward in consequence of the change of force, as we suppose it to do, it will touch the cone farther from or nearer to its vertex, and the circle corresponding to the contact will vary in radius. The cone will thus perform the office of a pinion whose radius varies. The pressure spring which causes it to bear against the disk will render the friction equivalent to a kind of gearing which will subsist continually and cause the cone to move with the disk (\*).
+
+For a given velocity of the revolving shaft, the nearer the point of contact of the disk is to the vertex of the cone, the more turns the cone makes in a given time. Thus, other things being equal, the greater the force of which we have spoken, the more turns of the cone will the counter register, since it is the increase of this force which has carried the revolving disk towards the point of the cone.
+
+It remains only to examine how, when the force increases or diminishes, we may cause the revolving disk to advance or recede in such a manner that for each of its turns the cone shall make a number of turns proportional to this force. For this purpose it suffices that the variations of the force produce a change of form in the machine, and that this change serve to push the revolving disk. To attain this end we shall so arrange matters that the toothed wheel which communicates the motion of the shaft to the
+
+*Note* (\*) M. Brochi, keeper and constructor of models at the École Polytechnique, having kindly constructed this means of communicating motion, I have been able to satisfy myself that, in spite of the rather rapid displacement of the disk, the cone continues to be driven by friction as though there were gearing. It was M. Brochi who conceived the idea of attaching the yoke to a hinge.
+
+#### [Page 265](paper.pdf#page=277)
+
+rest of the machine may at will be connected with the shaft solely through a system of springs which will yield under the pressure and allow the wheel to give them a slight twist about the shaft. In the first place, to render the wheel independent of the shaft, it will suffice to give it the form of a ring or sleeve with a circular hole through which the shaft will pass. By fitting to the shaft, on either side of the wheel, projecting cheeks which will embrace it, and providing for the insertion of pins passing through these cheeks and the wheel, we may at will connect the wheel with the shaft by putting the pins in place, or render it independent by withdrawing them for a time in order to use the mechanism for measuring work. It is then that the springs alone must establish a connection between the shaft and the wheel. For this purpose we shall fit the shaft, at some distance from the wheel, with a collar forming one body with it and serving as a head in which will be fixed one end of each of a number of straight springs parallel to the shaft and forming a bundle about it. The other ends of these springs will pass through holes or sockets made in the side of the toothed wheel of which we have just spoken. When the pins which connect it with the shaft are withdrawn, the wheel will be driven solely through the bundle of springs. These will then undergo a slight torsion, varying with the degree of force which the toothed wheel will have to exert. It will be easy by preliminary measurements to ascertain this force for each degree of torsion. As the springs may be made as strong as we please, the force habitually exerted upon the wheel will produce no great degree of torsion in them. To cause the resistance to increase rapidly with the torsion, we may add a second, a third and a fourth bundle of these springs, all concentric, but with their ends, instead of constantly touching the wheel, standing clear of it so as to come successively into contact with projecting parts of the wheel. Thus, as the torsion increases, a greater number of springs will come to press upon these projecting parts, and the force will increase rapidly with the torsion. We may therefore so arrange matters that if the usual force produces a torsion of 2 to 3 centimeters at the circumference of the toothed wheel, the greatest force which can occur, even were it four times the mean force, shall produce a torsion of only 4 to 5 centimeters.
+
+#### [Page 266](paper.pdf#page=278)
+
+The last condition to be fulfilled will be to produce, by means of the several degrees of torsion, such a displacement of the disk that it shall touch the cone nearer to or farther from the vertex, precisely in such a manner that the number of turns of the cone corresponding to one turn of the shaft shall be proportional to the force. Various means may be employed for this purpose. I shall indicate one to show the possibility of solving the problem. The disk revolving about the shaft will be held by three longitudinal rods, each free to slide in one or two sockets attached to the shaft and turning with it. These sockets may be simply holes bored in projecting arms. The disk, while turning with the shaft, will thus be able to move forward or backward with the rods which hold it. These will bear upon cams or projecting blocks provided on the side of the toothed wheel. By means of a pressure spring acting upon the disk which forms a cap to these three rods, they will be forced to bear against the cams. The latter will be of such a form that as the springs twist, and the toothed wheel thus turns through a small angle relatively to the shaft, the cams will push the rods which bear upon their outlines, and the disk will approach the vertex of the cone. If the force, and consequently the torsion, diminishes, the cams, moving in the contrary direction, will allow the rods which bear upon them to return, and the disk will come back nearer the base of the cone. To give the cams the proper form, we shall measure by observation the degrees of torsion of the toothed wheel corresponding to each degree of force applied to the shaft. This will be easily done by means of weights suspended from a cord wound about the shaft, while the toothed wheel is held in a fixed position. Let us denote by $x$ the displacement due to torsion, measured at the distance from the axis of rotation at which we wish to place the cams, and by $F$ the force. Experiment will give us the approximate relation between $x$ and $F$, which we shall represent by $F=\varphi(x)$. The ordinate of the curve to be formed by the projection of the cams must be such that the disk shall touch the cone at the proper point for the velocity of rotation of the latter to remain proportional to $F$. Thus, denoting by $y$ this ordinate, by $F_0$ the least force which will be exerted during this motion, which will always be at least that necessary to overcome friction, and finally representing by $b$ the length of the cone, we must have
+
+#### [Page 267](paper.pdf#page=279)
+
+$\dfrac{b-y}{b}=\dfrac{F_0}{F}$ or $y=b\left(1-\dfrac{F_0}{F}\right)$, and since we have $F=\varphi(x)$, this equation will give the curve which the cam must form. The least value of the force $F$, namely $F_0$, will give the point of departure, at which the disk must be brought into contact with the broadest part of the cone. At this point we shall have $y=0$. Afterwards, as $F$ or $\varphi(x)$ increases, the ordinate $y$ will also increase. But however great the force becomes, this ordinate will always be a little less than $b$, and the disk will never quite reach the vertex of the cone.
+
+The displacement of the disk might also be effected in the following manner. We should fit to the wheel and to the shaft two projections which would lie side by side and separate under the effect of torsion. We should then connect these two projections by two jointed rods forming the two sides of an isosceles triangle, whose base would be the separation due to torsion, so that according as the torsion was greater or less, the vertex of the triangle, which is the joint of the two rods, would be pushed forward or drawn back. The disk, being attached to three such jointed vertices of triangles, would also be pushed forward or drawn back by the effect of torsion.
+
+With this mode of transmitting motion, the displacement of the disk would be the ordinate of an arc of an ellipse of which the degree of torsion would be the abscissa. By regulating the angle which the two rods will make for the least and the greatest force, we could make the arc of the ellipse correspond to one part or another of this curve, so as to arrange that it should depart but little from the arc of the curve given by the equation $y=b\left(1-\dfrac{F_0}{\varphi(x)}\right)$. This means would dispense with the pressure spring which, in the preceding arrangement, acts upon the disk to make the rods bear upon the cams. But it would be less exact, and would still require that before choosing the initial separation of the points of attachment of the rods, as well as the length of the latter, we should have determined by experiment the relation between the force and the separation of these points of attachment.
+
+If we wished to render the motion of the disk more sensible, and to increase it in a certain proportion, we might employ several jointed rhombi, all folding or extending together as the angle made by the rods opens or closes. We should thus obtain, at the vertex of the last rhombus, a motion corresponding to the ordinates of an ellipse more elongated towards its
+
+#### [Page 268](paper.pdf#page=280)
+
+vertex, the abscissas being still the distances between the points of attachment of the two rods.
+
+It might perhaps be feared that, even with this latitude in rendering the motion of the disk more sensible by means of the rods and rhombi, we should still fail to obtain a suitable relation between the force and the displacement of the disk. This could be ascertained only after making experiments on the variation of the force of the springs. In any case, the first method, that of the projecting cams, would always give all the exactness we could desire, should the latter fail to furnish a sufficiently close approximation.
+
+As for the counter to be fitted to the cone, we may employ either simple pin wheels or the multiplying counter of M. Viard. Both will offer sufficiently little resistance to leave the motion of the cone unimpeded.
+
+The same mechanism which we have just indicated for taking account of the variations in the force may be employed, with some modification, when the brake is used to measure the work which a motor can furnish. For this purpose the lever which forms one of the arms of the brake will be placed on the side on which the friction will tend to press its extremity against a spring resting upon the ground, so that as the friction increases the spring will be compressed still more and the extremity of the lever will descend. Upon the revolving shaft, or upon an auxiliary pulley fitted to it, we shall place an endless cord to transmit the motion to a larger pulley, which will be separate from the machine and will turn a small horizontal spindle parallel to the shaft and placed near the extremity of the brake lever. This spindle will turn in bearings resting upon a base placed on the ground and independent of the machine. A disk placed on this spindle a few decimeters from the pulley will turn with it and will have a velocity of rotation proportional to that of the shaft of the machine. To indicate the number of turns of this shaft, and at the same time to take account of the variations of force, we shall make the disk rub against a cone turning about a spindle lodged in a yoke attached to a base by a joint. A spring pressing against the yoke will cause the cone to bear against the disk to increase the friction by which the motion is communicated. It will be necessary that, by the effect of the change of force which takes place at the extremity of the brake lever, the base which carries
+
+#### [Page 269](paper.pdf#page=281)
+
+the cone, and consequently the cone itself, should be able to move parallel to the axis of rotation of the disk, so that the latter may touch the cone nearer to or farther from its vertex, and at the proper distance. For this purpose a projecting cam will be fitted to the side of the lever at its extremity. It will serve to push a rod holding the base upon which the revolving cone rests. This rod will be free to slide in two fixed sockets resting upon the ground, so as to move in a direction parallel to the axis of rotation of the disk. A small pressure spring acting upon its opposite extremity will compel it always to bear upon the cam. Thus, when the brake lever descends, compressing the spring which supports it, the cam, which will also descend, will push the rod and at the same time the base which carries the cone. The point of contact of the latter with the revolving disk will therefore move nearer its vertex. When the lever rises again and the spring is less compressed, the cam will rise again, and the rod returning in the contrary direction, the disk will touch the cone farther from its vertex. It will be easy, as in the preceding case, to determine the curvature of the cam in such a manner that the point of contact of the disk and cone shall be at such a distance from the vertex of the latter that, for the same velocity of the disk or of the shaft of the machine, the velocity of rotation of the cone shall always be proportional to the force of the spring which acts upon the lever. For this purpose it will suffice to determine by experiment the relation between the force of this spring and the degrees of compression which it can undergo, which will be very easily done by loading it with weights.
+
+In the mechanism just described, it may be remarked that by communicating motion to the disk by an endless cord passing over the shaft of the machine, we have the advantage of retarding its motion and that of the cone, which gives the latter greater facility in changing its velocity. If the cone moved too rapidly, it might be feared that, in consequence of its acquired velocity, the friction against the disk would be insufficient to prevent it from slipping upon the disk, if only the cone had some little mass. This effect might perhaps impair the exactness of the mechanism which we first indicated for the case in which the brake is not employed and the work of the machine is collected by means of a system of springs fixed to a revolving shaft. If it were found that this inconvenience might occasion too great an inaccuracy, and we wished to remedy it, we might first transmit the motion of the shaft to a disk
+
+#### [Page 270](paper.pdf#page=282)
+
+separate from the machine, as we have just indicated for the case of the brake. But then, instead of causing the disk to be displaced by the effect of the variations of force, we should cause the cone to be displaced. For this purpose we should communicate to the base which carries it the motion of translation of the cap of the rods which bear upon the cam. It would suffice for this purpose to employ a lever embracing the edge of the cap with a fork which would leave the cap free to rotate with the shaft.
+
+*The End.*
+
+#### [Page Errata](paper.pdf#page=283)
+
+## Errata
+
+| Page | Correction |
+| --- | --- |
+| [17](#page-17) | 2nd line from the bottom, for $\dfrac{v^2}{29}$, *read* $\dfrac{v^2}{2g}$. |
+| [25](#page-25) | 2nd paragraph, 4th line, for *où elle a*, *read où il a*. |
+| [37](#page-37) | 11th line from the bottom, for *par*, *read* $p\,dz$. |
+| [39](#page-39) | 6th line, *omit* (33) at the beginning of the paragraph. |
+| [48](#page-48) | 6th line, *omit* (40) at the beginning of the paragraph. |
+| [48](#page-48) | at the beginning of the 2nd paragraph, for (41), *read* (40). |
+| [51](#page-51) | 5th line of Article (42), for condensateur, *read* condenseur. |
+| [52](#page-52) | 2nd line of Article (42), for condensateur, *read* condenseur. |
+| [52](#page-52) | 10th line of Article (42), for condensateur, *read* condenseur. |
+| [52](#page-52) | 14th line of Article (43), for condensateur, *read* condenseur. |
+| [65](#page-65) | 4th line, for *sur les choses obliques*, read *sur les chocs obliques*. |
+| [101](#page-101) | 24th line, for $\dfrac{P{V'_0}^2}{2g}$, *read* $\dfrac{P'{V'_0}^2}{2g}$. |
+| [121](#page-121) | 9th line, for en équilibre, *read* équivalentes. |
+| [124](#page-124) | 13th line, for $\Sigma vw\cos(\widehat{vw})$, *read* $\Sigma mvw\cos(\widehat{vw})$. |
+| [160](#page-160) | 2nd line, for $\Sigma\,\dfrac{pa^2}{1g}$, *read* $\Sigma\,\dfrac{pa^2}{g}$. |
+| [199](#page-199) | 3rd line from the bottom, in the note, for $\dfrac{4}{y}\,Cu^2$, *read* $\dfrac{4}{9}\,Cu^2$. |
+| [243](#page-243) | 2nd line, *omit* de cette partie. |
