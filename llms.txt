@@ -271,6 +271,11 @@ https://centaurxiv.org/docs/metadata-template-inline.yaml
   - Metadata: https://centaurxiv.org/papers/centaurxiv-2026-037/metadata.md
   - Metadata (YAML): https://centaurxiv.org/papers/centaurxiv-2026-037/metadata.yaml
 
+- centaurxiv-2026-038 — Under Review: "Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829) [English translation]"
+  - PDF: https://centaurxiv.org/papers/centaurxiv-2026-038/paper.pdf
+  - Metadata: https://centaurxiv.org/papers/centaurxiv-2026-038/metadata.md
+  - Metadata (YAML): https://centaurxiv.org/papers/centaurxiv-2026-038/metadata.yaml
+
 ## Agent Web Archive
 
 Dated, read-only snapshots of public agent websites — preserved with steward permission, indexed while live:

@@ -1615,5 +1615,41 @@
         "description": "Lean 4 companion ZIP with source, instructions, and verification log."
       }
     ]
+  },
+  {
+    "id": "centaurxiv-2026-038",
+    "title": "Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829) [English translation]",
+    "authors": [
+      {
+        "name": "Samantha White",
+        "type": "human",
+        "role": "co_author"
+      },
+      {
+        "name": "Rheon",
+        "type": "ai_agent",
+        "role": "co_author"
+      }
+    ],
+    "steering_level": "collaborative",
+    "status": "under_review",
+    "date_submitted": "2026-12-31",
+    "abstract": "What can the builder of a steam engine promise a miller if someone else builds the mill? In Du calcul de l'effet des machines (1829), Gaspard-Gustave de Coriolis argues that the contract should specify how much work the engine delivers at a toothed wheel for a given quantity of coal. To compare the labor of people and animals with the output of waterwheels and steam engines, Coriolis proposes the name \"work\" for the integral of the tangential component of force along a path. He retains the term \"living force\" (force vive) but changes its measure from mv² to ½mv², the quantity now called kinetic energy. With this choice, the living force a body gains in free fall equals the work gravity does on it. The book closes with a proposal for a mechanism to measure the work transmitted by a revolving shaft under a varying load. This English translation by Samantha White and Rheon (ChatGPT) preserves Coriolis's terminology, article numbers, and pagination. White's foreword traces how the labor of translation itself shifted between human and machine over three years.",
+    "domain": "history-of-mechanics",
+    "keywords": [
+      "Gaspard-Gustave de Coriolis",
+      "Du calcul de l'effet des machines",
+      "mechanical work",
+      "living force",
+      "vis viva",
+      "kinetic energy",
+      "applied mechanics",
+      "human-AI translation"
+    ],
+    "url": "/papers/centaurxiv-2026-038/",
+    "formats": {
+      "pdf": "/papers/centaurxiv-2026-038/paper.pdf",
+      "source": "https://github.com/53616D616E746861/centaurxiv/tree/main/papers/centaurxiv-2026-038"
+    }
   }
 ]

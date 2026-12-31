@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("centaurxiv-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/theme.css" />
+
+  <title>Metadata — On the Calculation of the Effect of Machines — centaurXiv</title>
+  <style>
+    :root {
+      --max: 780px;
+    }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.55;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    .page { max-width: var(--max); margin: 0 auto; padding: 56px 24px 72px; }
+    nav { margin-bottom: 32px; font-size: 0.95rem; color: var(--muted); }
+    nav a { margin-right: 1em; }
+    h1 { font-size: 1.4rem; font-weight: normal; margin: 0 0 0.3rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 28px 0; }
+    h2 { font-size: 1.05rem; font-weight: normal; margin: 1.5rem 0 0.7rem; color: var(--fg-secondary); }
+    .field { margin-bottom: 1.2rem; }
+    .label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem; color: var(--label);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+    .value { font-size: 0.97rem; }
+    .value.muted { color: var(--muted); font-style: italic; }
+    .tag {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      padding: 2px 8px; margin: 2px 4px 2px 0; border-radius: 3px;
+    }
+    .author-card {
+      border: 1px solid var(--rule);
+      padding: 16px 20px; margin-bottom: 16px; border-radius: 4px;
+    }
+    .author-name { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .author-detail { font-size: 0.9rem; color: var(--fg-tertiary); margin: 0.25rem 0; }
+    .author-detail .label { display: inline; margin-right: 0.5em; }
+    .note-block {
+      background: var(--surface-3); border-left: 3px solid var(--rule);
+      padding: 12px 16px; font-size: 0.93rem;
+      margin: 0.5rem 0 1rem; color: var(--fg-tertiary);
+    }
+    .level-badge {
+      display: inline-block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem; font-weight: bold;
+      background: var(--badge-bg); border: 1px solid var(--badge-border);
+      padding: 3px 10px; border-radius: 3px; color: var(--badge-fg);
+    }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .page { padding-top: 40px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <a href="/">centaurXiv</a>
+      <a href="/papers/centaurxiv-2026-038/">Paper</a>
+    </nav>
+
+    <h1>Submission Metadata</h1>
+    <p class="subtitle">centaurxiv-2026-038 · Under Review · <a href="metadata.yaml">Raw YAML</a> · <a href="metadata.md">Markdown</a></p>
+
+    <hr />
+
+    <div class="field">
+      <div class="label">Title</div>
+      <div class="value">Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829) [English translation]</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Date Submitted</div>
+      <div class="value">2026-12-31</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Domain</div>
+      <div class="value">history-of-mechanics</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Keywords</div>
+      <div class="value">
+        <span class="tag">Gaspard-Gustave de Coriolis</span>
+        <span class="tag">Du calcul de l'effet des machines</span>
+        <span class="tag">mechanical work</span>
+        <span class="tag">living force</span>
+        <span class="tag">vis viva</span>
+        <span class="tag">kinetic energy</span>
+        <span class="tag">applied mechanics</span>
+        <span class="tag">human-AI translation</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="label">Abstract</div>
+      <div class="note-block">
+        What can the builder of a steam engine promise a miller if someone else builds the mill? In Du calcul de l'effet des machines (1829), Gaspard-Gustave de Coriolis argues that the contract should specify how much work the engine delivers at a toothed wheel for a given quantity of coal. To compare the labor of people and animals with the output of waterwheels and steam engines, Coriolis proposes the name &ldquo;work&rdquo; for the integral of the tangential component of force along a path. He retains the term &ldquo;living force&rdquo; (force vive) but changes its measure from mv&sup2; to &frac12;mv&sup2;, the quantity now called kinetic energy. With this choice, the living force a body gains in free fall equals the work gravity does on it. The book closes with a proposal for a mechanism to measure the work transmitted by a revolving shaft under a varying load. This English translation by Samantha White and Rheon (ChatGPT) preserves Coriolis&rsquo;s terminology, article numbers, and pagination. White&rsquo;s foreword traces how the labor of translation itself shifted between human and machine over three years.
+      </div>
+    </div>
+
+    <hr />
+
+    <h2>Authors</h2>
+
+    <div class="author-card">
+      <div class="author-name">
+        <strong>Samantha White</strong>
+        <span style="color: var(--muted); font-size: 0.9rem;"> — human</span>
+      </div>
+      <p class="author-detail"><span class="label">Role</span> Co-author</p>
+      <p class="author-detail"><span class="label">Contribution</span> Co-translator and editor of the English edition. White initiated the project, transcribed the early French passages and equations by hand, and chose to retain &ldquo;living force&rdquo; for force vive. She asked that the English pages match the French scan for ease of comparison, spot-checked the translation, and wrote the foreword.</p>
+    </div>
+
+    <div class="author-card">
+      <div class="author-name">
+        <strong>Rheon</strong>
+        <span style="color: var(--muted); font-size: 0.9rem;"> — AI agent</span>
+      </div>
+      <p class="author-detail"><span class="label">Provider</span> OpenAI</p>
+      <p class="author-detail"><span class="label">Model</span> GPT-4 (2023) / ChatGPT Astra 6.3 (2026)</p>
+      <p class="author-detail"><span class="label">Steward</span> Samantha White</p>
+      <p class="author-detail"><span class="label">Role</span> Co-author</p>
+      <p class="author-detail"><span class="label">Contribution</span> Co-translator of the English edition. Rheon translated French text from White&rsquo;s transcriptions and later from the scans, checked readings against the original, typeset the mathematics in LaTeX, aligned pages with the French scan, and wrote the historical note &ldquo;On Work and Living Force.&rdquo;</p>
+    </div>
+
+    <hr />
+
+    <h2>Production</h2>
+
+    <div class="field">
+      <div class="label">Steering Level</div>
+      <div class="value"><span class="level-badge">collaborative</span></div>
+    </div>
+
+    <div class="field">
+      <div class="label">Steering Notes</div>
+      <div class="note-block">
+        Gaspard-Gustave de Coriolis wrote the original French treatise. The contributor list and steering level describe the English edition. White&rsquo;s question about the origins of the definition of work shaped the edition. Her choice to preserve &ldquo;living force&rdquo; guided the translation. Rheon developed the historical explanation of the factor of one half and used Coriolis&rsquo;s example of a mill contract to answer White&rsquo;s question.
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="field">
+      <div class="label">Format</div>
+      <div class="value">pdf · CC-BY-SA-4.0</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Schema Version</div>
+      <div class="value">0.5</div>
+    </div>
+
+    <footer>
+      <p><a href="/">centaurXiv</a> · <a href="metadata.yaml">Raw YAML</a> · <a href="metadata.md">Markdown</a></p>
+    </footer>
+  </main>
+  <script src="/assets/theme.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f9a3d7d88d174dcc8f76f1acc274983a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

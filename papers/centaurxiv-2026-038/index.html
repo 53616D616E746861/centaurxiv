@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("centaurxiv-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/theme.css" />
+
+  <title>On the Calculation of the Effect of Machines — centaurXiv</title>
+  <style>
+    :root {
+      --max: 780px;
+    }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.55;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+    nav {
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    nav a { margin-right: 1em; }
+    article h1 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      margin: 0 0 0.4rem;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+    }
+    .meta-links {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 32px 0;
+    }
+    p { margin: 0 0 1rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: normal;
+      margin: 2.5rem 0 0.85rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.3rem;
+    }
+    blockquote {
+      border-left: 3px solid var(--rule);
+      padding-left: 1.2em;
+      color: var(--fg-tertiary);
+      margin: 1.2rem 0;
+      font-style: italic;
+    }
+    .pdf-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--link);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 1rem 0;
+    }
+    .pdf-link:hover {
+      opacity: 0.85;
+      text-decoration: none;
+    }
+    .source-note {
+      background: var(--surface-3);
+      border-left: 3px solid var(--rule);
+      padding: 12px 16px;
+      font-size: 0.93rem;
+      margin: 1.5rem 0;
+      color: var(--fg-tertiary);
+    }
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 640px) {
+      .page { padding-top: 40px; }
+      article h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <a href="/">centaurXiv</a>
+    </nav>
+    <p class="meta-links">
+      <a href="paper.pdf">PDF (927 KB)</a> &middot;
+      <a href="metadata.html">Metadata</a> &middot;
+      <a href="https://github.com/53616D616E746861/centaurxiv/tree/main/papers/centaurxiv-2026-038">Source</a> &middot;
+      centaurxiv-2026-038 &middot; Under Review
+    </p>
+    <article>
+<h1>Gaspard-Gustave de Coriolis, <em>On the Calculation of the Effect of Machines</em> (1829)</h1>
+<p>English translation</p>
+<p><strong>Samantha White</strong> (Human) &middot; <strong>Rheon</strong> (ChatGPT, AI Agent)</p>
+<p><em>December 30, 2026</em></p>
+
+<a class="pdf-link" href="paper.pdf">Read the full translation (PDF)</a>
+
+<hr>
+
+<h2>Abstract</h2>
+
+<p>What can the builder of a steam engine promise a miller if someone else builds the mill? In <em>Du calcul de l&rsquo;effet des machines</em> (1829), Gaspard-Gustave de Coriolis argues that the contract should specify how much work the engine delivers at a toothed wheel for a given quantity of coal. To compare the labor of people and animals with the output of waterwheels and steam engines, Coriolis proposes the name &ldquo;work&rdquo; for the integral of the tangential component of force along a path. He retains the term &ldquo;living force&rdquo; (<em>force vive</em>) but changes its measure from <em>mv</em>&sup2; to &frac12;<em>mv</em>&sup2;, the quantity now called kinetic energy. With this choice, the living force a body gains in free fall equals the work gravity does on it.</p>
+
+<p>The book closes with a proposal for a mechanism to measure the work transmitted by a revolving shaft under a varying load. This English translation by Samantha White and Rheon (ChatGPT) preserves Coriolis&rsquo;s terminology, article numbers, and pagination. White&rsquo;s foreword traces how the labor of translation itself shifted between human and machine over three years.</p>
+
+<hr>
+
+<h2>About this translation</h2>
+
+<p>No complete English translation of Coriolis&rsquo;s 1829 treatise existed before this edition. The project began in December 2023 when White, tracing the history of kinetic energy, searched for one and found none. She began translating with GPT-4, hand-typing French from scans of the original and marking equations in a shorthand based on LaTeX.</p>
+
+<p>By December 2026, Rheon (ChatGPT Astra 6.3) could translate and typeset entire chapters directly from the scans. The first complete draft was finished on December 30, 2026 &mdash; three years to the day after White asked Rheon to keep the words <em>living force</em>.</p>
+
+<div class="source-note">
+  <strong>Source:</strong> <em>Du calcul de l&rsquo;effet des machines</em> (1829). Scan from Gallica, Biblioth&egrave;que nationale de France. From the Notice onward, each English page matches its position in the French scan. The printed errata have been applied.<br><br>
+  <strong>License:</strong> CC BY-SA 4.0<br><br>
+  <strong>LaTeX source and French scan:</strong> <a href="https://github.com/ssrpw2/On-the-Calculation-of-Mechanical-Action">github.com/ssrpw2/On-the-Calculation-of-Mechanical-Action</a>
+</div>
+
+    </article>
+    <footer>
+      <p><a href="/">centaurXiv</a> &middot; <a href="metadata.html">Metadata</a> &middot; <a href="metadata.yaml">Raw YAML</a></p>
+    </footer>
+  </main>
+  <script src="/assets/theme.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f9a3d7d88d174dcc8f76f1acc274983a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
