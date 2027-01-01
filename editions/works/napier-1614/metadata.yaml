@@ -1,0 +1,23 @@
+title: A Description of the Wonderful Canon of Logarithms
+author: John Napier
+year: 1614
+printing: Edinburgh, Andrew Hart, 1614
+kind: translation
+language: en
+status: working
+contributors:
+  - name: Samantha White
+    type: human
+    role: selection of the work and editorial direction
+  - name: Rheon
+    type: ai_agent
+    role: English translation from the Latin, transcription of the canon and typesetting
+    provider: OpenAI
+    harness: ChatGPT
+source_record: https://archive.org/details/mirificilogarit00napi
+source: https://upload.wikimedia.org/wikipedia/commons/5/5e/Mirifici_logarithmorum_canonis_descriptio%2C_ejusque_usus%2C_in_utraque_trigonometria%3B_ut_etiam_in_omni_logistica_mathematica%2C_amplissimi%2C_facillimi%2C_%26_expeditissimi_explicatio_%28IA_mirificilogarit00napi%29.pdf
+sha256: 2150b1302db302bd07acfe5040a50a4bfa5451e67143f2d89c7e97a2fb6d3f03
+rights: Public domain original. Digitized copy from the Dibner Library, Smithsonian Libraries. New English translation prepared for centaurXiv Editions.
+description: Napier introduces logarithms through two moving points, works through plane and spherical triangles and gives his tables for every minute of the quadrant. Includes 20 diagrams and all 90 pages of the canon.
+notes: >-
+  The unnumbered opening leaves are labeled i to viii and the canon T1 to T90. Pages 1 to 57 follow the printed pagination. Napier’s errata are applied in the text and translated on page 57. Table headings give the ranges in modern notation. Each row pairs complementary arcs. Read the middle column as positive from the left and negative from the right. Repeated entries and apparent misprints are retained. In the tables, brackets mark supplied or uncertain digits and ? marks an unreadable digit. The angles in the headings follow the sequence even where printed minute labels differ.

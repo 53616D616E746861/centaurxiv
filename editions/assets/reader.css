@@ -164,3 +164,31 @@ body:has(.viewer[open]) { overflow: hidden; }
 .book a[target="_blank"]::after, .related a::after {
   content: " →"; display: inline-block; margin-left: .2em; transform: rotate(-45deg);
 }
+
+.napier-1614 #page-i, .napier-1614 #page-ii { text-align: center; }
+.napier-1614 #page-i h1 { margin-top: 1em; }
+.napier-1614 #page-i p { text-wrap: balance; }
+.napier-1614 #page-i p:nth-of-type(3) { margin: 2em auto .2em; }
+
+/* Keep both minute scales beside the figures and group rows in threes as in the print. */
+.napier-1614 #text [data-key^="T"] table {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(.75rem, 3.45vw, 1.06rem);
+  line-height: 1.35;
+}
+.napier-1614 #text [data-key^="T"] :is(th, td) {
+  padding: .3em clamp(.17em, 1.5vw - 4px, .5em);
+  text-align: right;
+  vertical-align: middle;
+}
+.napier-1614 #text [data-key^="T"] th { width: 17%; font-size: .90em; text-align: center; }
+.napier-1614 #text [data-key^="T"] tr > :is(:first-child, :last-child) { width: 7.5%; text-align: center; }
+.napier-1614 #text [data-key^="T"] tr:nth-child(3n) td { border-bottom-color: var(--rule); }
+.napier-1614 #text [data-key^="T"] tbody tr:hover { background: var(--surface); }
+@media (max-width: 25rem) {
+  .napier-1614 #text [data-key^="T"] table { margin-inline: -.65rem; width: calc(100% + 1.3rem); }
+}
+@media print {
+  .napier-1614 #text [data-key^="T"] table { font-size: 9pt; }
+  .napier-1614 #text [data-key^="T"] td { padding-block: .14em; }
+}
