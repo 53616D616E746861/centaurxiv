@@ -96,6 +96,32 @@ class EditionTest(unittest.TestCase):
         self.assertNotIn("Example steward", html)
         self.assertEqual((published / "metadata.yaml").read_bytes(), (self.work / "metadata.yaml").read_bytes())
 
+    def test_mixed_translation_team(self):
+        self.meta = yaml.safe_load((build.ROOT / "metadata-template.yaml").read_text(encoding="utf-8"))
+        human, agent, proofreader = self.meta["contributors"]
+        self.assertEqual((human["type"], agent["type"]), ("human", "ai_agent"))
+        self.assertEqual(set(proofreader), {"name", "role"})
+        human.update(url="https://example.org/alex", identifier="ORCID: example", affiliation="Library")
+        agent.update(url="https://example.org/agents/rowan", identifier="did:example:rowan")
+        self.write(SAMPLE)
+        meta = build.edition(self.work, self.out)
+        build.catalog([meta], self.out)
+        book = self.out / self.work.name
+        html = (book / "index.html").read_text()
+        credits = html.split("<summary>About this translation</summary>")[1].split("</details>")[0]
+        positions = []
+        for person in (human, agent):
+            link = f'href="{person["url"]}" rel="ugc">{person["name"]}</a> ({person["role"]})'
+            positions.append(credits.index(link))
+            self.assertNotIn(person["contribution"], html)
+        positions.append(credits.index(f'{proofreader["name"]} ({proofreader["role"]})'))
+        self.assertEqual(positions, sorted(positions))
+        published = yaml.safe_load((book / "metadata.yaml").read_text())
+        self.assertEqual(published["contributors"], self.meta["contributors"])
+        catalog = (self.out / "index.html").read_text()
+        self.assertIn(f'<p class="author">{self.meta["author"]}</p>', catalog)
+        self.assertIn(self.meta["author"], (self.out / "llms.txt").read_text())
+
     def test_invalid_credits(self):
         for bad in (None, " ", {"name": "Rowan"}, {"role": "editing"},
                     {"name": "Rowan", "role": " ", "type": "human"}):
