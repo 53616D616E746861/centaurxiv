@@ -1,0 +1,110 @@
+import hashlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from PIL import Image
+import yaml
+
+import build
+import scans
+
+SAMPLE = """#### [Page iv](source.pdf#page=1)
+
+## Preface
+
+A note.[^iv-1]
+
+[^iv-1]: First half.
+
+#### [Page 1](source.pdf#page=2)
+
+## Motion
+
+The energy is $\\frac{1}{2}mv^2$.
+
+*Note 1 continued from page iv.* Second half.
+"""
+
+
+class EditionTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.work = root / "example-1880"
+        self.work.mkdir()
+        self.out = root / "out"
+        self.out.mkdir()
+        self.meta = dict(title="Example", author="A. Author", year=1880, printing="1880",
+                         kind="transcription", language="en", status="working",
+                         rights="Test fixture", contributors=["A. Agent (transcription)"],
+                         source="source.pdf")
+        self.write(SAMPLE)
+        blank = Image.new("RGB", (160, 220), "white")
+        blank.save(self.work / "source.pdf", save_all=True, append_images=[blank])
+        cache = patch.object(scans, "CACHE", root / "cache")
+        cache.start()
+        self.addCleanup(cache.stop)
+
+    def write(self, md):
+        (self.work / "metadata.yaml").write_text(yaml.safe_dump(self.meta))
+        (self.work / "paper.md").write_text(md, encoding="utf-8")
+
+    def test_local_publication(self):
+        self.write(SAMPLE + '\n<script>bad()</script>\n\n[X](javascript:bad)\n')
+        (self.work / "private.txt").write_text("proofing log")
+        meta = build.edition(self.work, self.out)
+        build.catalog([meta], self.out)
+        published = self.out / self.work.name
+        html = (published / "index.html").read_text()
+        for name in ("source.pdf", "scans/iv.webp", "scans/1.webp", "cover.jpg", "paper.md", "metadata.yaml"):
+            self.assertTrue((published / name).is_file(), name)
+        self.assertFalse((published / "private.txt").exists())
+        self.assertIn('href="#continued-1"', html)
+        self.assertIn('id="note-iv-1"', html)
+        self.assertIn('href="source.pdf#page=2"', html)
+        self.assertIn("<mfrac>", html)
+        self.assertNotIn("bad()", html)
+        self.assertNotIn("javascript:", html)
+        self.assertIn("example-1880/paper.md", (self.out / "llms.txt").read_text())
+
+    def test_pinned_remote_and_offline_check(self):
+        data = (self.work / "source.pdf").read_bytes()
+        (self.work / "source.pdf").unlink()
+        self.meta.update(source="https://example.org/book.pdf", sha256=hashlib.sha256(data).hexdigest())
+        self.write(SAMPLE.replace("source.pdf", self.meta["source"]))
+        with patch("scans.build_opener", side_effect=AssertionError("unexpected network")):
+            build.edition(self.work)
+            scans.CACHE.mkdir()
+            (scans.CACHE / (self.meta["sha256"] + ".pdf")).write_bytes(data)
+            build.edition(self.work, self.out)
+        self.assertFalse((self.out / self.work.name / "source.pdf").exists())
+
+    def test_wrong_digest_never_cached(self):
+        from io import BytesIO
+        with patch("scans.build_opener") as opener:
+            opener.return_value.open.return_value = BytesIO(b"wrong bytes")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                scans.original(self.work, dict(source="https://example.org/x.pdf", sha256="a"*64))
+            self.assertEqual(list(scans.CACHE.iterdir()), [])
+
+    def test_bad_submissions(self):
+        for before, after in (("Page 1", "Page iv"), ("#page=2", "#page=1"),
+                              ("#page=1", "#page=0"), ("source.pdf", "different.pdf"),
+                              ("[^iv-1]:", "[^iv-2]:"), ("from page iv", "from page v"),
+                              ("## Motion", "[broken](#page-no)"), ("mv^2$", "mv^2")):
+            with self.subTest(after=after):
+                self.write(SAMPLE.replace(before, after))
+                with self.assertRaises(ValueError):
+                    build.edition(self.work)
+
+    def test_out_of_range_pdf(self):
+        self.write(SAMPLE.replace("#page=2", "#page=3"))
+        with self.assertRaisesRegex(ValueError, "outside"):
+            build.edition(self.work, self.out)
+
+
+if __name__ == "__main__":
+    unittest.main()

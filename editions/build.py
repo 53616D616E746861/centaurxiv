@@ -1,0 +1,207 @@
+"""Build an independent, static Editions site. --check never downloads a PDF."""
+import argparse
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import shutil
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+
+import yaml
+from PIL import Image
+
+import reader
+from scans import MAX_ASSET, facsimiles
+
+ROOT = Path(__file__).resolve().parent
+LIVE = "https://editions.centaurxiv.org/"
+GUIDE = "https://github.com/53616D616E746861/centaurxiv/tree/main/editions"
+CORIOLIS = "https://centaurxiv.org/papers/centaurxiv-2026-038/"
+PAGE = re.compile(r"^#### \[(Page|Advertisement) ([A-Za-z0-9-]+)\]\(([^ \n]+)#page=([1-9]\d*)\)[ \t]*$", re.M)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def metadata(work):
+    require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", work.name) and work.name != "assets",
+            f"Invalid or reserved directory name {work.name}")
+    require(not work.is_symlink() and not any(p.is_symlink() for p in work.rglob("*")),
+            "Use regular files, not symlinks")
+    m = yaml.safe_load((work / "metadata.yaml").read_text(encoding="utf-8"))
+    require(isinstance(m, dict), "Expected a metadata mapping")
+    for key in ("title", "author", "printing", "kind", "language", "status", "rights", "source"):
+        require(isinstance(m.get(key), str) and m[key].strip(), f"Missing or empty {key}")
+    for key in ("description", "notes", "source_record"):
+        require(key not in m or isinstance(m[key], str), f"Expected text for {key}")
+    require(type(m.get("year")) is int, "Use an integer for the original publication year")
+    require(m["kind"] in ("translation", "transcription"), "Unknown kind")
+    require(m["status"] in ("working", "proofread"), "Unknown review status")
+    require(isinstance(m.get("contributors"), list) and m["contributors"] and
+            all(isinstance(c, str) and c.strip() for c in m["contributors"]), "List contributors and roles")
+    require(isinstance(m.get("index", []), list), "index must list printed page labels")
+    m["index"] = [str(x) for x in m.get("index", [])]
+    m["slug"] = work.name
+    for url in (m["source"], m.get("source_record")):
+        if url is None or (url == "source.pdf" and url == m["source"]):
+            continue
+        u = urlsplit(url)
+        require(u.scheme == "https" and u.hostname and not u.username and not u.fragment
+                and not re.search(r'[\s\\<>"]', url), f"Expected a public HTTPS URL without a fragment: {url}")
+    local = work / "source.pdf"
+    if m["source"] == "source.pdf":
+        require(local.is_file() and local.stat().st_size <= MAX_ASSET, "Missing or oversized source.pdf")
+        with local.open("rb") as f:
+            require(f.read(5) == b"%PDF-", "Expected a PDF file")
+    else:
+        require(not local.exists(), "Choose a PDF URL or a checked-in source.pdf")
+        require(re.fullmatch("[a-f0-9]{64}", str(m.get("sha256", ""))), "Give the PDF's lowercase sha256")
+    return m
+
+
+def split_pages(md, meta):
+    marks = list(PAGE.finditer(md))
+    require(marks and len(marks) == len(re.findall(r"^#### ", md, flags=re.M)),
+            "Use a valid linked #### heading for each page")
+    pages, seen = [], set()
+    for i, match in enumerate(marks):
+        kind, number, source, n = match.groups()
+        label = f"{kind} {number}"
+        key = number if kind == "Page" else "ad-" + number
+        require(source == meta["source"], f"{label} uses a different source PDF")
+        require(key.lower() not in seen, f"Duplicate page {key}")
+        require(not pages or int(n) > pages[-1]["pdf"], f"Out-of-order PDF position for {label}")
+        end = marks[i+1].start() if i+1 < len(marks) else len(md)
+        body = md[match.end():end].strip()
+        require(body, f"{label} is empty. Mark intentional blanks explicitly.")
+        seen.add(key.lower())
+        pages.append(dict(key=key, label=label, pdf=int(n), body=body, scan=f"scans/{key}.webp"))
+    require(set(meta["index"]) <= {p["key"] for p in pages}, "Unknown index page")
+    return pages
+
+
+class Links(HTMLParser):
+    """Check final destinations, including contents options and references across pages."""
+    def __init__(self, html):
+        super().__init__()
+        self.ids, self.refs = set(), set()
+        self.feed(html)
+        self.close()
+        require(not self.refs - self.ids, f"Unresolved links {sorted(self.refs - self.ids)}")
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if ident := attrs.get("id"):
+            require(ident not in self.ids, f"Duplicate ID {ident}")
+            self.ids.add(ident)
+        ref = attrs.get("value" if tag == "option" else "href", "")
+        if ref.startswith("#"):
+            self.refs.add(ref[1:])
+
+
+def edition(work, out=None):
+    m = metadata(work)
+    md = (work / "paper.md").read_text(encoding="utf-8")
+    pages = split_pages(md, m)
+    html = reader.render(m, pages, work)
+    Links(html)
+    figures = set(re.findall(r'<img src="(figures/[^"]+)"', html))
+    for src in figures:
+        with Image.open(work / src) as img:
+            require(img.format in ("WEBP", "JPEG", "PNG"), f"Invalid image {src}")
+            img.verify()
+    if out:
+        book = out / work.name
+        book.mkdir()
+        (book / "index.html").write_text(html, encoding="utf-8")
+        for name in ("paper.md", "metadata.yaml", *sorted(figures)):
+            dest = book / name
+            dest.parent.mkdir(exist_ok=True)
+            shutil.copyfile(work / name, dest)
+        facsimiles(m, pages, work, book)
+        cover = work / "cover.jpg"
+        if cover.is_file():
+            with Image.open(cover) as img:
+                require(img.format == "JPEG", "cover.jpg must be a JPEG")
+                img.verify()
+            shutil.copyfile(cover, book / "cover.jpg")
+        else:
+            with Image.open(book / pages[0]["scan"]) as img:
+                img.thumbnail((360, 480))
+                img.convert("RGB").save(book / "cover.jpg", quality=88)
+    print(f"{work.name}: {len(pages)} pages, {len(figures)} figures, {html.count('<math ')} equations")
+    return m
+
+
+def catalog(books, out):
+    entries = []
+    texts = [
+        "# centaurXiv Editions", "",
+        "Page headings in each Markdown file link to PDF images. Printed numbers and PDF positions can differ.",
+        f"[How to submit an edition or suggest a correction]({GUIDE})", "", "## Texts", "",
+        f"- [Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829)]({CORIOLIS}paper.md) "
+        "English translation by Samantha White and Rheon (ChatGPT).",
+    ]
+    for m in sorted(books, key=lambda b: (b["year"], b["slug"])):
+        slug, title, author = m["slug"], escape(m["title"]), escape(m["author"])
+        status = f'{m["status"].capitalize()} {m["kind"]}'
+        url = slug + "/"
+        pdf = url + "source.pdf" if m["source"] == "source.pdf" else escape(m["source"])
+        detail = escape(m.get("description") or m["printing"])
+        if m["status"] == "working":
+            detail += " Human proofreading is pending."
+        entries.append(f'''      <article class="entry">
+        <a href="{url}" tabindex="-1" aria-hidden="true"><img src="{url}cover.jpg" alt=""></a>
+        <div>
+          <p class="kind">{m["year"]} &nbsp;·&nbsp; {status}</p>
+          <h2><a href="{url}">{title}</a></h2>
+          <p class="author">{author}</p>
+          <p class="detail">{detail}</p>
+          <nav aria-label="{title}">
+            <a href="{url}">Read book →</a>
+            <a href="{url}paper.md">Markdown</a>
+            <a href="{pdf}">Full scan</a>
+          </nav>
+        </div>
+      </article>''')
+        texts.append(f'- [{m["author"]}, {m["title"]} ({m["year"]})]({LIVE}{url}paper.md) '
+                     f'{status} · {m["printing"]}. [Reader]({LIVE}{url}) · [Metadata]({LIVE}{url}metadata.yaml)')
+    template = (ROOT / "catalog.html").read_text(encoding="utf-8")
+    (out / "index.html").write_text(template.replace("<!--BOOKS-->", "\n".join(entries)), encoding="utf-8")
+    (out / "llms.txt").write_text("\n".join(texts) + "\n", encoding="utf-8")
+    shutil.copyfile(ROOT / "_headers", out / "_headers")
+    assets = out / "assets"
+    assets.mkdir()
+    for name in ("editions.css", "theme-init.js", "reader.css", "reader.js", "coriolis.jpg"):
+        shutil.copyfile(ROOT / "assets" / name, assets / name)
+    for name in ("theme.css", "theme.js"):
+        shutil.copyfile(ROOT.parent / "assets" / name, assets / name)
+
+
+def build(check=False):
+    with TemporaryDirectory(dir=ROOT) as tmp:
+        out = Path(tmp)
+        books = []
+        for work in sorted((ROOT / "works").iterdir()):
+            if work.is_dir():
+                try:
+                    books.append(edition(work, None if check else out))
+                except Exception as err:
+                    raise ValueError(f"{work.name}: {err}") from err
+        catalog(books, out)
+        if not check:
+            for file in out.rglob("*"):
+                require(file.stat().st_size <= MAX_ASSET, f"Asset over 25 MiB: {file.name}")
+            dest = ROOT / "dist"
+            if dest.exists():
+                shutil.rmtree(dest)
+            out.rename(dest)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate and render offline without updating dist")
+    build(parser.parse_args().check)

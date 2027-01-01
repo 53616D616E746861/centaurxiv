@@ -1,0 +1,20 @@
+title: A History of Physics in Its Elementary Branches
+author: Florian Cajori
+year: 1899
+printing: October 1917
+kind: transcription
+language: en
+status: working
+contributors:
+  - Samantha White (edition design and direction)
+  - Rheon (ChatGPT, transcription and typesetting)
+source_record: https://archive.org/details/historyofphysics00cajorich
+source: https://upload.wikimedia.org/wikipedia/commons/9/93/A_history_of_physics_in_its_elementary_branches%2C_including_the_evolution_of_physical_laboratories_%28IA_historyofphysics00cajorich%29.pdf
+sha256: 4cecb726ea8a02b67a4fa82deeb4ffb70d4d218da5b149f5cd46ee5e27f0a0d4
+rights: Public domain original. Digitized copy from the University of California, Berkeley.
+description: The complete 1917 printing with synchronized scans, 18 figures and a linked index.
+notes: >-
+  Running headers, small capitals, line breaks and spacing have been normalized.
+  Figures appear on their original pages near the relevant text.
+  The unnumbered advertisements follow the index.
+index: [307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322]

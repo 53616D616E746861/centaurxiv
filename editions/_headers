@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/*.yaml
+  Content-Type: text/yaml; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
