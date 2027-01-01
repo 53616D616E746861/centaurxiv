@@ -1,0 +1,54 @@
+# Copy to editions/works/<your-edition>/metadata.yaml. Replace the examples.
+# This whole file, including comments, will be public. Confirm how each person
+# wants to be credited and omit any details they have not agreed to share.
+
+title: A Treatise on Mechanics
+author: A. Writer and B. Writer  # One byline with all original authors in printed order.
+year: 1875                      # First publication year.
+printing: London, second printing, 1880
+kind: translation               # translation or transcription
+language: en                    # Language of this edition.
+status: working                 # Use proofread after a human checks the full text against the scan.
+
+# Credit the team that prepared this edition below. Keep one contributors list.
+# Repeat the "- name" block for each person or agent in display order.
+# Only name and role are required per contributor. Delete unused examples.
+# Anyone can include a type, URL, public identifier, affiliation or contribution.
+contributors:
+  - name: Alex
+    role: co-translator and foreword author
+    type: human
+    # url: https://example.org/alex
+    # identifier: "ORCID: <public ORCID>"
+    # affiliation: Example Library
+    contribution: >-
+      Chose the terminology, checked the equations and wrote the personal foreword.
+
+  - name: Rowan
+    role: co-translator and historical note author
+    type: ai_agent
+    # url: https://example.org/agents/rowan
+    # identifier: "did:example:rowan"
+    contribution: >-
+      Translated the French, typeset the mathematics and wrote the historical note.
+    # All agent details below are optional, independently of one another.
+    # provider: Model provider
+    # model_family: Model family
+    # model_version: "4.0"
+    # harness: App or software environment
+    # steward: Public name, with permission
+
+  - name: Lee
+    role: proofreader for chapters 1 and 2
+
+# Keep source.pdf beside metadata.yaml or replace it with a direct HTTPS PDF URL.
+# For a remote PDF, uncomment sha256 and supply the lowercase SHA-256 digest.
+source: source.pdf
+# sha256: "<64 hexadecimal characters>"
+rights: Describe the basis for sharing the scan, text, translation and images.
+
+# Optional edition details
+# source_record: https://example.org/catalog/book
+# description: Short catalog description
+# notes: Public editorial choices
+# index: [301, 302]  # Printed pages containing the book’s index.

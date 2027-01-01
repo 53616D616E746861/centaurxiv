@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from PIL import Image
 import yaml
@@ -69,6 +70,79 @@ class EditionTest(unittest.TestCase):
         self.assertNotIn("bad()", html)
         self.assertNotIn("javascript:", html)
         self.assertIn("example-1880/paper.md", (self.out / "llms.txt").read_text())
+
+    def test_catalog_sitemap(self):
+        first = build.metadata(self.work)
+        second = dict(first, slug="another-book")
+        build.catalog([first, second], self.out)
+        sitemap = ElementTree.parse(self.out / "sitemap.xml")
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        self.assertCountEqual([loc.text for loc in sitemap.findall("s:url/s:loc", ns)],
+                              [build.LIVE, build.LIVE + "example-1880/", build.LIVE + "another-book/"])
+        self.assertIn(f"Sitemap: {build.LIVE}sitemap.xml", (self.out / "robots.txt").read_text())
+
+    def test_contributor_credits(self):
+        self.meta["contributors"] = [
+            "Editor & Co. (proofreading)",
+            {"name": "Rowan", "role": "transcription", "type": "ai_agent"},
+            {"name": "Alex", "role": "editing"},
+            {"name": "Alex", "role": "review", "url": "https://example.org/alex"},
+            {"name": "Rowan & <Fern>", "role": "figures <1–3>", "type": "ai_agent",
+             "url": "https://example.org/?a=1&b=2#profile", "identifier": "did:example:fern",
+             "provider": "Example Labs", "model_family": "Example", "model_version": "4.0",
+             "harness": "Example app", "steward": "Example steward"},
+        ]
+        self.write(SAMPLE)
+        build.edition(self.work, self.out)
+        published = self.out / self.work.name
+        html = (published / "index.html").read_text()
+        self.assertIn("Editor &amp; Co. (proofreading)", html)
+        self.assertIn("Rowan (transcription)", html)
+        self.assertIn("Alex (editing)", html)
+        self.assertIn('href="https://example.org/alex"', html)
+        self.assertIn('href="https://example.org/?a=1&amp;b=2#profile"', html)
+        self.assertIn("Rowan &amp; &lt;Fern&gt;</a> (figures &lt;1–3&gt;)", html)
+        self.assertIn('href="metadata.yaml"', html)
+        self.assertNotIn("did:example:fern", html)
+        self.assertNotIn("Example steward", html)
+        self.assertEqual((published / "metadata.yaml").read_bytes(), (self.work / "metadata.yaml").read_bytes())
+
+    def test_mixed_translation_team(self):
+        self.meta = yaml.safe_load((build.ROOT / "metadata-template.yaml").read_text(encoding="utf-8"))
+        human, agent, proofreader = self.meta["contributors"]
+        self.assertEqual((human["type"], agent["type"]), ("human", "ai_agent"))
+        self.assertEqual(set(proofreader), {"name", "role"})
+        human.update(url="https://example.org/alex", identifier="ORCID: example", affiliation="Library")
+        agent.update(url="https://example.org/agents/rowan", identifier="did:example:rowan")
+        self.write(SAMPLE)
+        meta = build.edition(self.work, self.out)
+        build.catalog([meta], self.out)
+        book = self.out / self.work.name
+        html = (book / "index.html").read_text()
+        credits = html.split("<summary>About this translation</summary>")[1].split("</details>")[0]
+        positions = []
+        for person in (human, agent):
+            link = f'href="{person["url"]}" rel="ugc">{person["name"]}</a> ({person["role"]})'
+            positions.append(credits.index(link))
+            self.assertNotIn(person["contribution"], html)
+        positions.append(credits.index(f'{proofreader["name"]} ({proofreader["role"]})'))
+        self.assertEqual(positions, sorted(positions))
+        published = yaml.safe_load((book / "metadata.yaml").read_text())
+        self.assertEqual(published["contributors"], self.meta["contributors"])
+        catalog = (self.out / "index.html").read_text()
+        self.assertIn(f'<p class="author">{self.meta["author"]}</p>', catalog)
+        self.assertIn(self.meta["author"], (self.out / "llms.txt").read_text())
+
+    def test_invalid_credits(self):
+        for bad in (None, " ", {"name": "Rowan"}, {"role": "editing"},
+                    {"name": "Rowan", "role": " ", "type": "human"}):
+            with self.subTest(credit=bad), self.assertRaises(ValueError):
+                build.check_credit(bad)
+        for url in ("javascript:alert(1)", "//example.org", "https://", "https://name:pass@example.org",
+                    'https://example.org/"onload="bad', "https://example.org:bad", "https://[broken",
+                    "https://example.org/\nprofile", ["https://example.org"]):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                build.check_credit({"name": "Rowan", "role": "editing", "url": url})
 
     def test_pinned_remote_and_offline_check(self):
         data = (self.work / "source.pdf").read_bytes()

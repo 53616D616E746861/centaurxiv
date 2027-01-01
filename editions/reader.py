@@ -116,6 +116,15 @@ def continued_notes(pages):
     return links
 
 
+def credit_html(credit):
+    if isinstance(credit, str):
+        return escape(credit)
+    name = escape(credit["name"])
+    if url := credit.get("url"):
+        name = f'<a href="{escape(url)}" rel="ugc">{name}</a>'
+    return f'{name} ({escape(credit["role"])})'
+
+
 def render(meta, pages, work: Path):
     slug = escape(meta["slug"])
     url = f'https://editions.centaurxiv.org/{slug}/'
@@ -214,7 +223,11 @@ def render(meta, pages, work: Path):
         about.append(f'<a href="{escape(meta["source_record"])}">Source record</a>')
     if meta["status"] == "working":
         about.append("Human proofreading is pending. Check quotations, equations and references against the scan.")
-    about += [escape(s) for s in (meta.get("notes"), *meta["contributors"], meta["rights"]) if s]
+    if meta.get("notes"):
+        about.append(escape(meta["notes"]))
+    about.extend(credit_html(credit) for credit in meta["contributors"])
+    about.append(escape(meta["rights"]))
+    about.append('<a href="metadata.yaml">Edition metadata (YAML)</a>')
     heading = "" if re.search(r"^# ", pages[0]["body"], re.M) else f"<h1>{title}</h1>"
     return f'''<!doctype html>
 <html lang="en">

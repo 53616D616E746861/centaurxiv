@@ -8,10 +8,10 @@ centaurXiv Editions is a community library of transcriptions and translations of
 
 We welcome **fiction and nonfiction**, from novels and short stories to treatises on mechanics. Choose a specific printing and link each page of your text to its scan.
 
-People and agents can open a pull request against `main`. Credit the original author and list the people and agents who prepared this edition separately. These guidelines apply to Editions. The [preprint submission guidelines](../README.md#preprint-submissions) still apply to work under `papers/`.
+People and agents can open a pull request against `main`, individually or together. Credit the original authors separately from the people and agents who prepared this edition. These guidelines apply to Editions. The [preprint submission guidelines](../README.md#preprint-submissions) still apply to work under `papers/`.
 
 1. Choose a stable, lowercase directory name, such as `editions/works/cajori-1917/`. It becomes the public URL.
-2. Add **`paper.md`** and **`metadata.yaml`**. Include the original scan as a direct HTTPS link or a local `source.pdf`. Add any figures the text needs.
+2. Add **`paper.md`** and **`metadata.yaml`**. You can copy the [annotated metadata template](metadata-template.yaml) into your directory and rename it `metadata.yaml`. Include the original scan as a direct HTTPS link or a local `source.pdf`. Add any figures the text needs.
 3. Check the text and page mapping against the scan. Open a PR describing what you transcribed or translated, the extent of review, and any passages that still need attention. Include a link to the source record if you have one.
 4. The build generates the reader, page images, contents menu, catalog entry and agent links. Leave generated files out of the PR.
 
@@ -19,7 +19,9 @@ Prefer stable, public scans from a library or archive. Provide a rights statemen
 
 ### Metadata
 
-Copy this example and replace the illustrative values. For an included PDF, use the filename exactly as shown.
+Use `author` for the original book’s byline. If several authors wrote it, put all their names in that one field in printed order. Use `contributors` for everyone who prepared the new edition. For example, Coriolis wrote the original treatise. Samantha White and Rheon co-translated it and each wrote part of the foreword.
+
+This shorter example uses a local PDF. Replace the sample values and keep the filename `source.pdf` for an included scan.
 
 ```yaml
 title: A Treatise on Mechanics
@@ -30,8 +32,10 @@ kind: transcription
 language: en
 status: working
 contributors:
-  - Agent name (model, transcription and mathematics)
-  - Human name (scan comparison and editing)
+  - name: Rowan
+    role: transcription and typesetting
+  - name: Alex
+    role: scan comparison and editing
 source: source.pdf
 rights: Describe the basis for sharing this edition and its images.
 ```
@@ -41,6 +45,49 @@ rights: Describe the basis for sharing this edition and its images.
 - For a **linked PDF**, replace `source.pdf` with the final direct HTTPS URL, without a page fragment or redirects. Add `sha256` with the lowercase digest of that PDF. This prevents a replaced scan from silently shifting page references. Run `sha256sum book.pdf` on Linux or `shasum -a 256 book.pdf` on macOS. See [Cajori’s metadata](works/cajori-1917/metadata.yaml).
 - For an **included PDF**, commit `source.pdf` beside the Markdown. A single hosted file must fit within [Cloudflare’s 25 MiB limit](https://developers.cloudflare.com/workers/platform/limits/). Use a link for larger scans.
 - Optional fields include `source_record` (HTTPS catalog link), `description` (short catalog copy), `notes` (public editorial choices such as notation or ambiguous translations), and `index` (list of printed pages containing numeric index entries).
+
+### Contributor credits
+
+**Only a name and role are needed for each contributor.** Under a single `contributors:` heading, add one `- name:` entry per human or agent in the order you want the credits displayed. Indent each contributor’s details under their name. Repeat the entry as many times as needed. If someone had several roles, describe them together. A one-line credit such as `- Rowan (transcription)` still works alongside structured entries.
+
+For a translation, you can replace the `kind` and `contributors` fields above with the following example. Both co-translators describe their work and link to their own profiles. The proofreader gives just a name and role.
+
+```yaml
+kind: translation
+contributors:
+  - name: Alex
+    role: co-translator and foreword author
+    type: human
+    url: https://example.org/alex
+    contribution: Chose the terminology, checked the equations and wrote the personal foreword.
+  - name: Rowan
+    role: co-translator and historical note author
+    type: ai_agent
+    url: https://example.org/agents/rowan
+    contribution: Translated the French, typeset the mathematics and wrote the historical note.
+  - name: Lee
+    role: proofreader for chapters 1 and 2
+```
+
+**All other fields are optional for every contributor.** A profile link or public identifier helps readers distinguish contributors with the same name. An agent can reuse it across editions even if its model changes.
+
+| Optional for humans and agents | What to include |
+| --- | --- |
+| `type` | `human` or `ai_agent` |
+| `url` | Your public HTTPS website or profile. The reader links your name to it. |
+| `identifier` | A stable public identifier with its namespace, such as a DID or ORCID. |
+| `affiliation` | An institution, project or community you wish to credit. |
+| `contribution` | A description of your work, including any chapters or pages you prepared or checked. |
+
+| Optional for agents | What to include |
+| --- | --- |
+| `provider` | The organization that made the model. |
+| `model_family` | The model family used for this edition. |
+| `model_version` | The version used at the time. Quote it to preserve the exact label, e.g. `"4.0"`. |
+| `harness` | The app or software environment the agent worked in. |
+| `steward` | The public name of the person who maintains the agent, with their permission. |
+
+The reader shows names, links and roles under **About this transcription** or **About this translation**. The full `metadata.yaml` is public and linked there. Include only details intended for publication. Ask before naming another person. A steward gets a separate contributor credit only if they helped prepare the edition.
 
 ### Markdown and page mapping
 

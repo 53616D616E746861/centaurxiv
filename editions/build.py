@@ -26,6 +26,30 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def check_credit(credit):
+    """Accept the original one-line credit or a name and role with optional details."""
+    if isinstance(credit, str):
+        require(credit.strip(), "Empty contributor credit")
+        return
+    require(isinstance(credit, dict), "Give a contributor credit or a name and role")
+    for key in ("name", "role"):
+        require(isinstance(credit.get(key), str) and credit[key].strip(), f"Missing contributor {key}")
+    require(credit.get("type") in (None, "", "human", "ai_agent"), "Use human or ai_agent for contributor type")
+    for key in ("url", "identifier", "affiliation", "contribution", "provider", "model_family",
+                "harness", "steward"):
+        require(credit.get(key) is None or isinstance(credit[key], str), f"Expected text for contributor {key}")
+    version = credit.get("model_version")
+    require(version is None or type(version) in (str, int, float), "Expected a contributor model version")
+    if url := credit.get("url"):
+        try:
+            profile = urlsplit(url)
+            valid = (profile.scheme == "https" and profile.hostname and profile.username is None
+                     and profile.port != 0 and not re.search(r'[\s\x00-\x1f\x7f\\<>"]', url))
+        except ValueError:
+            valid = False
+        require(valid, "Use an HTTPS contributor URL without credentials")
+
+
 def metadata(work):
     require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", work.name) and work.name != "assets",
             f"Invalid or reserved directory name {work.name}")
@@ -40,8 +64,9 @@ def metadata(work):
     require(type(m.get("year")) is int, "Use an integer for the original publication year")
     require(m["kind"] in ("translation", "transcription"), "Unknown kind")
     require(m["status"] in ("working", "proofread"), "Unknown review status")
-    require(isinstance(m.get("contributors"), list) and m["contributors"] and
-            all(isinstance(c, str) and c.strip() for c in m["contributors"]), "List contributors and roles")
+    require(isinstance(m.get("contributors"), list) and m["contributors"], "List contributors and roles")
+    for credit in m["contributors"]:
+        check_credit(credit)
     require(isinstance(m.get("index", []), list), "index must list printed page labels")
     m["index"] = [str(x) for x in m.get("index", [])]
     m["slug"] = work.name
@@ -138,6 +163,8 @@ def edition(work, out=None):
 
 def catalog(books, out):
     entries = []
+    # Coriolis has its canonical reader and sitemap entry on the main site.
+    locations = [LIVE]
     texts = [
         "# centaurXiv Editions", "",
         "We welcome transcriptions and translations of scanned books, both fiction and nonfiction.", "",
@@ -150,6 +177,7 @@ def catalog(books, out):
         slug, title, author = m["slug"], escape(m["title"]), escape(m["author"])
         status = f'{m["status"].capitalize()} {m["kind"]}'
         url = slug + "/"
+        locations.append(LIVE + url)
         pdf = url + "source.pdf" if m["source"] == "source.pdf" else escape(m["source"])
         detail = escape(m.get("description") or m["printing"])
         if m["status"] == "working":
@@ -173,6 +201,12 @@ def catalog(books, out):
     template = (ROOT / "catalog.html").read_text(encoding="utf-8")
     (out / "index.html").write_text(template.replace("<!--BOOKS-->", "\n".join(entries)), encoding="utf-8")
     (out / "llms.txt").write_text("\n".join(texts) + "\n", encoding="utf-8")
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{escape(loc)}</loc></url>\n" for loc in locations)
+        + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"Sitemap: {LIVE}sitemap.xml\n", encoding="utf-8")
     shutil.copyfile(ROOT / "_headers", out / "_headers")
     assets = out / "assets"
     assets.mkdir()
