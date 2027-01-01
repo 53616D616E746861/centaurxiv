@@ -13,7 +13,7 @@ header, header nav, .page-mark, .contents a, .controls, form, label {
   display: flex; align-items: center;
 }
 header { gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
-header nav { gap: 1rem; margin-left: auto; }
+header nav { flex-wrap: wrap; gap: .55rem 1rem; margin-left: auto; }
 .brand { font: 1.45rem Georgia, serif; color: var(--fg); }
 footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding: 1.5rem 0 4rem; }
 main { display: grid; grid-template-columns: 15.5rem minmax(0,1fr); gap: clamp(2rem,5vw,5rem); }
@@ -110,7 +110,7 @@ article :not(.katex-display) > .katex { display: inline-block; max-width: 100%; 
   [data-theme-toggle-mount] { margin-left: auto; }
 }
 @media (max-width: 32rem) {
-  .page-mark { gap: .7rem; font-size: .76rem; }
+  .page-mark { flex-wrap: wrap; gap: .55rem; font-size: .76rem; }
   .controls { gap: .5rem; }
   label { font-size: 0; gap: 0; }
   form { gap: .25rem; }

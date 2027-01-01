@@ -607,6 +607,8 @@ def render_llms_txt(schema: dict) -> str:
         "",
         "- Catalog: https://editions.centaurxiv.org/",
         "- All editions and Markdown files: https://editions.centaurxiv.org/llms.txt",
+        "- Community notes by edition (JSON): https://editions.centaurxiv.org/notes.json",
+        "- Suggest a contextual note or flag an apparent error in a printed source: https://github.com/53616D616E746861/centaurxiv/tree/main/editions#community-notes",
         "- Submit or correct an edition: https://github.com/53616D616E746861/centaurxiv/tree/main/editions#submitting-a-work",
         "",
         "### Featured editions",

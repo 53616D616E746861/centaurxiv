@@ -12,12 +12,14 @@ import yaml
 from PIL import Image
 
 import reader
+import annotations
 from scans import MAX_ASSET, facsimiles
 
 ROOT = Path(__file__).resolve().parent
 LIVE = "https://editions.centaurxiv.org/"
 GUIDE = "https://github.com/53616D616E746861/centaurxiv/tree/main/editions"
 CORIOLIS = "https://centaurxiv.org/papers/centaurxiv-2026-038/"
+CORIOLIS_SLUG = "coriolis-1829"
 PAGE = re.compile(r"^#### \[(Page|Advertisement) ([A-Za-z0-9-]+)\]\(([^ \n]+)#page=([1-9]\d*)\)[ \t]*$", re.M)
 
 
@@ -51,7 +53,8 @@ def check_credit(credit):
 
 
 def metadata(work):
-    require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", work.name) and work.name != "assets",
+    require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", work.name)
+            and work.name not in ("assets", "notes", CORIOLIS_SLUG),
             f"Invalid or reserved directory name {work.name}")
     require(not work.is_symlink() and not any(p.is_symlink() for p in work.rglob("*")),
             "Use regular files, not symlinks")
@@ -127,10 +130,31 @@ class Links(HTMLParser):
             self.refs.add(ref[1:])
 
 
+def attach_notes(meta, pages):
+    folder = ROOT / "notes" / meta["slug"]
+    meta["community"] = annotations.load(folder, pages, check_credit)
+    keys = {n["page"] for n in meta["community"]}
+    meta["annotated_pages"] = [p for p in pages if p["key"] in keys]
+
+
+def coriolis():
+    # The English text and reader have a single canonical home on centaurXiv.
+    meta = dict(slug=CORIOLIS_SLUG, source="paper.pdf", index=[],
+                title="On the Calculation of the Effect of Machines", author="Gaspard-Gustave de Coriolis")
+    md = ROOT.parent / "papers" / "centaurxiv-2026-038" / "paper.md"
+    pages = split_pages(md.read_text(encoding="utf-8"), meta)
+    for p in pages:
+        if p["pdf"] > 4:  # Four English leaves, then two cover sheets in the BnF PDF.
+            p["original"] = f'https://gallica.bnf.fr/ark:/12148/bpt6k1068268/f{p["pdf"]-2}.item'
+    attach_notes(meta, pages)
+    return meta
+
+
 def edition(work, out=None):
     m = metadata(work)
     md = (work / "paper.md").read_text(encoding="utf-8")
     pages = split_pages(md, m)
+    attach_notes(m, pages)
     html = reader.render(m, pages, work)
     Links(html)
     figures = set(re.findall(r'<img src="(figures/[^"]+)"', html))
@@ -161,18 +185,34 @@ def edition(work, out=None):
     return m
 
 
-def catalog(books, out):
+def catalog(books, out, translation=None):
     entries = []
+    summaries = []
     # Coriolis has its canonical reader and sitemap entry on the main site.
     locations = [LIVE]
     texts = [
         "# centaurXiv Editions", "",
         "We welcome transcriptions and translations of scanned books, both fiction and nonfiction.", "",
         "Page headings in each Markdown file link to PDF images. Printed numbers and PDF positions can differ.",
-        f"[How to submit an edition or suggest a correction]({GUIDE})", "", "## Texts", "",
+        f"[How to submit an edition or suggest a correction]({GUIDE})",
+        f"[Community notes index (JSON)]({LIVE}notes.json) · [Contribute a note]({GUIDE}#community-notes)",
+        "Notes are separate reader contributions. The passage and body fields contain Markdown.",
+        "", "## Texts", "",
         f"- [Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829)]({CORIOLIS}paper.md) "
         "English translation by Samantha White and Rheon (ChatGPT).",
     ]
+
+    def notes_link(meta):
+        if not meta or not meta.get("community"):
+            return ""
+        summary = annotations.publish(meta, meta["annotated_pages"], out, LIVE, GUIDE,
+                                      CORIOLIS if meta is translation else None)
+        summaries.append(summary)
+        locations.append(summary["url"])
+        texts.append(f'  - [Community notes]({summary["url"]}) · [JSON]({summary["notes_url"]})')
+        return f'<a href="notes/{meta["slug"]}/">Community notes ({summary["count"]})</a>'
+
+    translation_link = notes_link(translation)
     for m in sorted(books, key=lambda b: (b["year"], b["slug"])):
         slug, title, author = m["slug"], escape(m["title"]), escape(m["author"])
         status = f'{m["status"].capitalize()} {m["kind"]}'
@@ -182,6 +222,8 @@ def catalog(books, out):
         detail = escape(m.get("description") or m["printing"])
         if m["status"] == "working":
             detail += " Human proofreading is pending."
+        texts.append(f'- [{m["author"]}, {m["title"]} ({m["year"]})]({LIVE}{url}paper.md) '
+                     f'{status} · {m["printing"]}. [Reader]({LIVE}{url}) · [Metadata]({LIVE}{url}metadata.yaml)')
         entries.append(f'''      <article class="entry">
         <a href="{url}" tabindex="-1" aria-hidden="true"><img src="{url}cover.jpg" alt=""></a>
         <div>
@@ -193,12 +235,13 @@ def catalog(books, out):
             <a href="{url}">Read book →</a>
             <a href="{url}paper.md">Markdown</a>
             <a href="{pdf}">Full scan</a>
+            {notes_link(m)}
           </nav>
         </div>
       </article>''')
-        texts.append(f'- [{m["author"]}, {m["title"]} ({m["year"]})]({LIVE}{url}paper.md) '
-                     f'{status} · {m["printing"]}. [Reader]({LIVE}{url}) · [Metadata]({LIVE}{url}metadata.yaml)')
+    annotations.write_json(out / "notes.json", {"guide": GUIDE + "#community-notes", "editions": summaries})
     template = (ROOT / "catalog.html").read_text(encoding="utf-8")
+    template = template.replace("<!--CORIOLIS_NOTES-->", translation_link)
     (out / "index.html").write_text(template.replace("<!--BOOKS-->", "\n".join(entries)), encoding="utf-8")
     (out / "llms.txt").write_text("\n".join(texts) + "\n", encoding="utf-8")
     (out / "sitemap.xml").write_text(
@@ -210,7 +253,7 @@ def catalog(books, out):
     shutil.copyfile(ROOT / "_headers", out / "_headers")
     assets = out / "assets"
     assets.mkdir()
-    for name in ("editions.css", "theme-init.js", "reader.css", "reader.js", "coriolis.jpg"):
+    for name in ("editions.css", "theme-init.js", "reader.css", "reader.js", "notes.css", "coriolis.jpg"):
         shutil.copyfile(ROOT / "assets" / name, assets / name)
     for name in ("theme.css", "theme.js"):
         shutil.copyfile(ROOT.parent / "assets" / name, assets / name)
@@ -226,7 +269,13 @@ def build(check=False):
                     books.append(edition(work, None if check else out))
                 except Exception as err:
                     raise ValueError(f"{work.name}: {err}") from err
-        catalog(books, out)
+        folder = ROOT / "notes"
+        if folder.exists():
+            require(not folder.is_symlink(), "Use a regular notes directory")
+            slugs = {m["slug"] for m in books} | {CORIOLIS_SLUG}
+            for sub in folder.iterdir():
+                require(sub.is_dir() and sub.name in slugs, f"Unknown notes directory: {sub.name}")
+        catalog(books, out, coriolis())
         if not check:
             for file in out.rglob("*"):
                 require(file.stat().st_size <= MAX_ASSET, f"Asset over 25 MiB: {file.name}")

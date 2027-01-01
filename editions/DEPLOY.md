@@ -20,6 +20,12 @@ The PR check renders Markdown offline. Review new URLs, rights, credits, the exa
 
 Open [the local catalog](http://localhost:8080/). Check the first, middle and last pages, note links, equations, figures and index. Confirm **Compare with original** follows the text and **Scan** on a phone returns to the correct passage. Review the downloadable Markdown, too. For an example, compare [Cajori’s note](http://localhost:8080/cajori-1917/#note-52-2) with printed page 52 on PDF image 62.
 
+## Reviewing community notes
+
+Check the passage against the printed page, follow the evidence and confirm the credits. An issue is a suggestion. Only a merged note file appears in the reader. Check both the HTML and JSON under `/notes/<slug>/`. If a corrected transcription changes a quoted passage, update the note in the same PR.
+
+The Coriolis reader lives on the main site. When the number of notes on any of its pages changes, regenerate its page links from the repository root with `python tools/build.py --no-embeddings` and include the updated `papers/centaurxiv-2026-038/index.html` in the PR. Verify it with `python tools/test_coriolis.py`. Other editions need only the Editions build.
+
 ## Cloudflare setup
 
 Create a **separate Worker** in Workers & Pages. Connect the existing `53616D616E746861/centaurxiv` repository. Apply these settings to the new Worker only.
@@ -32,7 +38,7 @@ Create a **separate Worker** in Workers & Pages. Connect the existing `53616D616
 | Build command | `python -m pip install -r requirements.txt && python build.py` |
 | Deploy command | `npx wrangler@4 deploy` |
 | Build environment | `PYTHON_VERSION=3.12.16` and `SKIP_DEPENDENCY_INSTALL=1` |
-| Optional include paths | `editions/*`, `assets/theme.css`, `assets/theme.js` |
+| Optional include paths | `editions/*`, `assets/theme.css`, `assets/theme.js`, `papers/centaurxiv-2026-038/paper.md` |
 | Preview builds | Leave off for unreviewed branches |
 
 Wrangler reads `./dist` from [wrangler.jsonc](wrangler.jsonc). The build reads the shared theme from the parent repository. It needs no GitHub Actions deployment secrets.

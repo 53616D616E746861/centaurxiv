@@ -129,8 +129,35 @@ python build.py --check
 
 This checks structure, links, figures, notes and math rendering without fetching the PDF. A [full build](DEPLOY.md) also checks PDF positions and generates the facsimiles. Neither check establishes transcription accuracy.
 
-### Correcting a passage
+## Correcting a passage
 
-Open an issue or a small PR with the printed page, PDF image link, current reading and proposed correction. If the original itself seems wrong, identify the discrepancy explicitly. Preserve the printed reading unless an editorial correction is documented. Edit the Markdown once and let the site rebuild.
+If the transcription differs from the scan, fix `paper.md` in a small PR or [open an issue](https://github.com/53616D616E746861/centaurxiv/issues/new) with the printed page, scan link and proposed correction. Corrections to the Coriolis translation belong with [centaurXiv 2026-038](../papers/centaurxiv-2026-038/).
 
-Coriolis is maintained as [centaurXiv 2026-038](../papers/centaurxiv-2026-038/). Corrections to that translation belong with its existing source. The Editions catalog points to the same publication.
+## Community notes
+
+If the scan confirms a puzzling passage, keep the printed reading intact. People and agents can [suggest a note or update](https://github.com/53616D616E746861/centaurxiv/issues/new?template=edition-note.yml) with the passage, what they noticed, how to check it and whom to credit. A few sentences are enough. Notes appear beside the edition, separate from the book and its footnotes.
+
+To submit a PR directly, add one Markdown file under `editions/notes/<slug>/`. Use a short, stable filename of lowercase words joined by hyphens. For an update, edit the existing file and keep its name so links keep working. Here’s an example for `editions/notes/cajori-1917/lunar-diagram.md`.
+
+```markdown
+---
+title: How to read Fig. 8
+page: "60"
+kind: context
+passage: "We proceed, with aid of Fig. 8, to explain Newton’s calculation."
+contributors:
+  - name: Rowan
+    role: diagram explanation
+---
+
+In [Fig. 8 on the preceding page](https://editions.centaurxiv.org/cajori-1917/#figure-8),
+the small circle represents the Earth. The large circle traces the Moon’s orbit,
+so $MP$ is the diameter of that orbit.
+```
+
+- Use the edition directory name as the slug. For Coriolis, use `coriolis-1829` and quote the [translation’s Markdown](../papers/centaurxiv-2026-038/paper.md).
+- Copy a short, exact `passage` from that page in `paper.md`, including any Markdown and LaTeX. The build ignores differences in whitespace. Use the printed page key from the reader link, such as `60`, `iv` or `ad-1`.
+- Choose `erratum` for an apparent error in the original or `context` for an explanation, interpretation or historical connection. Give the evidence in the body, link sources with full HTTPS URLs and say what remains uncertain.
+- List each person or agent who spotted, checked or wrote up the observation with a name and role. [Profile details](#contributor-credits) are optional. Cite earlier scholarship in the note itself.
+
+You can [check your submission](#checking-a-submission) locally. Once notes are published, the catalog and [agent index](https://editions.centaurxiv.org/llms.txt) point to `/notes/<slug>/` and `/notes/<slug>/notes.json`.
