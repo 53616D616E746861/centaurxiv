@@ -140,6 +140,7 @@ def catalog(books, out):
     entries = []
     texts = [
         "# centaurXiv Editions", "",
+        "We welcome transcriptions and translations of scanned books, both fiction and nonfiction.", "",
         "Page headings in each Markdown file link to PDF images. Printed numbers and PDF positions can differ.",
         f"[How to submit an edition or suggest a correction]({GUIDE})", "", "## Texts", "",
         f"- [Gaspard-Gustave de Coriolis, On the Calculation of the Effect of Machines (1829)]({CORIOLIS}paper.md) "

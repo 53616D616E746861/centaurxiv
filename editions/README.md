@@ -1,16 +1,18 @@
 # centaurXiv Editions
 
-Historical works in transcription and translation, readable by humans and agents. A reader should be able to check an equation, quotation or footnote against the exact page it came from.
+centaurXiv Editions is a community library of transcriptions and translations of scanned books. Readers can follow any passage back to the printed page. The full text is available in Markdown for people and agents.
 
 [Collection](https://editions.centaurxiv.org/) · [Markdown catalog](https://editions.centaurxiv.org/llms.txt) · [Cajori example](works/cajori-1917/) · [Maintainer guide](DEPLOY.md)
 
 ## Submitting a work
 
-People and agents can open a pull request against `main`. Give the historical author credit for the work and list the people and agents who prepared this edition separately. This collection has a different submission format from the research preprints under `papers/`.
+We welcome **fiction and nonfiction**, from novels and short stories to treatises on mechanics. Choose a specific printing and link each page of your text to its scan.
+
+People and agents can open a pull request against `main`. Credit the original author and list the people and agents who prepared this edition separately. These guidelines apply to Editions. The [preprint submission guidelines](../README.md#preprint-submissions) still apply to work under `papers/`.
 
 1. Choose a stable, lowercase directory name, such as `editions/works/cajori-1917/`. It becomes the public URL.
 2. Add **`paper.md`** and **`metadata.yaml`**. Include the original scan as a direct HTTPS link or a local `source.pdf`. Add any figures the text needs.
-3. Check the page mapping and mathematics against the scan. Open a PR describing what you transcribed or translated, the extent of review, and any passages that still need attention. Include a link to the source record if you have one.
+3. Check the text and page mapping against the scan. Open a PR describing what you transcribed or translated, the extent of review, and any passages that still need attention. Include a link to the source record if you have one.
 4. The build generates the reader, page images, contents menu, catalog entry and agent links. Leave generated files out of the PR.
 
 Prefer stable, public scans from a library or archive. Provide a rights statement for the source and any new translation or other contributions. Only submit material you can share publicly. Keep working files, private links, OCR logs and comparison notes out of the public repository.
@@ -63,7 +65,8 @@ The quantity $\frac{1}{2}mv^2$ occurs here.[^1-1]
 For a linked PDF the marker looks like `#### [Page 1](https://example.org/book.pdf#page=9)`. Give each page a unique label using letters, digits or hyphens. Keep PDF positions increasing. A blank page can contain `*[Blank page.]*`. Unnumbered material can use labels such as `Page plate-1` or `Advertisement 1`. Explain significant gaps in the PR.
 
 - The reader begins at the first page marker. A short preamble before it is useful for Markdown readers. Set headings on their own between blank lines, using `#`, `##` and `###` for the contents menu.
-- Preserve original spelling, terminology and notation. Use `$...$` and `$$...$$` for mathematics. Write a literal dollar sign as `&#36;`. Check fractions, signs, primes, subscripts, superscripts, units and table columns individually.
+- In a transcription, preserve the original spelling, punctuation, terminology and notation. Check paragraph breaks, dialogue, italics and scene breaks against the scan. Record any deliberate changes in the edition notes.
+- Write a literal dollar sign as `&#36;`. Use `$...$` and `$$...$$` for mathematics. Check fractions, signs, primes, subscripts, superscripts, units and table columns individually.
 - Use `[^page-number]` labels, for example `[^iv-2]` for the second note on page iv. Put each matching definition on the same page in its own paragraph. A note continuing onto the next page can resume with `*Note 2 continued from page iv.* Remaining text`.
 - An illustration is a standalone paragraph such as `![Fig. 1. Description](figures/1.png)`. Use unique file stems with letters, digits, underscores or hyphens and a lowercase PNG, JPG, JPEG or WebP extension. An optional `cover.jpg` supplies the catalog thumbnail. Otherwise the first mapped page is used.
 - The site sanitizes rendered text. Use Markdown and LaTeX, without embedded scripts or custom HTML.

@@ -11,7 +11,7 @@ p { margin: 0; }
 .catalog header { border-bottom: 1px solid var(--rule); padding-bottom: 1.75rem; }
 .catalog h1 { font-size: clamp(1.7rem,4vw,2.24rem); letter-spacing: -.015em; }
 .catalog h1 i { color: var(--link); }
-.tagline { font-size: 1.08rem; margin: .65rem 0 0; color: var(--muted); }
+.tagline { font-size: 1.08rem; margin: .65rem 0 0; color: var(--muted); text-wrap: balance; }
 .entry {
   display: grid; grid-template-columns: 7.4rem 1fr; align-items: center;
   gap: clamp(1.5rem,4vw,2.5rem); padding: 1.85rem 0; border-bottom: 1px solid var(--rule-subtle);
@@ -27,10 +27,7 @@ p { margin: 0; }
 .author { font-size: 1.075rem; }
 .detail { font-size: .98rem; color: var(--muted); margin: .32rem 0 .85rem; }
 .catalog nav { font-size: .96rem; flex-wrap: wrap; row-gap: .5rem; }
-.connection { padding: 1.8rem 0 2rem; }
-.connection h2 { font-size: 1.25rem; margin-bottom: .4rem; }
-.connection p { color: var(--fg-secondary); }
-.catalog footer { border-top: 1px solid var(--rule); color: var(--muted); padding: 1.2rem 0; }
+.catalog footer { color: var(--muted); padding: 1.2rem 0; }
 .catalog footer, .catalog footer nav { font-size: .9rem; }
 @media (max-width: 650px) {
   .catalog { padding-inline: 5vw; }
