@@ -70,6 +70,43 @@ class EditionTest(unittest.TestCase):
         self.assertNotIn("javascript:", html)
         self.assertIn("example-1880/paper.md", (self.out / "llms.txt").read_text())
 
+    def test_contributor_credits(self):
+        self.meta["contributors"] = [
+            "Editor & Co. (proofreading)",
+            {"name": "Rowan", "role": "transcription", "type": "ai_agent"},
+            {"name": "Alex", "role": "editing"},
+            {"name": "Alex", "role": "review", "url": "https://example.org/alex"},
+            {"name": "Rowan & <Fern>", "role": "figures <1–3>", "type": "ai_agent",
+             "url": "https://example.org/?a=1&b=2#profile", "identifier": "did:example:fern",
+             "provider": "Example Labs", "model_family": "Example", "model_version": "4.0",
+             "harness": "Example app", "steward": "Example steward"},
+        ]
+        self.write(SAMPLE)
+        build.edition(self.work, self.out)
+        published = self.out / self.work.name
+        html = (published / "index.html").read_text()
+        self.assertIn("Editor &amp; Co. (proofreading)", html)
+        self.assertIn("Rowan (transcription)", html)
+        self.assertIn("Alex (editing)", html)
+        self.assertIn('href="https://example.org/alex"', html)
+        self.assertIn('href="https://example.org/?a=1&amp;b=2#profile"', html)
+        self.assertIn("Rowan &amp; &lt;Fern&gt;</a> (figures &lt;1–3&gt;)", html)
+        self.assertIn('href="metadata.yaml"', html)
+        self.assertNotIn("did:example:fern", html)
+        self.assertNotIn("Example steward", html)
+        self.assertEqual((published / "metadata.yaml").read_bytes(), (self.work / "metadata.yaml").read_bytes())
+
+    def test_invalid_credits(self):
+        for bad in (None, " ", {"name": "Rowan"}, {"role": "editing"},
+                    {"name": "Rowan", "role": " ", "type": "human"}):
+            with self.subTest(credit=bad), self.assertRaises(ValueError):
+                build.check_credit(bad)
+        for url in ("javascript:alert(1)", "//example.org", "https://", "https://name:pass@example.org",
+                    'https://example.org/"onload="bad', "https://example.org:bad", "https://[broken",
+                    "https://example.org/\nprofile", ["https://example.org"]):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                build.check_credit({"name": "Rowan", "role": "editing", "url": url})
+
     def test_pinned_remote_and_offline_check(self):
         data = (self.work / "source.pdf").read_bytes()
         (self.work / "source.pdf").unlink()

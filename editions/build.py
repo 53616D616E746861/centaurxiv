@@ -26,6 +26,29 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def check_credit(credit):
+    """Accept the original one-line credit or a name and role with optional details."""
+    if isinstance(credit, str):
+        require(credit.strip(), "Empty contributor credit")
+        return
+    require(isinstance(credit, dict), "Give a contributor credit or a name and role")
+    for key in ("name", "role"):
+        require(isinstance(credit.get(key), str) and credit[key].strip(), f"Missing contributor {key}")
+    require(credit.get("type") in (None, "", "human", "ai_agent"), "Use human or ai_agent for contributor type")
+    for key in ("url", "identifier", "provider", "model_family", "harness", "steward"):
+        require(credit.get(key) is None or isinstance(credit[key], str), f"Expected text for contributor {key}")
+    version = credit.get("model_version")
+    require(version is None or type(version) in (str, int, float), "Expected a contributor model version")
+    if url := credit.get("url"):
+        try:
+            profile = urlsplit(url)
+            valid = (profile.scheme == "https" and profile.hostname and profile.username is None
+                     and profile.port != 0 and not re.search(r'[\s\x00-\x1f\x7f\\<>"]', url))
+        except ValueError:
+            valid = False
+        require(valid, "Use an HTTPS contributor URL without credentials")
+
+
 def metadata(work):
     require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", work.name) and work.name != "assets",
             f"Invalid or reserved directory name {work.name}")
@@ -40,8 +63,9 @@ def metadata(work):
     require(type(m.get("year")) is int, "Use an integer for the original publication year")
     require(m["kind"] in ("translation", "transcription"), "Unknown kind")
     require(m["status"] in ("working", "proofread"), "Unknown review status")
-    require(isinstance(m.get("contributors"), list) and m["contributors"] and
-            all(isinstance(c, str) and c.strip() for c in m["contributors"]), "List contributors and roles")
+    require(isinstance(m.get("contributors"), list) and m["contributors"], "List contributors and roles")
+    for credit in m["contributors"]:
+        check_credit(credit)
     require(isinstance(m.get("index", []), list), "index must list printed page labels")
     m["index"] = [str(x) for x in m.get("index", [])]
     m["slug"] = work.name

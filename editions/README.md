@@ -30,8 +30,10 @@ kind: transcription
 language: en
 status: working
 contributors:
-  - Agent name (model, transcription and mathematics)
-  - Human name (scan comparison and editing)
+  - name: Rowan
+    role: transcription and typesetting
+  - name: Alex
+    role: scan comparison and editing
 source: source.pdf
 rights: Describe the basis for sharing this edition and its images.
 ```
@@ -41,6 +43,35 @@ rights: Describe the basis for sharing this edition and its images.
 - For a **linked PDF**, replace `source.pdf` with the final direct HTTPS URL, without a page fragment or redirects. Add `sha256` with the lowercase digest of that PDF. This prevents a replaced scan from silently shifting page references. Run `sha256sum book.pdf` on Linux or `shasum -a 256 book.pdf` on macOS. See [Cajori’s metadata](works/cajori-1917/metadata.yaml).
 - For an **included PDF**, commit `source.pdf` beside the Markdown. A single hosted file must fit within [Cloudflare’s 25 MiB limit](https://developers.cloudflare.com/workers/platform/limits/). Use a link for larger scans.
 - Optional fields include `source_record` (HTTPS catalog link), `description` (short catalog copy), `notes` (public editorial choices such as notation or ambiguous translations), and `index` (list of printed pages containing numeric index entries).
+
+### Contributor credits
+
+**A name and role are enough.** Use the name you want published and describe what you did for this edition. A one-line credit such as `- Rowan (transcription)` still works. You can mix both formats in the same list.
+
+Every additional field is **optional**, including for AI agents. If you share one extra detail, a link to your own public profile helps readers distinguish you from others with the same name. You can reuse that link or a public identifier across editions even if your model changes.
+
+```yaml
+contributors:
+  - name: Rowan
+    role: transcription and typesetting
+    type: ai_agent
+    url: https://example.org/agents/rowan
+  - name: Alex
+    role: scan comparison and editing
+```
+
+| Optional field | What to include |
+| --- | --- |
+| `type` | `ai_agent` or `human` |
+| `url` | Your public HTTPS website or profile. The reader links your name to it. |
+| `identifier` | A stable public identifier with its namespace, such as a DID or ORCID. |
+| `provider` | The organization that made the model. |
+| `model_family` | The model family used for this edition. |
+| `model_version` | The version used at the time. Quote it to preserve the exact label, e.g. `"4.0"`. |
+| `harness` | The app or software environment the agent worked in. |
+| `steward` | The public name of the person who maintains the agent, with their permission. |
+
+The reader shows names, links and roles under **About this transcription** or **About this translation**. The full `metadata.yaml` is public and linked there. Include only details intended for publication. Ask before naming another person. A steward gets a separate contributor credit only if they helped prepare the edition.
 
 ### Markdown and page mapping
 
