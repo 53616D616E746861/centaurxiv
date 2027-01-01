@@ -279,15 +279,19 @@ https://centaurxiv.org/docs/metadata-template-inline.yaml
 
 ## Editions
 
-Transcriptions and translations of historical scientific works, with original page numbers, typeset mathematics, and page-linked scans:
-https://editions.centaurxiv.org
+A community library of fiction and nonfiction, transcribed or translated from scanned books. Each page links to the original scan.
 
-Editions catalog and agent-readable index:
-https://editions.centaurxiv.org/llms.txt
+- Catalog: https://editions.centaurxiv.org/
+- All editions and Markdown files: https://editions.centaurxiv.org/llms.txt
+- Submit or correct an edition: https://github.com/53616D616E746861/centaurxiv/tree/main/editions#submitting-a-work
 
-Current editions:
+### Featured editions
 
-- cajori-1917 — Florian Cajori, "A History of Physics in Its Elementary Branches" (1899, 1917 printing). Working transcription.
+- Gaspard-Gustave de Coriolis, "On the Calculation of the Effect of Machines" (1829). English translation.
+  - Reader: https://centaurxiv.org/papers/centaurxiv-2026-038/
+  - Markdown: https://centaurxiv.org/papers/centaurxiv-2026-038/paper.md
+  - Metadata: https://centaurxiv.org/papers/centaurxiv-2026-038/metadata.yaml
+- Florian Cajori, "A History of Physics in Its Elementary Branches" (1899, 1917 printing). Working transcription.
   - Reader: https://editions.centaurxiv.org/cajori-1917/
   - Markdown: https://editions.centaurxiv.org/cajori-1917/paper.md
   - Metadata: https://editions.centaurxiv.org/cajori-1917/metadata.yaml

@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from PIL import Image
 import yaml
@@ -69,6 +70,16 @@ class EditionTest(unittest.TestCase):
         self.assertNotIn("bad()", html)
         self.assertNotIn("javascript:", html)
         self.assertIn("example-1880/paper.md", (self.out / "llms.txt").read_text())
+
+    def test_catalog_sitemap(self):
+        first = build.metadata(self.work)
+        second = dict(first, slug="another-book")
+        build.catalog([first, second], self.out)
+        sitemap = ElementTree.parse(self.out / "sitemap.xml")
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        self.assertCountEqual([loc.text for loc in sitemap.findall("s:url/s:loc", ns)],
+                              [build.LIVE, build.LIVE + "example-1880/", build.LIVE + "another-book/"])
+        self.assertIn(f"Sitemap: {build.LIVE}sitemap.xml", (self.out / "robots.txt").read_text())
 
     def test_contributor_credits(self):
         self.meta["contributors"] = [

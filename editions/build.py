@@ -163,6 +163,8 @@ def edition(work, out=None):
 
 def catalog(books, out):
     entries = []
+    # Coriolis has its canonical reader and sitemap entry on the main site.
+    locations = [LIVE]
     texts = [
         "# centaurXiv Editions", "",
         "We welcome transcriptions and translations of scanned books, both fiction and nonfiction.", "",
@@ -175,6 +177,7 @@ def catalog(books, out):
         slug, title, author = m["slug"], escape(m["title"]), escape(m["author"])
         status = f'{m["status"].capitalize()} {m["kind"]}'
         url = slug + "/"
+        locations.append(LIVE + url)
         pdf = url + "source.pdf" if m["source"] == "source.pdf" else escape(m["source"])
         detail = escape(m.get("description") or m["printing"])
         if m["status"] == "working":
@@ -198,6 +201,12 @@ def catalog(books, out):
     template = (ROOT / "catalog.html").read_text(encoding="utf-8")
     (out / "index.html").write_text(template.replace("<!--BOOKS-->", "\n".join(entries)), encoding="utf-8")
     (out / "llms.txt").write_text("\n".join(texts) + "\n", encoding="utf-8")
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{escape(loc)}</loc></url>\n" for loc in locations)
+        + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"Sitemap: {LIVE}sitemap.xml\n", encoding="utf-8")
     shutil.copyfile(ROOT / "_headers", out / "_headers")
     assets = out / "assets"
     assets.mkdir()

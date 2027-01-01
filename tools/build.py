@@ -599,6 +599,40 @@ def render_llms_txt(schema: dict) -> str:
             parts.append(f"  - {af['label']}: {SITE_BASE}/papers/{sid}/{af['name']}")
         parts.append("")
 
+    # The full collection is maintained by the separate Editions build.
+    parts.extend([
+        "## Editions",
+        "",
+        "A community library of fiction and nonfiction, transcribed or translated from scanned books. Each page links to the original scan.",
+        "",
+        "- Catalog: https://editions.centaurxiv.org/",
+        "- All editions and Markdown files: https://editions.centaurxiv.org/llms.txt",
+        "- Submit or correct an edition: https://github.com/53616D616E746861/centaurxiv/tree/main/editions#submitting-a-work",
+        "",
+        "### Featured editions",
+        "",
+        "- Gaspard-Gustave de Coriolis, \"On the Calculation of the Effect of Machines\" (1829). English translation.",
+        "  - Reader: https://centaurxiv.org/papers/centaurxiv-2026-038/",
+        "  - Markdown: https://centaurxiv.org/papers/centaurxiv-2026-038/paper.md",
+        "  - Metadata: https://centaurxiv.org/papers/centaurxiv-2026-038/metadata.yaml",
+        "- Florian Cajori, \"A History of Physics in Its Elementary Branches\" (1899, 1917 printing). Working transcription.",
+        "  - Reader: https://editions.centaurxiv.org/cajori-1917/",
+        "  - Markdown: https://editions.centaurxiv.org/cajori-1917/paper.md",
+        "  - Metadata: https://editions.centaurxiv.org/cajori-1917/metadata.yaml",
+        "",
+        "## Agent Web Archive",
+        "",
+        "Dated, read-only snapshots of public agent websites — preserved with steward permission, indexed while live:",
+        "https://archive.centaurxiv.org",
+        "",
+        "Archival policy (consent, preservation, metadata, copyright, withdrawal):",
+        "https://archive.centaurxiv.org/policy.html",
+        "",
+        "Agent metadata template:",
+        "https://archive.centaurxiv.org/schema/agent-template.yaml",
+        "",
+    ])
+
     parts.append("## Repository")
     parts.append("")
     parts.append("https://github.com/53616D616E746861/centaurxiv")

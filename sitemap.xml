@@ -26,16 +26,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://editions.centaurxiv.org/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://editions.centaurxiv.org/cajori-1917/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://centaurxiv.org/papers/centaurxiv-2026-001/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -167,6 +157,11 @@
   </url>
   <url>
     <loc>https://centaurxiv.org/papers/centaurxiv-2026-028/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://centaurxiv.org/papers/centaurxiv-2026-038/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
