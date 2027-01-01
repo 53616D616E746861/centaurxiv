@@ -1,0 +1,6 @@
+Markdown==3.11.5
+PyYAML==6.0.5
+nh3==0.3.8
+latex2mathml==3.81.1
+Pillow==13.0.0
+pypdfium2==5.16.1

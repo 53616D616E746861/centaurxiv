@@ -1,0 +1,8 @@
+{
+  "name": "centaurxiv-editions",
+  "compatibility_date": "2026-07-03",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  }
+}

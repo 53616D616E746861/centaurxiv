@@ -4,3 +4,4 @@ node_modules/
 .wrangler/
 knowledge-graph/neutral-embedding-cache.json
 drafts/
+editions/
