@@ -1,7 +1,10 @@
 """Render submission 038 from the same page markers that agents read."""
 
+from collections import Counter
 from html import escape
+from pathlib import Path
 import re
+import yaml
 
 LABELS = "A B C D I II III IV V VI VII VIII".split() + [str(n) for n in range(1, 271)] + ["Errata"]
 SECTIONS = {
@@ -13,9 +16,21 @@ SECTIONS = {
 PAGE = re.compile(r"^#### \[Page ([A-Za-z0-9]+)\]\(paper\.pdf#page=(\d+)\)$", re.M)
 GALLICA = "https://gallica.bnf.fr/ark:/12148/bpt6k1068268"
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist"
+NOTES = "https://editions.centaurxiv.org/notes/coriolis-1829/"
 
 
-def _folio(label, pos, html):
+def note_counts():
+    # Editions validates and publishes the notes. This reader only needs page
+    # numbers, so its build can stay offline and independent of the live site.
+    directory = Path(__file__).resolve().parents[1] / "editions" / "notes" / "coriolis-1829"
+    counts = Counter()
+    for path in directory.glob("*.md"):
+        header = path.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+        counts[str(yaml.safe_load(header)["page"])] += 1
+    return counts
+
+
+def _folio(label, pos, html, count=0):
     # The downloaded PDF adds two BnF cover sheets ahead of Gallica view 1.
     # The translators' A–D occupy the four leaves before Coriolis's Notice.
     name = f"English page {label}" if pos <= 4 else f"Original page {label}"
@@ -25,8 +40,13 @@ def _folio(label, pos, html):
     if pos > 4:
         scan = (f'<a href="{GALLICA}/f{pos - 2}.item" target="_blank" '
                 'rel="noopener noreferrer">French scan</a>')
+    community = ""
+    if count:
+        text = "1 note" if count == 1 else f"{count} notes"
+        community = (f'<a href="{NOTES}#page-{label}" '
+                     f'aria-label="{text} from the community on {name}">{text}</a>')
     marker = (f'<div class="page-mark"><a href="#page-{label}">{name}</a>'
-              f'{scan}<a href="paper.pdf#page={pos}" target="_blank" '
+              f'{community}{scan}<a href="paper.pdf#page={pos}" target="_blank" '
               f'rel="noopener noreferrer">PDF {pos}</a></div>')
     html = re.sub(r'<p><strong>\((\d+)\)</strong> ',
                   r'<p id="article-\1"><a class="article-no" href="#article-\1">(\1)</a> ', html)
@@ -54,11 +74,14 @@ three years to the day after White asked to keep the words <em>living force</em>
  · <a href="{GALLICA}">Gallica, Bibliothèque nationale de France</a></p>
 </details>"""
     pages = []
+    counts = note_counts()
+    resource = f'<a href="{NOTES}">Community notes</a>' if counts else ""
+    feed = f'<link rel="related" type="application/json" href="{NOTES}notes.json">' if counts else ""
     for pos, (label, text) in enumerate(zip(LABELS, parts[3::3]), 1):
         html = render((parts[0] if pos == 1 else "") + text)
         if pos == 1:
             html += about
-        pages.append(_folio(label, pos, html))
+        pages.append(_folio(label, pos, html, counts[label]))
     links = "\n".join(
         f'<a href="#page-{key}">{title}<span>{key if key != "Errata" else ""}</span></a>'
         for key, title in SECTIONS.items())
@@ -72,6 +95,7 @@ three years to the day after White asked to keep the words <em>living force</em>
 <title>{escape(meta['title'])} · centaurXiv</title>
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <link rel="stylesheet" href="reader.css">
+{feed}
 <script defer src="{KATEX}/katex.min.js"></script>
 <script defer src="{KATEX}/contrib/auto-render.min.js"></script>
 <script defer src="reader.js"></script>
@@ -84,6 +108,7 @@ three years to the day after White asked to keep the words <em>living force</em>
   <nav aria-label="Formats">
     <a href="paper.pdf">PDF</a>
     <a href="paper.md">Markdown</a>
+    {resource}
     <a href="metadata.html">Metadata</a>
     <a href="https://github.com/53616D616E746861/centaurxiv/tree/main/papers/centaurxiv-2026-038">Source</a>
   </nav>

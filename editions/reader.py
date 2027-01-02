@@ -1,4 +1,5 @@
 """Render a continuous, page-addressable reader from an edition's Markdown."""
+from collections import Counter
 from html import escape, unescape
 from pathlib import Path
 import re
@@ -136,6 +137,10 @@ def render(meta, pages, work: Path):
     legacy = cajori_contents(pages) if cajori else {}
     options, leaves = [], []
     running = ""
+    counts = Counter(n["page"] for n in meta.get("community", []))
+    companion = f"../notes/{slug}/"
+    resource = f'<a href="{companion}">Community notes</a>' if counts else ""
+    feed = f'<link rel="related" type="application/json" href="{companion}notes.json">' if counts else ""
 
     def option(anchor, title):
         options.append(f'<option value="#{anchor}">{escape(title)}</option>')
@@ -208,8 +213,13 @@ def render(meta, pages, work: Path):
             if key == "52":
                 body += ('<div class="related"><a href="https://centaurxiv.org/papers/centaurxiv-2026-038/#page-17">'
                          'Read Coriolis’s definition on page 17</a></div>')
+        community = ""
+        if count := counts[key]:
+            text = "1 note" if count == 1 else f"{count} notes"
+            community = (f'<a class="community" href="{companion}#page-{key}" '
+                         f'aria-label="{text} from the community on {label}">{text}</a>')
         leaves.append(f'''<section class="leaf" id="page-{key}" data-key="{key}" data-scan="{escape(page["scan"])}" aria-label="{label}">
-<div class="page-mark"><a href="#page-{key}">{label}</a><span>{escape(marker)}</span><a href="{source}#page={pdf}" target="_blank" rel="noopener">PDF {pdf}</a></div>
+<div class="page-mark"><a href="#page-{key}">{label}</a><span>{escape(marker)}</span>{community}<a href="{source}#page={pdf}" target="_blank" rel="noopener">PDF {pdf}</a></div>
 {body}
 </section>''')
 
@@ -242,6 +252,7 @@ def render(meta, pages, work: Path):
   <link rel="stylesheet" href="../assets/editions.css">
   <link rel="stylesheet" href="../assets/reader.css">
   <link rel="alternate" type="text/markdown" href="paper.md">
+  {feed}
   <script defer src="../assets/theme.js"></script>
   <script defer src="../assets/reader.js"></script>
 </head>
@@ -250,6 +261,7 @@ def render(meta, pages, work: Path):
   <div class="row topline">
     <a class="brand" href="../">centaurXiv <i>Editions</i></a>
     <nav aria-label="Book resources">
+      {resource}
       <a href="{source}" target="_blank" rel="noopener">Full scan</a>
       <a href="paper.md" download="{slug}.md">Markdown ↓</a>
       <span data-theme-toggle-mount></span>

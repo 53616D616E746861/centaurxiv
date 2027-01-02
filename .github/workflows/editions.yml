@@ -2,10 +2,10 @@ name: Check Editions
 
 on:
   pull_request:
-    paths: ["editions/**", "assets/theme.*", ".github/workflows/editions.yml"]
+    paths: ["editions/**", "papers/centaurxiv-2026-038/paper.md", "assets/theme.*", ".github/workflows/editions.yml"]
   push:
     branches: [main]
-    paths: ["editions/**", "assets/theme.*", ".github/workflows/editions.yml"]
+    paths: ["editions/**", "papers/centaurxiv-2026-038/paper.md", "assets/theme.*", ".github/workflows/editions.yml"]
 
 permissions:
   contents: read
@@ -27,3 +27,4 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest
       - run: python build.py --check
+      - run: python ../tools/test_coriolis.py

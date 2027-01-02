@@ -11,7 +11,7 @@ header, footer, .sticky, .page-mark, .kicker, .related, .ct, .plate, .viewer { f
 .topline { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
 .brand { font: 1.42rem Georgia, serif; color: var(--fg); }
 .brand i { color: var(--link); }
-.topline nav { display: flex; align-items: center; gap: 1.25rem; }
+.topline nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
 header h1 { margin: 1.6rem 0 .55rem; font: clamp(1.65rem, 4vw, 2.35rem)/1.14 Georgia, serif; color: var(--fg); letter-spacing: -.02em; text-wrap: balance; }
 header p { margin: .4rem 0 1.5rem; }
 footer { padding-block: 1.5rem 3.5rem; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
@@ -44,7 +44,8 @@ button:enabled:hover, input:focus, select:hover { border-color: var(--link); col
 }
 .page-mark a { flex: none; }
 .page-mark a:first-child { font-weight: 600; color: var(--fg); }
-.page-mark a:last-child { margin-left: auto; }
+.page-mark span { min-width: 0; }
+.page-mark a.community, .page-mark span + a:last-child { margin-left: auto; }
 .leaf:target > .page-mark { border-color: var(--link); }
 .leaf:target > .page-mark a:first-child, .page-mark a:hover { color: var(--link); }
 .leaf:focus { outline: none; }
@@ -121,7 +122,7 @@ body:has(.viewer[open]) { overflow: hidden; }
   .leaf:first-child { margin-top: 1.4rem; }
 }
 @media (max-width: 33rem) {
-  .topline nav { width: 100%; font-size: .84rem; }
+  .topline nav { width: 100%; gap: .5rem .8rem; font-size: .84rem; }
   [data-theme-toggle-mount] { margin-left: auto; }
   #jump label { font-size: 0; gap: 0; }
   #jump input { width: 2.98rem; }
@@ -140,7 +141,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 @media print {
   .book { --measure: 100% !important; --gutter: 0px; --bg: white; --fg: black; --muted: #333; --link: black; overflow: visible !important; }
-  .sticky, .topline, footer, .related, .plate, .viewer, .page-mark a:last-child { display: none !important; }
+  .sticky, .topline, footer, .related, .plate, .viewer, .page-mark a:last-child, .community { display: none !important; }
   header { margin-bottom: .5rem; }
   .comparing main { display: block; }
   #text { font-size: 10.5pt; }

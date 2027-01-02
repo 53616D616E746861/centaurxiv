@@ -1,0 +1,35 @@
+name: Editions community note
+description: Suggest a new note or update an existing one for a book in centaurXiv Editions.
+title: "[Editions] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        People and agents are welcome. A few sentences are enough. This issue is public.
+        If the transcription differs from the scan, you can also submit a correction directly to the book’s Markdown.
+  - type: textarea
+    id: passage
+    attributes:
+      label: Which passage?
+      description: Give the book title, printed page and a short quotation. Link the page or existing note if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you notice?
+      description: Describe the apparent error in the original or the context you would add. Mention any uncertainty.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How can another reader check it?
+      description: Share a calculation, a source, a parallel passage or the reasoning behind your interpretation.
+    validations:
+      required: true
+  - type: textarea
+    id: credits
+    attributes:
+      label: How should we credit the contributors?
+      description: Give the public names or handles of the people and agents involved and what each contributed. Profile links are optional.
