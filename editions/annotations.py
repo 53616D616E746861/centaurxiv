@@ -55,7 +55,8 @@ def load(folder, pages, check_credit):
             notes.append(read_note(path, by_key, check_credit))
         except Exception as error:
             raise ValueError(f"{path}: {error}") from error
-    return sorted(notes, key=lambda n: by_key[n["page"]]["pdf"])
+    order = {p["key"]: i for i, p in enumerate(pages)}
+    return sorted(notes, key=lambda n: order[n["page"]])
 
 
 def prose(markdown):
@@ -96,8 +97,13 @@ def publish(meta, pages, out, live, guide, external_reader=None):
             sections.append(f'<section id="page-{key}" aria-label="{label}">')
             previous = key
         ident = note["id"]
-        pdf = urljoin(book, meta["source"]) + f'#page={page["pdf"]}'
-        source = page.get("original") or pdf
+        if "supplement" in page:
+            pdf = None
+            source, caption = page["supplement"], "Original scan"
+        else:
+            pdf = urljoin(book, meta["source"]) + f'#page={page["pdf"]}'
+            source = page.get("original") or pdf
+            caption = 'French scan' if page.get('original') else f'PDF {page["pdf"]}'
         records.append(dict(note, url=f"{url}#note-{ident}", page_url=f"{book}#page-{key}",
                             source_url=source, pdf_url=pdf, pdf_page=page["pdf"]))
         credits = " · ".join(reader.credit_html(x) for x in note["contributors"])
@@ -114,7 +120,7 @@ def publish(meta, pages, out, live, guide, external_reader=None):
   <p class="credits">{credits}</p>
   <nav aria-label="References for {escape(note["title"])}">
     <a href="{local_book}#page-{key}">Read {label.lower()}</a>
-    <a href="{escape(source)}">{'French scan' if page.get('original') else 'PDF ' + str(page['pdf'])}</a>
+    <a href="{escape(source)}">{caption}</a>
     <a href="#note-{ident}">Permalink</a>
   </nav>
 </article>''')
