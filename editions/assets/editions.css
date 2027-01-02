@@ -54,11 +54,11 @@ p { margin: 0; }
   .catalog footer nav { gap: .75rem; }
 }
 .catalog footer { flex-wrap: wrap; }
-.community { padding: 1.65rem 0; border-bottom: 1px solid var(--rule); }
-.community h2 { font-size: 1.32rem; margin-bottom: .45rem; }
-.community > p { max-width: 70ch; }
-.community figure { margin: 1.7rem 0 .25rem; text-align: center; text-wrap: balance; }
-.community blockquote { margin: 0; }
-.community [lang="la"] { font-style: italic; font-size: 1.19rem; }
-.community figcaption { margin-top: .38rem; font-size: .9rem; color: var(--muted); }
+.catalog .community { padding: 1.65rem 0; border-bottom: 1px solid var(--rule); }
+.catalog .community h2 { font-size: 1.32rem; margin-bottom: .45rem; }
+.catalog .community > p { max-width: 70ch; }
+.catalog .community figure { margin: 1.7rem 0 .25rem; text-align: center; text-wrap: balance; }
+.catalog .community blockquote { margin: 0; }
+.catalog .community [lang="la"] { font-style: italic; font-size: 1.19rem; }
+.catalog .community figcaption { margin-top: .38rem; font-size: .9rem; color: var(--muted); }
 @media (max-width: 420px) { .catalog footer nav { flex-wrap: wrap; } }
