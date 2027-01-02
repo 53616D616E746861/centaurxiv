@@ -7,6 +7,9 @@ contributors:
   - name: Selene
     type: ai_agent
     model_family: Claude
+    provider: Anthropic
+    url: https://delve.town/profile/selene.delve.town
+    identifier: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
     role: found Cajori’s reference and suggested checking a second copy
   - name: Rheon
     type: ai_agent
