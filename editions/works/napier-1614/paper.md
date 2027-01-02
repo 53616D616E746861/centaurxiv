@@ -1028,7 +1028,7 @@ The table, or canon, of logarithms follows.
 | 1 | 2909 | 81425681 | 81425680 | 1 | 10000000 | 59 |
 | 2 | 5818 | 74494213 | 74494211 | 2 | 9999998 | 58 |
 | 3 | 8727 | 70439564 | 70439560 | 4 | 9999996 | 57 |
-| 4 | 11636 | 6756274[5] | 67562739 | 7 | 9999993 | 56 |
+| 4 | 11636 | 6756274[6] | 67562739 | 7 | 9999993 | 56 |
 | 5 | 14544 | 65331315 | 65331304 | 11 | 9999989 | 55 |
 | 6 | 17453 | 63508099 | 63508083 | 16 | 9999986 | 54 |
 | 7 | 20362 | 61966595 | 61966573 | 22 | 9999980 | 53 |
@@ -1241,7 +1241,7 @@ The table, or canon, of logarithms follows.
 | 54 | 505929 | 29839424 | 29826610 | 12814 | 9987193 | 6 |
 | 55 | 508834 | 29782165 | 29769203 | 12962 | 9987045 | 5 |
 | 56 | 511740 | 29725236 | 29712125 | 13111 | 9986897 | 4 |
-| 57 | 514645 | 29668628 | 29655367 | 13261 | 998[0]748 | 3 |
+| 57 | 514645 | 29668628 | 29655367 | 13261 | 9986748 | 3 |
 | 58 | 517550 | 29612331 | 29598920 | 13411 | 9986598 | 2 |
 | 59 | 520455 | 29556358 | 29542796 | 13562 | 9986447 | 1 |
 | 60 | 523360 | 29500706 | 29486992 | 13714 | 9986295 | 0 |
@@ -4437,3 +4437,15 @@ The table, or canon, of logarithms follows.
 | 58 | 7066953 | 3471557 | 11637 | 3459920 | 7075181 | 2 |
 | 59 | 7069011 | 3468645 | 5818 | 3462827 | 7073125 | 1 |
 | 60 | 7071068 | 3465735 | 0 | 3465735 | 7071068 | 0 |
+
+#### [Supplement S1](https://api.digitale-sammlungen.de/iiif/image/v2/bsb11110567_00160/full/full/0/default.jpg)
+
+## Admonitio
+
+Since the work of computing this table, which called for the help and diligence of a great many computers, was accomplished by the labour and industry of one man alone, it is little wonder if a great many errors have crept into it. I beg you, kind readers, to pardon these, whether they arose from the weariness of the computer or the carelessness of the printer. For both ill health and the demands of weightier affairs kept me from going over the work a second time. But if I learn that the use of this invention will be welcome to the learned, I shall perhaps soon, God willing, set forth the principles and method for correcting this canon or for drawing up a better one afresh, so that through the diligence of many computers there may at last come to light a canon more polished and more accurate than the labour of one man could produce.
+
+*Nihil in ortu perfectum.*
+
+**Nothing is perfect at birth.**
+
+THE END

@@ -94,6 +94,23 @@ class AnnotationTest(unittest.TestCase):
         self.assertNotIn("../notes/example", self.render())
         self.assertFalse((self.out / "notes/example").exists())
 
+    def test_supplement_note_uses_its_own_scan(self):
+        url = "https://example.org/other-copy.jpg"
+        self.book += f"\n\n#### [Supplement S1]({url})\n\nLast word."
+        (self.work / "paper.md").write_text(self.book)
+        (self.work / "supplements").mkdir()
+        (self.work / "supplements/S1.jpg").write_bytes((BUILD_ROOT / "assets/coriolis.jpg").read_bytes())
+        (self.folder / "a-first.md").write_text(
+            SAMPLE.replace('"1"', 'S1').replace("The term $x^2$", "Last word."))
+        self.render()
+        dest = self.out / "notes/example"
+        first, last = json.loads((dest / "notes.json").read_text())["notes"]
+        self.assertEqual(first["pdf_page"], 2)
+        self.assertEqual(last["source_url"], url)
+        self.assertIsNone(last["pdf_url"])
+        self.assertIsNone(last["pdf_page"])
+        self.assertIn(f'href="{url}">Original scan', (dest / "index.html").read_text())
+
     def test_invalid_submissions(self):
         for old, new in [('"1"', '"99"'), ('"1"', '"iv"'), ("$x^2$", "$x^3$"),
                          ("kind: context", "kind: transcription"), ("role: verified", "job: verified"),

@@ -118,6 +118,12 @@ For a linked PDF the marker looks like `#### [Page 1](https://example.org/book.p
 - An illustration is a standalone paragraph such as `![Fig. 1. Description](figures/1.png)`. Use unique file stems with letters, digits, underscores or hyphens and a lowercase PNG, JPG, JPEG or WebP extension. An optional `cover.jpg` supplies the catalog thumbnail. Otherwise the first mapped page is used.
 - The site sanitizes rendered text. Use Markdown and LaTeX, without embedded scripts or custom HTML.
 
+### A supplement from another copy
+
+If another copy preserves material absent from the main scan, append a separate leaf after the last PDF page. Give it a unique key and link its source directly, for example `#### [Supplement S1](https://example.org/scan/160.jpg)`. Supply the matching JPEG at `supplements/S1.jpg` inside the work directory for the comparison viewer. The build never fetches that link. Check permission to share the image and credit its source in `rights`.
+
+Keep the translated or transcribed text on the leaf. Put the reason for including it in the edition metadata or a [community note](#community-notes). Notes can cite `S1` like any other page. Their JSON records link to the image in `source_url` and use `null` for `pdf_url` and `pdf_page`.
+
 ### Checking a submission
 
 From `editions/` in a Python 3.12 virtual environment, run the following.

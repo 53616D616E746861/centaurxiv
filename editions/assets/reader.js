@@ -24,7 +24,7 @@
   const panel = document.createElement('aside');
   panel.className = 'plate';
   panel.setAttribute('aria-label', 'Original scan');
-  panel.innerHTML = '<div class="row"><span></span><a target="_blank" rel="noopener">Open PDF</a></div>' +
+  panel.innerHTML = '<div class="row"><span></span><a target="_blank" rel="noopener">Open original</a></div>' +
     '<button class="magnify" aria-label="Enlarge scan"></button>' +
     '<button class="enlarge">Enlarge scan</button>';
   byId('text').after(panel);
@@ -44,6 +44,7 @@
   const source = page => page.querySelector('.page-mark a:last-child').href;
   const image = viewer.querySelector('.image');
   const [scanPrev, scanNext] = viewer.querySelectorAll('.steps button');
+  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
 
   function loadImage(container, page) {
     const img = new Image();
@@ -52,7 +53,7 @@
       if (!container.contains(img)) return;
       const message = document.createElement('span');
       message.className = 'fault';
-      message.textContent = 'Scan unavailable. Open the original PDF above.';
+      message.textContent = 'Scan unavailable. Open the original above.';
       container.replaceChildren(message);
     });
     container.replaceChildren(img);
@@ -63,7 +64,7 @@
     if (!document.body.classList.contains('comparing') || panel.dataset.index === String(index)) return;
     panel.dataset.index = index;
     const page = pages[index];
-    panel.querySelector('span').textContent = 'Scan · Page ' + label(page);
+    panel.querySelector('span').textContent = 'Scan · ' + page.getAttribute('aria-label');
     panel.querySelector('a').href = source(page);
     loadImage(panel.querySelector('.magnify'), page);
   }
@@ -78,7 +79,7 @@
       if (pages[mid].getBoundingClientRect().top <= edge) lo = mid;
       else hi = mid;
     }
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) lo = pages.length - 1;
+    if (atEnd()) lo = pages.length - 1;
     if (lo !== current) {
       current = lo;
       previous.disabled = lo === 0;
@@ -134,7 +135,7 @@
     if (!pages[index]) return;
     viewed = index;
     const page = pages[index];
-    byId('scan-page').textContent = 'Page ' + label(page) + '';
+    byId('scan-page').textContent = page.getAttribute('aria-label');
     byId('scan-page').href = source(page);
     scanPrev.disabled = index === 0;
     scanNext.disabled = index === pages.length - 1;
@@ -183,7 +184,9 @@
   // column width can reflow hundreds of pages above the current passage.
   function bookmark() {
     const page = pages[current];
+    // A short final leaf may never reach the toolbar. Keep it in view on reflow.
     const rect = page.getBoundingClientRect();
+    if (atEnd() && rect.top > 0 && scrollY > 0) return () => page.scrollIntoView({block: 'start'});
     if (scrollY < 1 || rect.top > bar.getBoundingClientRect().bottom + 42) return null;
     const y = Math.max(rect.top, bar.getBoundingClientRect().bottom + 16);
     const x = rect.left + rect.width * .36;

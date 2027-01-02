@@ -15,7 +15,7 @@ header, footer, .sticky, .page-mark, .kicker, .related, .ct, .plate, .viewer { f
 header h1 { margin: 1.6rem 0 .55rem; font: clamp(1.65rem, 4vw, 2.35rem)/1.14 Georgia, serif; color: var(--fg); letter-spacing: -.02em; text-wrap: balance; }
 header p { margin: .4rem 0 1.5rem; }
 footer { padding-block: 1.5rem 3.5rem; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
-footer p { max-width: 73ch; margin: .8rem 0; }
+footer p { max-width: 73ch; margin: .8rem 0; overflow-wrap: anywhere; }
 summary, button, select { cursor: pointer; }
 summary, .related a, a.ct { color: var(--link); }
 details { margin-bottom: 1.1rem; }
@@ -170,6 +170,11 @@ body:has(.viewer[open]) { overflow: hidden; }
 .napier-1614 #page-i h1 { margin-top: 1em; }
 .napier-1614 #page-i p { text-wrap: balance; }
 .napier-1614 #page-i p:nth-of-type(3) { margin: 2em auto .2em; }
+.napier-1614 #page-S1 > p + p { text-align: center; margin-bottom: .45em; }
+/* Let the short final notice and the top of its scan align below the toolbar. */
+@media screen and (min-width: 58rem) {
+  .napier-1614.comparing #page-S1 { min-height: calc(100vh - var(--toolbar) - 1.5rem); }
+}
 
 /* Keep both minute scales beside the figures and group rows in threes as in the print. */
 .napier-1614 #text [data-key^="T"] table {

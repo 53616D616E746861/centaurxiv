@@ -179,6 +179,33 @@ class EditionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside"):
             build.edition(self.work, self.out)
 
+    def test_supplement_after_pdf(self):
+        marker = "#### [Supplement S1](https://example.org/scan.jpg)"
+        self.write(SAMPLE + f"\n{marker}\n\n## Notice\n\nLast word.\n")
+        with self.assertRaises(FileNotFoundError):
+            build.edition(self.work)
+        scan = self.work / "supplements/S1.jpg"
+        scan.parent.mkdir()
+        Image.new("RGB", (150, 200), "white").save(scan)
+        build.edition(self.work, self.out)
+        book = self.out / self.work.name
+        self.assertEqual((book / "supplements/S1.jpg").read_bytes(), scan.read_bytes())
+        html = (book / "index.html").read_text()
+        self.assertIn('href="source.pdf#page=2"', html)
+        self.assertIn('data-scan="supplements/S1.jpg"', html)
+        self.assertIn('value="#page-S1">Notice · S1', html)
+        self.assertIn('href="https://example.org/scan.jpg"', html)
+        self.assertNotIn("PDF None", html)
+
+    def test_supplements_require_a_separate_https_scan_and_follow_the_pdf(self):
+        supplement = "\n#### [Supplement S1](https://example.org/image.jpg)\n\nText.\n"
+        for bad in (supplement + SAMPLE, SAMPLE + supplement + supplement,
+                    SAMPLE + supplement + "\n#### [Page 2](source.pdf#page=3)\n\nText.",
+                    SAMPLE + supplement.replace("https://", "javascript:"),
+                    SAMPLE + supplement.replace("image.jpg", "source.pdf#page=2")):
+            with self.subTest(md=bad), self.assertRaises(ValueError):
+                build.split_pages(bad, build.metadata(self.work))
+
 
 if __name__ == "__main__":
     unittest.main()

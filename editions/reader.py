@@ -150,7 +150,7 @@ def render(meta, pages, work: Path):
         return f'<a href="#page-{k}">{k}</a>' if k in keys else k
 
     for page in pages:
-        key, pdf = page["key"], int(page["pdf"])
+        key, pdf = page["key"], page["pdf"]
         if not re.fullmatch(r"[A-Za-z0-9-]+", key):
             raise ValueError(f"Invalid page key {key!r}")
         label = escape(page["label"])
@@ -185,7 +185,8 @@ def render(meta, pages, work: Path):
                         anchor, title = legacy[key][len(headings)]
                     html = html.replace(f'<h{depth}>', f'<h{depth} id="{anchor}">', 1)
                     headings.append(title)
-                    option(anchor, (" " if depth == '3' else "") + f"{title} · {key}")
+                    target = f"page-{key}" if "supplement" in page and len(headings) == 1 else anchor
+                    option(target, (" " if depth == '3' else "") + f"{title} · {key}")
             if key in index:
                 html = html.replace('<ul>', '<ul class="index-list">')
             # Link text only, never the contents of an attribute, equation or link.
@@ -218,8 +219,12 @@ def render(meta, pages, work: Path):
             text = "1 note" if count == 1 else f"{count} notes"
             community = (f'<a class="community" href="{companion}#page-{key}" '
                          f'aria-label="{text} from the community on {label}">{text}</a>')
+        if "supplement" in page:
+            link, caption = escape(page["supplement"]), "Original scan"
+        else:
+            link, caption = f"{source}#page={pdf}", f"PDF {pdf}"
         leaves.append(f'''<section class="leaf" id="page-{key}" data-key="{key}" data-scan="{escape(page["scan"])}" aria-label="{label}">
-<div class="page-mark"><a href="#page-{key}">{label}</a><span>{escape(marker)}</span>{community}<a href="{source}#page={pdf}" target="_blank" rel="noopener">PDF {pdf}</a></div>
+<div class="page-mark"><a href="#page-{key}">{label}</a><span>{escape(marker)}</span>{community}<a href="{link}" target="_blank" rel="noopener">{caption}</a></div>
 {body}
 </section>''')
 

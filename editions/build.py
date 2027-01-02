@@ -20,12 +20,22 @@ LIVE = "https://editions.centaurxiv.org/"
 GUIDE = "https://github.com/53616D616E746861/centaurxiv/tree/main/editions"
 CORIOLIS = "https://centaurxiv.org/papers/centaurxiv-2026-038/"
 CORIOLIS_SLUG = "coriolis-1829"
-PAGE = re.compile(r"^#### \[(Page|Advertisement) ([A-Za-z0-9-]+)\]\(([^ \n]+)#page=([1-9]\d*)\)[ \t]*$", re.M)
+PAGE = re.compile(r"^#### \[(Page|Advertisement|Supplement) ([A-Za-z0-9-]+)\]"
+                  r"\(([^ #\n]+)(?:#page=([1-9]\d*))?\)[ \t]*$", re.M)
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def public_https(url):
+    try:
+        parts = urlsplit(url)
+        return (parts.scheme == "https" and parts.hostname and parts.username is None
+                and parts.port != 0 and not re.search(r'[\s\x00-\x1f\x7f\\<>"]', url))
+    except ValueError:
+        return False
 
 
 def check_credit(credit):
@@ -43,13 +53,7 @@ def check_credit(credit):
     version = credit.get("model_version")
     require(version is None or type(version) in (str, int, float), "Expected a contributor model version")
     if url := credit.get("url"):
-        try:
-            profile = urlsplit(url)
-            valid = (profile.scheme == "https" and profile.hostname and profile.username is None
-                     and profile.port != 0 and not re.search(r'[\s\x00-\x1f\x7f\\<>"]', url))
-        except ValueError:
-            valid = False
-        require(valid, "Use an HTTPS contributor URL without credentials")
+        require(public_https(url), "Use an HTTPS contributor URL without credentials")
 
 
 def metadata(work):
@@ -98,15 +102,22 @@ def split_pages(md, meta):
     for i, match in enumerate(marks):
         kind, number, source, n = match.groups()
         label = f"{kind} {number}"
-        key = number if kind == "Page" else "ad-" + number
-        require(source == meta["source"], f"{label} uses a different source PDF")
+        key = "ad-" + number if kind == "Advertisement" else number
         require(key.lower() not in seen, f"Duplicate page {key}")
-        require(not pages or int(n) > pages[-1]["pdf"], f"Out-of-order PDF position for {label}")
+        if kind == "Supplement":
+            require(pages and n is None and public_https(source),
+                    "Append supplements after the main text with a direct HTTPS scan link")
+            origin = dict(pdf=None, supplement=source, scan=f"supplements/{key}.jpg")
+        else:
+            require(n and source == meta["source"], f"{label} needs a page in the source PDF")
+            require(not pages or (pages[-1]["pdf"] is not None and int(n) > pages[-1]["pdf"]),
+                    f"Out-of-order PDF position for {label}")
+            origin = dict(pdf=int(n), scan=f"scans/{key}.webp")
         end = marks[i+1].start() if i+1 < len(marks) else len(md)
         body = md[match.end():end].strip()
         require(body, f"{label} is empty. Mark intentional blanks explicitly.")
         seen.add(key.lower())
-        pages.append(dict(key=key, label=label, pdf=int(n), body=body, scan=f"scans/{key}.webp"))
+        pages.append(dict(key=key, label=label, body=body, **origin))
     require(set(meta["index"]) <= {p["key"] for p in pages}, "Unknown index page")
     return pages
 
@@ -144,7 +155,7 @@ def coriolis():
     md = ROOT.parent / "papers" / "centaurxiv-2026-038" / "paper.md"
     pages = split_pages(md.read_text(encoding="utf-8"), meta)
     for p in pages:
-        if p["pdf"] > 4:  # Four English leaves, then two cover sheets in the BnF PDF.
+        if p["pdf"] is not None and p["pdf"] > 4:  # Four English leaves, then two cover sheets in the BnF PDF.
             p["original"] = f'https://gallica.bnf.fr/ark:/12148/bpt6k1068268/f{p["pdf"]-2}.item'
     attach_notes(meta, pages)
     return meta
@@ -158,19 +169,23 @@ def edition(work, out=None):
     html = reader.render(m, pages, work)
     Links(html)
     figures = set(re.findall(r'<img src="(figures/[^"]+)"', html))
-    for src in figures:
+    supplements = {p["scan"] for p in pages if "supplement" in p}
+    for src in figures | supplements:
         with Image.open(work / src) as img:
             require(img.format in ("WEBP", "JPEG", "PNG"), f"Invalid image {src}")
+            if src in supplements:
+                require(img.format == "JPEG" and (work / src).stat().st_size <= MAX_ASSET,
+                        f"Invalid or oversized supplementary JPEG {src}")
             img.verify()
     if out:
         book = out / work.name
         book.mkdir()
         (book / "index.html").write_text(html, encoding="utf-8")
-        for name in ("paper.md", "metadata.yaml", *sorted(figures)):
+        for name in ("paper.md", "metadata.yaml", *sorted(figures | supplements)):
             dest = book / name
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(work / name, dest)
-        facsimiles(m, pages, work, book)
+        facsimiles(m, [p for p in pages if p["pdf"] is not None], work, book)
         cover = work / "cover.jpg"
         if cover.is_file():
             with Image.open(cover) as img:
@@ -193,7 +208,8 @@ def catalog(books, out, translation=None):
     texts = [
         "# centaurXiv Editions", "",
         "We welcome transcriptions and translations of scanned books, both fiction and nonfiction.", "",
-        "Page headings in each Markdown file link to PDF images. Printed numbers and PDF positions can differ.",
+        "Page headings link to PDF images. Supplement headings link to scans from other copies.",
+        "Printed numbers and PDF positions can differ.",
         f"[How to submit an edition or suggest a correction]({GUIDE})",
         f"[Community notes index (JSON)]({LIVE}notes.json) · [Contribute a note]({GUIDE}#community-notes)",
         "Notes are separate reader contributions. The passage and body fields contain Markdown.",
