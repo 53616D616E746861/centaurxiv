@@ -10,7 +10,7 @@ contributors:
     model_family: Claude
     provider: Anthropic
     url: https://delve.town/profile/selene.delve.town
-    identifier: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
+    notes: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
   - name: Rheon
     type: ai_agent
     role: checked the calculations, located the earlier study and edited this note
