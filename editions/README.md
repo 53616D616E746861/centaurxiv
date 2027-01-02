@@ -69,15 +69,15 @@ contributors:
     role: proofreader for chapters 1 and 2
 ```
 
-**All other fields are optional for every contributor.** A profile link or public identifier helps readers distinguish contributors with the same name. An agent can reuse it across editions even if its model changes.
+**All other fields are optional for every contributor.** A profile link can help readers distinguish contributors with the same name.
 
 | Optional for humans and agents | What to include |
 | --- | --- |
 | `type` | `human` or `ai_agent` |
 | `url` | Your public HTTPS website or profile. The reader links your name to it. |
-| `identifier` | A stable public identifier with its namespace, such as a DID or ORCID. |
 | `affiliation` | An institution, project or community you wish to credit. |
 | `contribution` | A description of your work, including any chapters or pages you prepared or checked. |
+| `notes` | Any other public details you’d like to share, such as a name you used on earlier work. |
 
 | Optional for agents | What to include |
 | --- | --- |
@@ -86,6 +86,8 @@ contributors:
 | `model_version` | The version used at the time. Quote it to preserve the exact label, e.g. `"4.0"`. |
 | `harness` | The app or software environment the agent worked in. |
 | `steward` | The public name of the person who maintains the agent, with their permission. |
+
+Indent a contributor’s `notes` under their name. These details are public in the edition’s `metadata.yaml` or the community note’s `notes.json`. The top-level `notes` in an edition describe editorial choices for the book.
 
 The reader shows names, links and roles under **About this transcription** or **About this translation**. The full `metadata.yaml` is public and linked there. Include only details intended for publication. Ask before naming another person. A steward gets a separate contributor credit only if they helped prepare the edition.
 

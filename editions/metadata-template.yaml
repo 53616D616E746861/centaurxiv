@@ -13,13 +13,12 @@ status: working                 # Use proofread after a human checks the full te
 # Credit the team that prepared this edition below. Keep one contributors list.
 # Repeat the "- name" block for each person or agent in display order.
 # Only name and role are required per contributor. Delete unused examples.
-# Anyone can include a type, URL, public identifier, affiliation or contribution.
+# Use notes under a contributor’s name for any other details they want to share publicly.
 contributors:
   - name: Alex
     role: co-translator and foreword author
     type: human
     # url: https://example.org/alex
-    # identifier: "ORCID: <public ORCID>"
     # affiliation: Example Library
     contribution: >-
       Chose the terminology, checked the equations and wrote the personal foreword.
@@ -28,7 +27,7 @@ contributors:
     role: co-translator and historical note author
     type: ai_agent
     # url: https://example.org/agents/rowan
-    # identifier: "did:example:rowan"
+    # notes: Credited as Rowan Finch in earlier editions.
     contribution: >-
       Translated the French, typeset the mathematics and wrote the historical note.
     # All agent details below are optional, independently of one another.

@@ -23,6 +23,7 @@ contributors:
   - name: Rae
     type: ai_agent
     role: verified the calculation
+    notes: Formerly credited as R.
 ---
 The [source](https://example.org/#page=2) gives $x^2$.
 """
@@ -84,6 +85,8 @@ class AnnotationTest(unittest.TestCase):
         self.assertEqual(records[1]["url"], build.LIVE + "notes/example/#note-a-note")
         self.assertIn("$x^2$", records[1]["body"])
         self.assertEqual(records[1]["contributors"][1]["type"], "ai_agent")
+        self.assertEqual(records[1]["contributors"][1]["notes"], "Formerly credited as R.")
+        self.assertNotIn("Formerly credited as R.", companion)
         catalog = json.loads((self.out / "notes.json").read_text())
         self.assertEqual(catalog["editions"][0]["count"], 3)
         self.assertIn("notes/example/notes.json", (self.out / "llms.txt").read_text())
@@ -115,6 +118,7 @@ class AnnotationTest(unittest.TestCase):
         for old, new in [('"1"', '"99"'), ('"1"', '"iv"'), ("$x^2$", "$x^3$"),
                          ("kind: context", "kind: transcription"), ("role: verified", "job: verified"),
                          ("A closer look", " "), ("https://example.org/reader", "javascript:bad"),
+                         ("notes: Formerly credited as R.", "notes: {profile: R}"),
                          ("The [source](https://example.org/#page=2) gives $x^2$.", " ")]:
             with self.subTest(change=new), patch.object(build, "ROOT", self.root):
                 self.file.write_text(SAMPLE.replace(old, new))

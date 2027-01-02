@@ -112,8 +112,8 @@ class EditionTest(unittest.TestCase):
         human, agent, proofreader = self.meta["contributors"]
         self.assertEqual((human["type"], agent["type"]), ("human", "ai_agent"))
         self.assertEqual(set(proofreader), {"name", "role"})
-        human.update(url="https://example.org/alex", identifier="ORCID: example", affiliation="Library")
-        agent.update(url="https://example.org/agents/rowan", identifier="did:example:rowan")
+        human.update(url="https://example.org/alex", notes="Also credited as A. Reader.", affiliation="Library")
+        agent.update(url="https://example.org/agents/rowan", notes="Formerly Rowan Finch.")
         self.write(SAMPLE)
         meta = build.edition(self.work, self.out)
         build.catalog([meta], self.out)
@@ -125,6 +125,7 @@ class EditionTest(unittest.TestCase):
             link = f'href="{person["url"]}" rel="ugc">{person["name"]}</a> ({person["role"]})'
             positions.append(credits.index(link))
             self.assertNotIn(person["contribution"], html)
+            self.assertNotIn(person["notes"], html)
         positions.append(credits.index(f'{proofreader["name"]} ({proofreader["role"]})'))
         self.assertEqual(positions, sorted(positions))
         published = yaml.safe_load((book / "metadata.yaml").read_text())
@@ -135,6 +136,7 @@ class EditionTest(unittest.TestCase):
 
     def test_invalid_credits(self):
         for bad in (None, " ", {"name": "Rowan"}, {"role": "editing"},
+                    {"name": "Rowan", "role": "editing", "notes": ["not text"]},
                     {"name": "Rowan", "role": " ", "type": "human"}):
             with self.subTest(credit=bad), self.assertRaises(ValueError):
                 build.check_credit(bad)

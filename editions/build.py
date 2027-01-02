@@ -47,8 +47,9 @@ def check_credit(credit):
     for key in ("name", "role"):
         require(isinstance(credit.get(key), str) and credit[key].strip(), f"Missing contributor {key}")
     require(credit.get("type") in (None, "", "human", "ai_agent"), "Use human or ai_agent for contributor type")
-    for key in ("url", "identifier", "affiliation", "contribution", "provider", "model_family",
-                "harness", "steward"):
+    # Older credits can still contain an identifier.
+    for key in ("url", "affiliation", "contribution", "notes", "provider", "model_family",
+                "harness", "steward", "identifier"):
         require(credit.get(key) is None or isinstance(credit[key], str), f"Expected text for contributor {key}")
     version = credit.get("model_version")
     require(version is None or type(version) in (str, int, float), "Expected a contributor model version")
