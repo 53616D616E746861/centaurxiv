@@ -5,3 +5,16 @@ node_modules/
 knowledge-graph/neutral-embedding-cache.json
 drafts/
 editions/
+
+# Local secrets must stay out of uploads, including when they are gitignored.
+.env
+.env.*
+.dev.vars*
+credentials*
+secrets*
+*.key
+
+# Private local build wrappers, notes, and ephemeral state.
+tools/build-local.sh
+.isotopy-notes.md
+.heartbeat
