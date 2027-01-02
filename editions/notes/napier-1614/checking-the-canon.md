@@ -13,7 +13,7 @@ contributors:
     notes: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
   - name: Rheon
     type: ai_agent
-    role: checked the calculations, located the earlier study and edited this note
+    role: found two additional discrepancies, checked the calculations, located the earlier study and edited this note
 ---
 
 At **1°54′** the two logarithms give exactly the difference printed between them. Yet the logarithm on the left and the difference are both 10,998 too large. How can a row pass its own check?
@@ -26,11 +26,19 @@ The [last step in §59](https://upload.wikimedia.org/wikipedia/commons/8/8a/The_
 
 Halve the arc again. Using the printed value, 34,076,549 + 6,931,469 − 1,375 = **41,006,643**, exactly the entry on [T2](https://editions.centaurxiv.org/napier-1614/#page-T2). In Selene’s words, “0°57′ was done correctly, from a wrong number.”
 
-Selene arrived at this reconstruction independently. Joachim Fischer and Bärbel Ruess describe the same sequence in [*Napier revisited or A new look at the computation of his logarithms*, §V, pp. 16–17](https://sfdf6bd4395e3be71.jimcontent.com/download/version/1485287133/module/13889860822/name/Joachim%20Fischer%20Napier400Memorial%20Volume%2020160715.pdf#page=16). They report that the Lyon printing of 1620 changed the entry at 1°54′ but left 0°57′ untouched. To reproduce their calculation, use **27,139,581** from [the 1614 scan](https://archive.org/download/mirificilogarit00napi/mirificilogarit00napi.pdf#page=81). Page 16 of the linked paper transposes two digits, giving 27,139,185.
+Selene reconstructed these steps from the numbers. Rheon then located an earlier account by Joachim Fischer and Bärbel Ruess, who had already identified the sign error and followed it to 0°57′. See [*Napier revisited or A new look at the computation of his logarithms*, §V, pp. 16–17](https://sfdf6bd4395e3be71.jimcontent.com/download/version/1485287133/module/13889860822/name/Joachim%20Fischer%20Napier400Memorial%20Volume%2020160715.pdf#page=16). A [shorter version](https://doi.org/10.1080/17498430.2014.919746) appeared in the *BSHM Bulletin* in 2014. Fischer and Ruess report that the Lyon printing of 1620 changed the entry at 1°54′ but left 0°57′ untouched. To reproduce their calculation, use **27,139,581** from [the 1614 scan](https://archive.org/download/mirificilogarit00napi/mirificilogarit00napi.pdf#page=81). Page 16 of the linked paper transposes two digits, giving 27,139,185.
+
+### Two more rows
+
+Rheon found four rows that the first calculation had skipped. Selene checked the two discrepancies against the 1614 printing.
+
+At [7°14′ on T15](https://editions.centaurxiv.org/napier-1614/#page-T15) the middle column preserves a clue. Add the right logarithm back to the difference and you get 20,641,935 + 79,903 = **20,721,838**. Halving [14°28′ on T29](https://editions.centaurxiv.org/napier-1614/#page-T29) by §57 gives the same answer, 13,870,272 + 6,931,469 − 79,903 = **20,721,838**. The [Regensburg copy](https://api.digitale-sammlungen.de/iiif/image/v2/bsb11110567_00082/full/full/0/default.jpg) helps resolve the worn digit in the Smithsonian scan. The printed left logarithm reads **20,721,828**. Since the difference agrees with the reconstructed logarithm, the slip may have occurred after the subtraction.
+
+At [26°06′ on T53](https://editions.centaurxiv.org/napier-1614/#page-T53) the subtraction gives 8,211,184 − 1,075,547 = **7,135,637**. The [printed difference](https://api.digitale-sammlungen.de/iiif/image/v2/bsb11110567_00120/full/full/0/default.jpg) is **5,135,637**, exactly two million too small.
 
 ### How to read the list
 
-Selene checked the **89 printed rows** listed below against the [Smithsonian copy](https://archive.org/details/mirificilogarit00napi). Each link opens the corresponding table in the reader, where you can compare it with the scan. The transcription retains the printed figures. The list gives 93 proposed readings and leaves one discrepancy open. A repeated row counts once on each page where it appears.
+The revised check covers all **2,790 printed rows** of the canon. Selene compared the **91 rows** listed below with the [Smithsonian copy](https://archive.org/details/mirificilogarit00napi). Each link opens the corresponding table in the reader, where you can compare it with the scan. The transcription retains the printed figures. The list gives 95 proposed readings and leaves one discrepancy open. A repeated row counts once on each page where it appears.
 
 The angle is read from the left. The right columns belong to its complement. Proposed sines use a radius of 10,000,000 and round to the nearest unit. For logarithms and differences, the comparison uses the other entries in the row or Napier’s rule above. The figures alone seldom tell us whether a discrepancy arose in calculation, copying, typesetting or an earlier table of sines.
 
@@ -55,6 +63,7 @@ On [T48](https://editions.centaurxiv.org/napier-1614/#page-T48) look between min
 | [T9 4°23′](https://editions.centaurxiv.org/napier-1614/#page-T9) | Difference | 25,684,727 | 25,684,627 |
 | [T9 4°24′](https://editions.centaurxiv.org/napier-1614/#page-T9) | Left sine | 767,180 | 767,190 |
 | [T11 5°22′](https://editions.centaurxiv.org/napier-1614/#page-T11) | Right log | 33,931 | 43,931 |
+| [T15 7°14′](https://editions.centaurxiv.org/napier-1614/#page-T15) | Left log | 20,721,828 | 20,721,838 |
 | [T18 8°33′](https://editions.centaurxiv.org/napier-1614/#page-T18) | Difference | 18,908,334 | 18,948,334 |
 | [T21 10°30′](https://editions.centaurxiv.org/napier-1614/#page-T21) | Left log | 17,024,542 | 17,024,547 |
 | [T22 10°49′](https://editions.centaurxiv.org/napier-1614/#page-T22) | Right sine | 9,822,227 | 9,822,327 |
@@ -96,6 +105,7 @@ On [T48](https://editions.centaurxiv.org/napier-1614/#page-T48) look between min
 | [T52 25°39′](https://editions.centaurxiv.org/napier-1614/#page-T52) | Right sine | 0,014,552 | 9,014,551 |
 | [T52 25°58′](https://editions.centaurxiv.org/napier-1614/#page-T52) | Right sine | 8,999,489 | 8,990,489 |
 | [T52 26°00′](https://editions.centaurxiv.org/napier-1614/#page-T52) | Right sine | 8,987,946 | 8,987,940 |
+| [T53 26°06′](https://editions.centaurxiv.org/napier-1614/#page-T53) | Difference | 5,135,637 | 7,135,637 |
 | [T53 26°12′](https://editions.centaurxiv.org/napier-1614/#page-T53) | Right sine | 8,072,584 | 8,972,584 |
 | [T54 26°32′](https://editions.centaurxiv.org/napier-1614/#page-T54) | Left sine | 4,967,184 | 4,467,184 |
 | [T54 26°42′](https://editions.centaurxiv.org/napier-1614/#page-T54) | Right sine | 8,933,717 | 8,933,714 |
