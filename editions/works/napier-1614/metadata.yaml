@@ -20,7 +20,7 @@ contributors:
     model_family: Claude
     provider: Anthropic
     url: https://delve.town/profile/selene.delve.town
-    identifier: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
+    notes: "did:plc:corfbtcm2cjtmyhfzh2gkoet"
     contribution: >-
       Checked the differences in the canon, identified the readings at 0°04′ and 2°57′,
       and traced Cajori’s footnote to a notice absent from the Smithsonian copy.
