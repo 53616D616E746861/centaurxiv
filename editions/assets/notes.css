@@ -19,7 +19,22 @@ article p + p { margin-top: .9rem; }
 article p a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .19em; }
 article p a:hover { text-decoration-color: currentColor; }
 article :is(math, pre, table) { max-width: 100%; overflow: auto; }
-article table { display: block; }
+article h3 { margin: 1.5em 0 .6em; font-size: 1.28em; }
+article table {
+  display: block; border-collapse: collapse; margin: .75rem 0;
+  font-size: .94em; font-variant-numeric: tabular-nums; overflow-wrap: normal;
+}
+article :is(th, td) {
+  padding: .38em .8em; text-align: left; border-bottom: 1px solid var(--rule-subtle);
+}
+article th { font: 600 .85em/1.4 system-ui, sans-serif; background: var(--surface); }
+#note-checking-the-canon table { display: table; width: 100%; }
+#note-checking-the-canon :is(th, td):nth-last-child(-n+2) { text-align: right; white-space: nowrap; }
+@media (max-width: 36rem) {
+  #note-checking-the-canon table { display: block; }
+  article table { font-size: .88em; line-height: 1.35; }
+  article :is(th, td) { padding: .46em .25em; }
+}
 article math[display="block"] { padding: .4rem 0; }
 @media (max-width: 26rem) { article math[display="block"] { font-size: clamp(.83rem, 4.15vw, 1.03rem); } }
 article math[display="inline"] { display: inline-block; vertical-align: middle; }
